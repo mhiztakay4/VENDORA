@@ -741,6 +741,13 @@ function openAccount() {
 // ==========================================
 
 function openEmployeeManagement() {
+
+    // Only the business owner can access Employee Management
+    if (currentRole !== "owner") {
+        showAlert("Only the business owner can access Employee Management.");
+        return;
+    }
+
     if (!currentBusiness || !currentUser) {
         showAlert("Please log in first.");
         return;
