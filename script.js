@@ -1762,6 +1762,13 @@ async function addProduct(name, costPrice, price, stock) {
     }
 }
 async function deleteProduct(productId) {
+
+    // Only owners, managers and inventory managers can delete products
+    if (!["owner", "manager", "inventory_manager"].includes(currentRole)) {
+        showAlert("You do not have permission to delete products.");
+        return;
+    }
+
     if (!confirm("Are you sure you want to delete this product?")) {
         return;
     }
