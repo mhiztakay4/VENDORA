@@ -1879,16 +1879,18 @@ const productHTML = pageProducts.map(product => {
             </div>
 
             <div class="product-actions">
-                <button type="button"
-                    onclick="editProduct('${product.id}')">
-                    Edit
-                </button>
+    ${["owner", "manager", "inventory_manager"].includes(currentRole) ? `
+        <button type="button"
+            onclick="editProduct('${product.id}')">
+            Edit
+        </button>
 
-                <button type="button"
-                    onclick="deleteProduct('${product.id}')">
-                    Delete
-                </button>
-            </div>
+        <button type="button"
+            onclick="deleteProduct('${product.id}')">
+            Delete
+        </button>
+    ` : ""}
+</div>
 
         </div>
     `;
