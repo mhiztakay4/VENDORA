@@ -296,17 +296,23 @@
 </section>  
             <div class="action-grid">
 
-    <button type="button" onclick="openNewSale()">
+    <button type="button"
+        data-roles="owner manager cashier sales_representative"
+        onclick="openNewSale()">
         <span>＋</span>
         New Sale
     </button>
 
-    <button type="button" onclick="openAddProduct()">
+    <button type="button" 
+        data-roles="owner manager inventory_manager"
+        onclick="openAddProduct()">
         <span>📦</span>
         Add Product
     </button>
 
-    <button type="button" onclick="openExpenses()">
+    <button type="button" 
+        data-roles="owner manager"
+        onclick="openExpenses()">
         <span>💳</span>
         Expenses
     </button>
@@ -316,17 +322,23 @@
         Add Customer
     </button>
 
-    <button type="button" onclick="openReports()">
+    <button type="button"
+        data-roles="owner manager accountant"
+        onclick="openReports()">
         <span>📊</span>
         Reports
     </button>
 
-    <button type="button" onclick="openDailyClosing()">
+    <button type="button" 
+        data-roles="owner manager"
+        onclick="openDailyClosing()">
         <span>🔒</span>
         Daily Closing
     </button>
 
-    <button type="button" onclick="openEmployeeManagement()">
+    <button type="button"
+        data-roles="owner"
+        onclick="openEmployeeManagement()">
         <span>👥</span>
         Employee Management
     </button>
