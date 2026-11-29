@@ -221,7 +221,9 @@
     <main class="main-content">
 
         <!-- DASHBOARD -->  
-   <section id="dashboardScreen" hidden>  
+   <section id="dashboardScreen"
+         data-roles="owner manager cashier sales_representative inventory_manager accountant viewer"
+         hidden>
 
         <section class="welcome">  
 <p>Welcome back 👋</p>  
@@ -349,7 +351,9 @@
     <!-- END DASHBOARD SCREEN -->
 
 <!-- REPORTS SCREEN -->
-<section id="reportsScreen" hidden class="reports-page">
+<section id="reportsScreen"
+         data-roles="owner manager accountant"
+         hidden class="reports-page">
 
     <div class="reports-header">
         <button class="back-button" onclick="goHome()">
@@ -466,8 +470,9 @@
 
 </section>
         <!-- DAILY CLOSING SCREEN -->
-<section id="dailyClosingScreen" hidden class="reports-page">
-
+<section id="dailyClosingScreen"
+         data-roles="owner manager accountant viewer"
+         hidden class="reports-page">
     <div class="reports-header">
         <button class="back-button" onclick="goHome()">
             ← Back
@@ -503,12 +508,13 @@
         </div>
 
         <button
-            type="button"
-            class="primary-button"
-            id="confirmDailyClosingBtn"
-            onclick="confirmDailyClosing()"
-        >
-            🔒 Close Business Day
+    type="button"
+    class="primary-button"
+    id="confirmDailyClosingBtn"
+    data-roles="owner manager"
+    onclick="confirmDailyClosing()"
+>
+    🔒 Close Business Day
         </button>
     </div>
 
@@ -529,7 +535,9 @@
 
             </section>
         <!-- NEW SALE SCREEN -->
-        <section id="newSaleScreen" hidden>
+        <section id="newSaleScreen"
+         data-roles="owner manager cashier sales_representative"
+         hidden>
 
             <div class="page-heading">
 
@@ -602,7 +610,9 @@
 
 
         <!-- SALES HISTORY SCREEN -->
-        <section id="salesHistoryScreen" hidden>
+        <section id="salesHistoryScreen"
+         data-roles="owner manager cashier sales_representative accountant viewer"
+         hidden>
 
             <div class="page-heading">
 
@@ -663,8 +673,9 @@
 
         </section>
 <!-- PRODUCT INVENTORY SCREEN -->
-<section id="productsScreen" hidden>
-
+<section id="productsScreen"
+         data-roles="owner manager cashier sales_representative inventory_manager accountant viewer"
+         hidden>
     <div class="page-heading">
 
         <button class="back-button" onclick="closeProductsScreen()">
@@ -704,10 +715,11 @@
 
     <!-- ADD PRODUCT BUTTON -->
     <button
-        class="primary-button"
-        onclick="showMessage('Add Product')"
-    >
-        + Add New Product
+    class="primary-button"
+    data-roles="owner manager inventory_manager"
+    onclick="showMessage('Add Product')"
+>
+    + Add New Product
     </button>
      <div id="addProductForm" class="form-card" hidden>
 
@@ -778,10 +790,14 @@
 
 </section>
 <!-- CUSTOMER MANAGEMENT SCREEN -->
-<section id="customersScreen" hidden>
+<section id="customersScreen"
+         data-roles="owner manager cashier sales_representative accountant viewer"
+         hidden>
 
     <div class="page-heading">
-        <button class="back-button" onclick="closeCustomersScreen()">
+        <button type="button"
+        data-roles="owner manager sales_representative"
+        onclick="openAddCustomer()">
             ← Back
         </button>
 
@@ -808,9 +824,10 @@
     </div>
 
     <button class="primary-button"
-        onclick="addCustomerFromScreen()">
-        + Add New Customer
-    </button>
+    data-roles="owner manager sales_representative"
+    onclick="addCustomerFromScreen()">
+    + Add New Customer
+</button>
 
     <div class="sales-history-container">
         <h3>Customer Directory</h3>
@@ -871,7 +888,9 @@
 
         </section>
 <!-- EXPENSE MANAGEMENT SCREEN -->
-<section id="expensesScreen" hidden>
+<section id="expensesScreen"
+         data-roles="owner manager accountant viewer"
+         hidden>
 
     <div class="page-heading">
         <button class="back-button" onclick="closeExpensesScreen()">
@@ -905,8 +924,10 @@
         >
     </div>
 
-    <button class="primary-button" onclick="addExpenseFromScreen()">
-        + Record New Expense
+    <button class="primary-button"
+        data-roles="owner manager"
+        onclick="addExpenseFromScreen()">
+    + Record New Expense
     </button>
 
     <div class="sales-history-container">
@@ -916,7 +937,10 @@
 
 </section>
 <!-- BUSINESS PROFILE SCREEN -->
-        <section id="accountScreen" hidden><div class="page-heading">
+        <section id="accountScreen"
+         data-roles="owner"
+         hidden>
+            <div class="page-heading">
     <button class="back-button" onclick="goHome()">
         ← Back
     </button>
