@@ -1710,6 +1710,12 @@ renderSalesHistory($("salesSearch")?.value || "");
 // ==========================================
 
 async function addProduct(name, costPrice, price, stock) {
+
+    if (!["owner", "manager", "inventory_manager"].includes(currentRole)) {
+        showAlert("You do not have permission to add products.");
+        return false;
+    }
+
     if (!currentBusiness || !cloudReady) {
         showAlert("Please log in before adding products.");
         return false;
@@ -1935,6 +1941,12 @@ function filterProducts() {
 // ==========================================
 
 async function addCustomer(name, phone) {
+
+    if (!["owner", "manager", "sales_representative"].includes(currentRole)) {
+        showAlert("You do not have permission to add customers.");
+        return;
+    }
+
     if (!currentBusiness || !cloudReady) {
         showAlert("Please log in before adding customers.");
         return;
@@ -1971,6 +1983,12 @@ async function addCustomer(name, phone) {
 }
 
 async function deleteCustomer(customerId) {
+
+    if (!["owner", "manager", "sales_representative"].includes(currentRole)) {
+        showAlert("You do not have permission to delete customers.");
+        return;
+    }
+
     if (!confirm("Are you sure you want to delete this customer?")) {
         return;
     }
@@ -2037,10 +2055,12 @@ const customerHTML = pageCustomers.map(customer => `
             <span>${escapeHTML(customer.phone || "No phone number")}</span>
         </div>
 
-        <button type="button"
-            onclick="deleteCustomer('${customer.id}')">
-            Delete
-        </button>
+        ${["owner", "manager", "sales_representative"].includes(currentRole) ? `
+    <button type="button"
+        onclick="deleteCustomer('${customer.id}')">
+        Delete
+    </button>
+` : ""}
     </div>
 `).join("");
 
@@ -3116,70 +3136,77 @@ setTimeout(() => URL.revokeObjectURL(pdfUrl), 10000);
     
 }
 async function editProduct(productId) {
-const product = products.find(
-item => String(item.id) === String(productId)
-);
 
-if (!product) {
-    showAlert("Product not found.");
-    return;
+    // Check permission
+    if (!["owner", "manager", "inventory_manager"].includes(currentRole)) {
+        showAlert("You do not have permission to edit products.");
+        return;
+    }
+
+    const product = products.find(
+        item => String(item.id) === String(productId)
+    );
+
+    if (!product) {
+        showAlert("Product not found.");
+        return;
+    }
+
+    const name = prompt("Product name:", product.name);
+    if (name === null) return;
+
+    const costPrice = prompt(
+        "Product cost price:",
+        product.cost_price ?? 0
+    );
+    if (costPrice === null) return;
+
+    const price = prompt("Selling price:", product.price);
+    if (price === null) return;
+
+    const stock = prompt("Available stock:", product.stock);
+    if (stock === null) return;
+
+    const cleanName = name.trim();
+    const cleanCostPrice = Number(costPrice);
+    const cleanPrice = Number(price);
+    const cleanStock = Number(stock);
+
+    if (
+        !cleanName ||
+        !Number.isFinite(cleanCostPrice) || cleanCostPrice < 0 ||
+        !Number.isFinite(cleanPrice) || cleanPrice <= 0 ||
+        !Number.isInteger(cleanStock) || cleanStock < 0
+    ) {
+        showAlert("Please enter valid product details.");
+        return;
+    }
+
+    try {
+        const { error } = await db
+            .from("products")
+            .update({
+                name: cleanName,
+                cost_price: cleanCostPrice,
+                price: cleanPrice,
+                stock: cleanStock
+            })
+            .eq("id", product.id)
+            .eq("business_id", currentBusiness.id);
+
+        if (error) throw error;
+
+        await loadAllCloudData();
+        renderProducts();
+
+        showAlert("Product updated successfully!");
+
+    } catch (error) {
+        console.error("Edit product error:", error);
+        showAlert("Unable to update product: " + error.message);
+    }
 }
 
-const name = prompt("Product name:", product.name);
-if (name === null) return;
-
-const costPrice = prompt(
-    "Product cost price:",
-    product.cost_price ?? 0
-);
-if (costPrice === null) return;
-
-const price = prompt("Selling price:", product.price);
-if (price === null) return;
-
-const stock = prompt("Available stock:", product.stock);
-if (stock === null) return;
-
-const cleanName = name.trim();
-const cleanCostPrice = Number(costPrice);
-const cleanPrice = Number(price);
-const cleanStock = Number(stock);
-
-if (
-    !cleanName ||
-    !Number.isFinite(cleanCostPrice) || cleanCostPrice < 0 ||
-    !Number.isFinite(cleanPrice) || cleanPrice <= 0 ||
-    !Number.isInteger(cleanStock) || cleanStock < 0
-) {
-    showAlert("Please enter valid product details.");
-    return;
-}
-
-try {
-    const { error } = await db
-        .from("products")
-        .update({
-            name: cleanName,
-            cost_price: cleanCostPrice,
-            price: cleanPrice,
-            stock: cleanStock
-        })
-        .eq("id", product.id)
-        .eq("business_id", currentBusiness.id);
-
-    if (error) throw error;
-
-    await loadAllCloudData();
-    renderProducts();
-
-    showAlert("Product updated successfully!");
-
-} catch (error) {
-    console.error("Edit product error:", error);
-    showAlert("Unable to update product: " + error.message);
-}
-
-        }
 async function getSaleReceiptDetails(saleId) {
 try {
 const { data: sale, error: saleError } = await db
