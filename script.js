@@ -346,11 +346,18 @@ async function loadBusinessProfile() {
 }
 function applyRoleBasedUI() {
     document.querySelectorAll("[data-roles]").forEach(element => {
+
+        // Let showScreen() control page visibility.
+        if (element.matches("section[id$='Screen']")) {
+            return;
+        }
+
         const allowedRoles = element.dataset.roles.split(" ");
 
         element.hidden = !allowedRoles.includes(currentRole);
     });
-}
+            }
+
 async function saveBusinessProfile(event) {
     if (event) event.preventDefault();
 
