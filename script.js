@@ -756,6 +756,12 @@ function openEmployeeManagement() {
 async function generateEmployeeInvitation(event) {
     event.preventDefault();
 
+    // Only the business owner can invite employees
+    if (currentRole !== "owner") {
+        showAlert("Only the business owner can invite employees.");
+        return;
+}
+
     const form = $("employeeInviteForm");
     const message = $("employeeManagementMessage");
     const button = form?.querySelector('button[type="submit"]');
