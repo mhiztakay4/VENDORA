@@ -217,6 +217,13 @@ renderDashboardStockAlerts();
     }
             }
 async function confirmDailyClosing() {
+
+    // Only owners and managers can close the business day
+    if (!["owner", "manager"].includes(currentRole)) {
+        showAlert("You do not have permission to close the business day.");
+        return;
+    }
+
     if (!currentBusiness) {
         showAlert("Please log in to your business account.");
         return;
