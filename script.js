@@ -632,14 +632,26 @@ function hideAllScreens() {
 }
 
 function showScreen(screenId) {
-    hideAllScreens();
-
     const screen = $(screenId);
 
     if (!screen) {
         console.warn("Screen not found:", screenId);
         return;
     }
+
+    // Check whether the current role can access this page.
+    const allowedRoles = screen.dataset.roles;
+
+    if (allowedRoles) {
+        const roles = allowedRoles.split(" ");
+
+        if (!roles.includes(currentRole)) {
+            showAlert("You do not have permission to access this page.");
+            return;
+        }
+    }
+
+    hideAllScreens();
 
     screen.hidden = false;
 
