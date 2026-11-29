@@ -344,7 +344,13 @@ async function loadBusinessProfile() {
 
     return data || [];
 }
+function applyRoleBasedUI() {
+    document.querySelectorAll("[data-roles]").forEach(element => {
+        const allowedRoles = element.dataset.roles.split(" ");
 
+        element.hidden = !allowedRoles.includes(currentRole);
+    });
+}
 async function saveBusinessProfile(event) {
     if (event) event.preventDefault();
 
@@ -2599,6 +2605,7 @@ if (!roleLoaded) {
     showUnauthenticatedApp();
     return;
 }
+        applyRoleBasedUI();
 
 await loadAllCloudData();
 
