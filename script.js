@@ -877,6 +877,13 @@ function closeExpensesScreen() {
 // ==========================================
 
 function openAddProduct() {
+
+    // Only owners, managers and inventory managers can add products
+    if (!["owner", "manager", "inventory_manager"].includes(currentRole)) {
+        showAlert("You do not have permission to add products.");
+        return;
+    }
+
     const form = document.getElementById("addProductForm");
     const productsScreen = document.getElementById("productsScreen");
 
@@ -896,7 +903,7 @@ function openAddProduct() {
         behavior: "smooth",
         block: "start"
     });
-}
+    }
 function closeAddProductForm() {
     const form = document.getElementById("addProductForm");
     const productForm = document.getElementById("productForm");
@@ -1509,6 +1516,12 @@ function updateSaleTotal() {
 async function recordSale(event) {
     if (event) event.preventDefault();
 
+    // Only owners, managers, cashiers and sales representatives can record sales
+    if (!["owner", "manager", "cashier", "sales_representative"].includes(currentRole)) {
+        showAlert("You do not have permission to record sales.");
+        return;
+    }
+
     if (!currentBusiness || !cloudReady) {
         showAlert("Please log in and wait for your business data to load.");
         return;
@@ -2109,6 +2122,13 @@ function filterCustomers() {
 // ==========================================
 
 async function addExpense() {
+
+    // Only owners and managers can add expenses
+    if (!["owner", "manager"].includes(currentRole)) {
+        showAlert("You do not have permission to add expenses.");
+        return;
+    }
+
     if (!currentBusiness || !cloudReady) {
         showAlert("Please log in before adding expenses.");
         return;
@@ -2158,6 +2178,13 @@ async function addExpenseFromScreen() {
 }
 
 async function deleteExpense(expenseId) {
+
+    // Only owners and managers can delete expenses
+    if (!["owner", "manager"].includes(currentRole)) {
+        showAlert("You do not have permission to delete expenses.");
+        return;
+    }
+
     if (!confirm("Are you sure you want to delete this expense?")) {
         return;
     }
@@ -2236,10 +2263,12 @@ const expenseHTML = pageExpenses.map(expense => `
                 ${formatMoney(expense.amount)}
             </strong>
 
-            <button type="button"
-                onclick="deleteExpense('${expense.id}')">
-                Delete
-            </button>
+            ${["owner", "manager"].includes(currentRole) ? `
+    <button type="button"
+        onclick="deleteExpense('${expense.id}')">
+        Delete
+    </button>
+` : ""}
         </div>
     </div>
 `).join("");
