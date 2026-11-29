@@ -262,14 +262,12 @@
     <small>Today's transactions</small>  
 </div>  
 
-<div class="stat-card">  
-    <span>Today's Expenses</span>  
+<div class="stat-card" data-roles="owner manager accountant viewer"> 
     <h3 id="dashboardExpenses">₦0</h3>  
     <small>Today's recorded expenses</small>  
 </div>  
 
-<div class="stat-card">  
-    <span>Daily Profit</span>  
+<div class="stat-card" data-roles="owner manager accountant viewer">
     <h3 id="dashboardProfit">₦0</h3>  
     <small>After product costs and expenses</small>  
 </div>  
@@ -338,7 +336,7 @@
     </button>
 
     <button type="button" 
-        data-roles="owner manager"
+        data-roles="owner manager accountant viewer"
         onclick="openDailyClosing()">
         <span>🔒</span>
         Daily Closing
@@ -638,8 +636,9 @@
             <!-- SALES SUMMARY -->
             <div class="sales-summary-grid">
 
-                <div class="sales-summary-card">
-                    <span>Total Revenue</span>
+                <div class="sales-summary-card"
+     data-roles="owner manager accountant viewer">
+    <span>Total Revenue</span>
                     <h2 id="historyTotalRevenue">₦0</h2>
                 </div>
 
@@ -897,6 +896,7 @@
     </div>
 
         </section>
+        
 <!-- EXPENSE MANAGEMENT SCREEN -->
 <section id="expensesScreen"
          class="screen"
@@ -946,6 +946,7 @@
     </div>
 
 </section>
+        
 <!-- BUSINESS PROFILE SCREEN -->
         <section id="accountScreen"
          data-roles="owner"
