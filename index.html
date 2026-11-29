@@ -320,9 +320,11 @@
         Expenses
     </button>
 
-    <button type="button" onclick="openAddCustomer()">
-        <span>👤</span>
-        Add Customer
+    <button type="button"
+        data-roles="owner manager sales_representative"
+        onclick="openAddCustomer()">
+    <span>👤</span>
+    Add Customer
     </button>
 
     <button type="button"
@@ -500,7 +502,9 @@
             <p>Daily figures will appear here.</p>
         </div>
 
-        <div class="form-group" style="margin-top:20px;">
+        <div class="form-group"
+     style="margin-top:20px;"
+     data-roles="owner manager">
             <label for="closingNote">Closing Note (Optional)</label>
             <textarea
                 id="closingNote"
@@ -796,10 +800,8 @@
          hidden>
 
     <div class="page-heading">
-        <button type="button"
-        data-roles="owner manager sales_representative"
-        onclick="openAddCustomer()">
-            ← Back
+        <button class="back-button" onclick="closeCustomersScreen()">
+    ← Back
         </button>
 
         <h2>Customer Management</h2>
@@ -889,10 +891,10 @@
 
         </section>
 <!-- EXPENSE MANAGEMENT SCREEN -->
-<section id="expensesScreen"
-         data-roles="owner manager accountant viewer"
+<section id="employeesScreen"
+         class="screen"
+         data-roles="owner"
          hidden>
-
     <div class="page-heading">
         <button class="back-button" onclick="closeExpensesScreen()">
             ← Back
@@ -1098,7 +1100,10 @@
     <script src="script.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <!-- VENDORA PRINTER SETTINGS -->
-<section id="printerSettings" class="section" hidden>
+<section id="printerSettings"
+         class="section"
+         data-roles="owner"
+         hidden>
 
     <div class="card">
         <h2>🖨️ Printer Settings</h2>
