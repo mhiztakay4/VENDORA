@@ -482,7 +482,7 @@ const roleLoaded = await loadCurrentBusinessRole();
 if (!roleLoaded) {
     throw new Error("You do not have access to this business.");
 }
-
+applyRoleBasedUI();
 await loadAllCloudData();
 
         if (!cloudReady) {
