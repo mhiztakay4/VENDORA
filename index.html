@@ -238,6 +238,35 @@
     </p>
 
 </form>
+        <!-- UPDATE PASSWORD FORM -->
+<form id="updatePasswordForm" hidden>
+
+    <h2>Create a New Password</h2>
+    <p>Choose a new password for your Vendora account.</p>
+
+    <div class="form-group">
+        <label for="newPassword">New Password</label>
+        <input type="password"
+               id="newPassword"
+               minlength="8"
+               placeholder="Enter new password"
+               required>
+    </div>
+
+    <div class="form-group">
+        <label for="confirmNewPassword">Confirm New Password</label>
+        <input type="password"
+               id="confirmNewPassword"
+               minlength="8"
+               placeholder="Confirm new password"
+               required>
+    </div>
+
+    <button type="submit" class="primary-button">
+        Update Password
+    </button>
+
+</form>
         <p id="authMessage" role="status"></p>
 
     </div>
