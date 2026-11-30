@@ -2476,7 +2476,56 @@ async function completeEmployeeInvitation(token) {
         );
     }
 }
+// SHOW FORGOT PASSWORD FORM
+$("forgotPasswordLink")?.addEventListener("click", function (event) {
+    event.preventDefault();
 
+    $("loginForm").hidden = true;
+    $("registerForm").hidden = true;
+    $("forgotPasswordForm").hidden = false;
+
+    clearAuthMessage();
+});
+
+// RETURN TO LOGIN
+$("backToLogin")?.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    $("forgotPasswordForm").hidden = true;
+    $("registerForm").hidden = true;
+    $("loginForm").hidden = false;
+
+    clearAuthMessage();
+});
+
+// SEND PASSWORD RESET EMAIL
+$("forgotPasswordForm")?.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    clearAuthMessage();
+
+    const email = $("resetEmail")?.value.trim();
+
+    if (!email) {
+        showAuthMessage("Enter your registered email address.");
+        return;
+    }
+
+    try {
+        const { error } = await db.auth.resetPasswordForEmail(email, {
+            redirectTo: window.location.origin
+        });
+
+        if (error) throw error;
+
+        showAuthMessage(
+            "If an account exists for this email, a password-reset link will be sent."
+        );
+
+    } catch (error) {
+        console.error("Password reset error:", error);
+        showAuthMessage(error.message || "Unable to send reset email.");
+    }
+});
 // ==========================================
 // PART 6: AUTHENTICATION
 // ==========================================
