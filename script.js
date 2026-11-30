@@ -2940,9 +2940,9 @@ if (selector) {
             cloudReady = false;
 
             showUnauthenticatedApp();
-        }
+                }
     });
-}
+
     // Check current login session
     db.auth.getSession().then(async ({ data, error }) => {
         if (error) {
