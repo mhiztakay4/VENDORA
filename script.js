@@ -2987,6 +2987,7 @@ if (selector) {
             }
         });
     }
+}
 // Start the application
 if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initializeApp);
