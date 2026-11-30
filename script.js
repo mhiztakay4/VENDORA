@@ -2799,7 +2799,61 @@ async function logoutUser() {
         showAlert("Unable to log out. Please try again.");
     }
 }
+// UPDATE USER PASSWORD
+async function updateUserPassword(event) {
+    event.preventDefault();
+    clearAuthMessage();
 
+    const password = $("newPassword")?.value;
+    const confirmPassword = $("confirmNewPassword")?.value;
+
+    if (!password || password.length < 8) {
+        showAuthMessage("Password must be at least 8 characters.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showAuthMessage("Passwords do not match.");
+        return;
+    }
+
+    try {
+        const { error } = await db.auth.updateUser({
+            password: password
+        });
+
+        if (error) throw error;
+
+        await db.auth.signOut();
+
+        $("updatePasswordForm").reset();
+        $("updatePasswordForm").hidden = true;
+        $("loginForm").hidden = false;
+
+        showUnauthenticatedApp();
+        showAuthMessage("Password updated successfully. Please sign in.");
+
+    } catch (error) {
+        console.error("Password update error:", error);
+        showAuthMessage(error.message || "Unable to update password.");
+    }
+}
+// Track password recovery sessions
+let isPasswordRecovery = false;
+
+// Display the password update form
+function showPasswordRecoveryForm() {
+    isPasswordRecovery = true;
+
+    showUnauthenticatedApp();
+
+    $("loginForm").hidden = true;
+    $("registerForm").hidden = true;
+    $("forgotPasswordForm").hidden = true;
+    $("updatePasswordForm").hidden = false;
+
+    clearAuthMessage();
+}
 // ==========================================
 // PART 6B: APPLICATION INITIALIZATION
 // ==========================================
@@ -2821,6 +2875,10 @@ function initializeApp() {
     // Authentication forms
     $("loginForm")?.addEventListener("submit", loginUser);
     $("registerForm")?.addEventListener("submit", registerUser);
+    $("updatePasswordForm")?.addEventListener(
+    "submit",
+    updateUserPassword
+);
     // Employee invitation buttons
 $("employeeRegisterBtn")?.addEventListener(
     "click",
@@ -2868,6 +2926,10 @@ $("employeeInviteForm")?.addEventListener(
         }
 
         if (data.session?.user) {
+                if (isPasswordRecovery) {
+        showPasswordRecoveryForm();
+        return;
+                }
 
     const invitationToken = getInvitationToken();
 
@@ -2888,6 +2950,10 @@ $("employeeInviteForm")?.addEventListener(
 
     // Listen for login/logout changes
     db.auth.onAuthStateChange((event, session) => {
+            if (event === "PASSWORD_RECOVERY") {
+        showPasswordRecoveryForm();
+        return;
+            }
         if (event === "SIGNED_OUT") {
             currentUser = null;
             currentBusiness = null;
