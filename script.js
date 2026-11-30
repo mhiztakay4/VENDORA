@@ -2942,7 +2942,7 @@ if (selector) {
             showUnauthenticatedApp();
         }
     });
-}
+
     // Check current login session
     db.auth.getSession().then(async ({ data, error }) => {
         if (error) {
