@@ -2916,7 +2916,33 @@ $("employeeInviteForm")?.addEventListener(
     $("productSearch")?.addEventListener("input", filterProducts);
     $("customerSearch")?.addEventListener("input", filterCustomers);
     $("expenseSearch")?.addEventListener("input", filterExpenses);
+    
+    // Listen for login/logout changes
+    db.auth.onAuthStateChange((event, session) => {
+            if (event === "PASSWORD_RECOVERY") {
+        showPasswordRecoveryForm();
+        return;
+            }
+        if (event === "SIGNED_OUT") {
+            currentUser = null;
+            currentBusiness = null;
+            availableBusinesses = [];
 
+const selector = $("businessSwitcher");
+if (selector) {
+    selector.innerHTML = "";
+    selector.style.display = "none";
+}
+            products = [];
+            customers = [];
+            sales = [];
+            expenses = [];
+            cloudReady = false;
+
+            showUnauthenticatedApp();
+        }
+    });
+}
     // Check current login session
     db.auth.getSession().then(async ({ data, error }) => {
         if (error) {
@@ -2948,32 +2974,7 @@ $("employeeInviteForm")?.addEventListener(
         }
     });
 
-    // Listen for login/logout changes
-    db.auth.onAuthStateChange((event, session) => {
-            if (event === "PASSWORD_RECOVERY") {
-        showPasswordRecoveryForm();
-        return;
-            }
-        if (event === "SIGNED_OUT") {
-            currentUser = null;
-            currentBusiness = null;
-            availableBusinesses = [];
 
-const selector = $("businessSwitcher");
-if (selector) {
-    selector.innerHTML = "";
-    selector.style.display = "none";
-}
-            products = [];
-            customers = [];
-            sales = [];
-            expenses = [];
-            cloudReady = false;
-
-            showUnauthenticatedApp();
-        }
-    });
-}
     // Reports date selector
     const reportPeriod = $("reportPeriod");
 
