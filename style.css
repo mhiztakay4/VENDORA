@@ -1,0 +1,3794 @@
+:root {
+    --navy: #101B35;
+    --green: #10B981;
+    --white: #FFFFFF;
+    --bg: #F5F7FA;
+    --text: #263247;
+    --muted: #8993A5;
+    --border: #E8ECF2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.app-container {
+    max-width: 1100px;
+    margin: auto;
+    min-height: 100vh;
+    padding-bottom: 85px;
+}
+
+.topbar {
+    background: var(--navy);
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    background: var(--green);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.brand h2 {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.brand small {
+    color: #B8C4D7;
+    font-size: 11px;
+}
+
+.profile-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: var(--navy);
+    font-weight: bold;
+}
+
+.main-content {
+    padding: 22px;
+}
+
+.welcome {
+    margin-bottom: 22px;
+}
+
+.welcome p {
+    color: var(--muted);
+    margin-bottom: 7px;
+}
+
+.welcome h1 {
+    color: var(--navy);
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.welcome small {
+    color: var(--muted);
+}
+
+.business-card {
+    background: linear-gradient(120deg, #101B35, #1D365D);
+    color: white;
+    padding: 25px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(16,27,53,0.12);
+}
+
+.business-card span {
+    color: #C4D0E1;
+    font-size: 13px;
+}
+
+.business-card h2 {
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.business-card small {
+    color: #B8C4D7;
+    font-size: 11px;
+}
+
+.revenue-icon {
+    background: var(--green);
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 25px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    margin-bottom: 27px;
+}
+
+.stat-card {
+    background: white;
+    padding: 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-card h3 {
+    color: var(--navy);
+    margin: 12px 0 6px;
+    font-size: 18px;
+}
+
+.stat-card small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.quick-section h2,
+.transactions h2 {
+    color: var(--navy);
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.action-grid button {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 18px 10px;
+    font-weight: bold;
+    color: var(--navy);
+    cursor: pointer;
+}
+
+.action-grid button span {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 9px;
+    color: var(--green);
+}
+
+.transaction-item {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.transaction-item strong {
+    font-size: 13px;
+}
+
+.transaction-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.income {
+    color: var(--green);
+}
+
+.expense {
+    color: #E05B5B;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1100px;
+    background: white;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 5px;
+    z-index: 10;
+}
+
+.bottom-nav button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.bottom-nav small {
+    display: block;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.bottom-nav .active {
+    color: var(--green);
+}
+
+@media (min-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .action-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+/* ==========================================
+   VENDORA NEW SALE SCREEN
+========================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+#newSaleScreen {
+    padding: 22px;
+    animation: screenFade 0.3s ease;
+}
+
+@keyframes screenFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-heading {
+    margin-bottom: 22px;
+}
+
+.page-heading h1 {
+    color: var(--navy);
+    font-size: 25px;
+    margin: 15px 0 8px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.back-button {
+    background: white;
+    color: var(--navy);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-card {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 18px rgba(16, 27, 53, 0.05);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.10);
+}
+
+.form-group small {
+    display: block;
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.sale-total-card {
+    background: linear-gradient(120deg, #101B35, #1D365D);
+    color: white;
+    padding: 22px;
+    border-radius: 14px;
+    margin: 25px 0;
+}
+
+.sale-total-card span {
+    color: #C4D0E1;
+    font-size: 13px;
+}
+
+.sale-total-card h2 {
+    font-size: 30px;
+    margin-top: 10px;
+    color: white;
+}
+
+.primary-button,
+.secondary-button {
+    width: 100%;
+    padding: 15px;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.primary-button {
+    background: var(--green);
+    color: white;
+    border: none;
+}
+
+.primary-button:active {
+    transform: scale(0.98);
+}
+
+.secondary-button {
+    background: white;
+    color: var(--navy);
+    border: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+    #newSaleScreen {
+        max-width: 650px;
+        margin: auto;
+    }
+}
+/* SALES HISTORY */
+
+.sales-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.sales-summary-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.sales-summary-card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.sales-summary-card h2 {
+    color: var(--navy);
+    font-size: 20px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.sales-search {
+    margin-bottom: 20px;
+}
+
+.sales-search input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.sales-search input:focus {
+    border-color: var(--green);
+}
+
+.sales-history-container {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 17px;
+}
+
+.sales-history-heading h2 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.sales-history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.sales-history-item:last-child {
+    border-bottom: none;
+}
+
+.sales-history-item p {
+    font-size: 13px;
+    margin-top: 6px;
+    color: var(--text);
+}
+
+.sales-history-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.sales-history-amount {
+    color: var(--green);
+    font-size: 14px;
+    white-space: nowrap;
+}
+/* VENDORA RECEIPT DESIGN */
+
+#vendoraReceiptOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+#vendoraReceipt {
+    background: #fff;
+    color: #222;
+    width: 100%;
+    max-width: 420px;
+    padding: 22px;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.receipt-header {
+    text-align: center;
+}
+
+.receipt-logo {
+    width: 65px !important;
+    height: 65px !important;
+    max-width: 65px;
+    max-height: 65px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+#vendoraReceipt table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+#vendoraReceipt th,
+#vendoraReceipt td {
+    padding: 8px 4px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.receipt-total {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.receipt-thank-you {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.receipt-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.receipt-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #101B35;
+    color: white;
+    font-weight: bold;
+}
+/* VENDORA RECEIPT */
+
+#vendoraReceiptOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+#vendoraReceipt {
+    background: #fff;
+    color: #222;
+    width: 100%;
+    max-width: 420px;
+    padding: 22px;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+#.receipt-logo {
+    width: 45px !important;
+    height: 45px !important;
+    max-width: 45px !important;
+    max-height: 45px !important;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 6px;
+}
+
+.receipt-header {
+    text-align: center;
+}
+.receipt-business-header {
+    text-align: center;
+    line-height: 1.4;
+}
+
+.receipt-business-header p {
+    display: inline;
+    font-size: 8px !important;
+    margin: 0;
+    padding: 0;
+}
+
+.receipt-business-header p:not(:last-child)::after {
+    content: " | ";
+    font-weight: bold;
+}
+
+#vendoraReceipt .receipt-header p:not(:last-child)::after {
+    content: " | ";
+    font-weight: bold;
+}
+#vendoraReceipt table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+#vendoraReceipt th,
+#vendoraReceipt td {
+    padding: 8px 4px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.receipt-total {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.receipt-thank-you {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.receipt-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.receipt-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #101B35;
+    color: white;
+    font-weight: bold;
+}
+/* VENDORA AUTHENTICATION */
+
+.auth-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #F5F7FA;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    background: #ffffff;
+    padding: 30px 24px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(16, 27, 53, 0.08);
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-brand .brand-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #10B981;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    border-radius: 14px;
+}
+
+.auth-brand h1 {
+    color: #101B35;
+    margin: 0;
+}
+
+.auth-brand p {
+    color: #777;
+    font-size: 13px;
+}
+
+.auth-card h2 {
+    color: #101B35;
+    margin-bottom: 8px;
+}
+
+.auth-card form > p {
+    color: #777;
+    font-size: 14px;
+}
+
+.auth-card .form-group {
+    margin-top: 18px;
+}
+
+.auth-card input,
+.auth-card textarea,
+.auth-card select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.auth-card .primary-button {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.auth-switch a {
+    color: #10B981;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#authMessage {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+/* Ensure hidden sections stay hidden */
+[hidden] {
+    display: none !important;
+}
+/* VENDORA RECEIPT POPUP */
+.receipt-modal {
+position: fixed;
+inset: 0;
+z-index: 99999;
+background: rgba(0, 0, 0, 0.7);
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 15px;
+overflow-y: auto;
+}
+
+.receipt-content {
+background: #ffffff;
+color: #222222;
+width: 100%;
+max-width: 420px;
+}
+/* =================================
+VENDORA PROFESSIONAL RECEIPT
+================================= */
+
+.receipt-modal {
+position: fixed;
+inset: 0;
+z-index: 99999;
+background: rgba(5, 12, 25, 0.82);
+backdrop-filter: blur(7px);
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 18px;
+overflow-y: auto;
+}
+
+.receipt-modal[hidden] {
+display: none !important;
+}
+
+.receipt-content {
+box-sizing: border-box;
+background: #ffffff;
+color: #202938;
+width: 100%;
+max-width: 430px;
+max-height: 65vh;
+overflow-y: auto;
+padding: 26px 22px;
+border-radius: 18px 18px 0 0;
+box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.receipt-business-header {
+text-align: center;
+line-height: 1.5;
+}
+
+.receipt-business-header h2 {
+color: #14213d;
+font-size: 22px;
+font-weight: 800;
+margin: 8px 0;
+}
+
+.receipt-business-header p {
+color: #64748b;
+font-size: 12px;
+margin: 3px 0;
+}
+
+#receiptBusinessLogo {
+max-width: 65px;
+max-height: 65px;
+object-fit: contain;
+margin: 0 auto 8px;
+}
+
+.receipt-content hr {
+border: none;
+border-top: 1px dashed #cbd5e1;
+margin: 17px 0;
+}
+
+.receipt-content h3 {
+color: #14213d;
+font-size: 15px;
+font-weight: 800;
+}
+
+.receipt-content p {
+font-size: 13px;
+line-height: 1.6;
+}
+
+.receipt-item {
+padding: 9px 0;
+border-bottom: 1px solid #edf0f4;
+}
+
+.receipt-item p {
+margin: 3px 0;
+}
+
+#receiptTotal {
+color: #059669;
+font-weight: 800;
+}
+
+.receipt-printer-settings {
+width: 100%;
+max-width: 430px;
+background: #ffffff;
+padding: 12px 18px;
+border-top: 1px solid #edf0f4;
+}
+
+.receipt-printer-settings label {
+display: block;
+color: #475569;
+font-size: 12px;
+font-weight: 600;
+margin-bottom: 7px;
+}
+
+.receipt-printer-settings select {
+width: 100%;
+padding: 11px;
+border: 1px solid #dbe2ea;
+border-radius: 9px;
+background: #f8fafc;
+color: #1e293b;
+font-size: 13px;
+}
+
+.receipt-actions {
+display: flex;
+gap: 9px;
+width: 100%;
+max-width: 430px;
+padding: 14px;
+background: #ffffff;
+border-radius: 0 0 18px 18px;
+box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.receipt-actions button {
+flex: 1;
+min-width: 0;
+padding: 12px 7px;
+border: none;
+border-radius: 9px;
+background: #14213d;
+color: #ffffff;
+font-size: 12px;
+font-weight: 700;
+cursor: pointer;
+transition: 0.2s ease;
+}
+
+.receipt-actions button:first-child {
+background: #059669;
+}
+
+.receipt-actions button:nth-child(2) {
+background: #2563eb;
+}
+
+.receipt-actions button:last-child {
+background: #e9eef5;
+color: #334155;
+}
+
+.receipt-actions button:active {
+transform: scale(0.96);
+}
+
+/* Thermal receipt widths */
+.receipt-content.thermal-58 {
+width: 58mm;
+max-width: 58mm;
+padding: 4mm;
+font-size: 11px;
+border-radius: 0;
+box-shadow: none;
+}
+
+.receipt-content.thermal-80 {
+width: 80mm;
+max-width: 80mm;
+padding: 5mm;
+font-size: 12px;
+border-radius: 0;
+box-shadow: none;
+}
+
+/* Print adjustments */
+@media print {
+@page {
+margin: 0;
+}
+
+body * {
+    visibility: hidden;
+}
+
+#receiptContent,
+#receiptContent * {
+    visibility: visible;
+}
+
+#receiptContent {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-height: none;
+    overflow: visible;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.receipt-actions,
+.receipt-printer-settings {
+    display: none !important;
+}
+
+}
+
+@media (max-width: 380px) {
+.receipt-actions {
+gap: 6px;
+padding: 10px;
+}
+
+.receipt-actions button {
+    font-size: 11px;
+    padding: 11px 4px;
+}
+
+    }
+
+/* SALES HISTORY ACTION BUTTONS */
+
+.transaction-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.transaction-actions button {
+    border: none;
+    padding: 7px 9px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.receipt-view-btn {
+    background: #EAF2FF;
+    color: #2563EB;
+}
+
+.receipt-print-btn {
+    background: #F3E8FF;
+    color: #7E22CE;
+}
+
+.receipt-download-btn {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.transaction-actions button:active {
+    transform: scale(0.96);
+}
+
+.sale-amount {
+    display: block;
+    color: var(--green);
+    margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+    .transaction-actions button {
+        flex: 1 1 100%;
+        padding: 8px;
+    }
+}
+/* ==========================================
+VENDORA PREMIUM DARK FINTECH THEME
+========================================== */
+
+:root {
+--navy: #101010;
+--green: #20C997;
+--white: #FFFFFF;
+--bg: #151515;
+--text: #F5F5F5;
+--muted: #A3A3A3;
+--border: #333333;
+}
+
+/* Main background */
+body {
+background: #151515;
+color: #F5F5F5;
+}
+
+.app-container {
+background: #151515;
+}
+
+/* Header */
+.topbar {
+background: #101010;
+color: #FFFFFF;
+border-bottom: 1px solid #292929;
+}
+
+.brand small {
+color: #A3A3A3;
+}
+
+.profile-btn {
+background: #FFFFFF;
+color: #101010;
+}
+
+/* Main content */
+.main-content {
+background: #151515;
+}
+
+.welcome h1,
+.page-heading h1,
+.quick-section h2,
+.transactions h2,
+.sales-history-heading h2 {
+color: #FFFFFF;
+}
+
+/* Business balance card */
+.business-card {
+background: linear-gradient(120deg, #20C997, #13A77D);
+color: #062D25;
+box-shadow: none;
+}
+
+.business-card span,
+.business-card small {
+color: #064E3B;
+}
+
+.revenue-icon {
+background: #101010;
+color: #20C997;
+}
+
+/* Statistics cards */
+.stat-card,
+.sales-summary-card {
+background: #242424;
+border: 1px solid #303030;
+}
+
+.stat-card span,
+.stat-card small,
+.sales-summary-card span {
+color: #A3A3A3;
+}
+
+.stat-card h3,
+.sales-summary-card h2 {
+color: #20C997;
+}
+
+/* Quick action cards */
+.action-grid button {
+background: #242424;
+color: #FFFFFF;
+border: 1px solid #303030;
+}
+
+.action-grid button span {
+color: #20C997;
+}
+
+/* Transaction cards */
+.transaction-item,
+.sales-history-container {
+background: #242424;
+border: 1px solid #303030;
+color: #FFFFFF;
+}
+
+.transaction-item strong {
+color: #FFFFFF;
+}
+
+/* Sales history */
+.sales-history-item {
+border-bottom-color: #383838;
+}
+
+.sales-history-item p {
+color: #FFFFFF;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+background: #101010;
+border-top: 1px solid #303030;
+}
+
+.bottom-nav button {
+color: #929292;
+}
+
+.bottom-nav .active {
+color: #20C997;
+}
+
+/* Forms and product cards */
+.form-card,
+.product-item {
+background: #242424;
+border: 1px solid #333333;
+color: #FFFFFF;
+}
+
+.form-card h2,
+.form-group label {
+color: #FFFFFF;
+}
+
+.form-group input,
+.form-group select,
+.sales-search input {
+background: #303030;
+border: 1px solid #454545;
+color: #FFFFFF;
+}
+
+.form-group input::placeholder,
+.sales-search input::placeholder {
+color: #A3A3A3;
+}
+
+.back-button,
+.secondary-button {
+background: #303030;
+color: #FFFFFF;
+border-color: #454545;
+}
+
+.sale-total-card {
+background: linear-gradient(120deg, #20C997, #13A77D);
+color: #062D25;
+}
+
+.sale-total-card span,
+.sale-total-card h2 {
+color: #062D25;
+}
+
+/* Authentication */
+.auth-screen {
+background: #151515;
+}
+
+.auth-card {
+background: #242424;
+color: #FFFFFF;
+}
+
+.auth-card h1,
+.auth-card h2 {
+color: #FFFFFF;
+}
+
+.auth-card input,
+.auth-card select,
+.auth-card textarea {
+background: #303030;
+color: #FFFFFF;
+border-color: #454545;
+}
+
+/* Preserve receipt readability */
+.receipt-content,
+#vendoraReceipt,
+#vendoraReceiptOverlay #vendoraReceipt {
+background: #FFFFFF;
+color: #222222;
+}
+/* Vendora Revenue Card Upgrade */
+.business-card {
+    min-height: 155px;
+    padding: 24px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.revenue-info span {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.revenue-info h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 12px 0 8px;
+}
+
+.revenue-info small {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.revenue-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    background: rgba(255, 255, 255, 0.2);
+}
+/* Dashboard Statistics Upgrade */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0 25px;
+}
+
+.stat-card {
+    padding: 18px;
+    border-radius: 18px;
+    background: #202020;
+    border: 1px solid #333;
+    min-height: 115px;
+}
+
+.stat-card span {
+    color: #a3a3a3;
+    font-size: 12px;
+}
+
+.stat-card h3 {
+    color: #ffffff;
+    font-size: 20px;
+    margin: 12px 0 7px;
+    font-weight: 800;
+}
+
+.stat-card small {
+    color: #888;
+    font-size: 11px;
+}
+
+@media (max-width: 360px) {
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-card h3 {
+        font-size: 17px;
+    }
+}
+/* Vendora Quick Actions Upgrade */
+.quick-section {
+    margin: 25px 0;
+}
+
+.quick-section h2,
+.transactions h2 {
+    color: #f5f5f5;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.action-grid button {
+    min-height: 85px;
+    padding: 15px;
+    border-radius: 16px;
+    background: #202020;
+    border: 1px solid #333;
+    color: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.action-grid button span {
+    color: #20c997;
+    font-size: 22px;
+}
+
+.action-grid button:active {
+    transform: scale(0.97);
+}
+/* Vendora Recent Transactions Upgrade */
+.transactions {
+    margin: 28px 0 20px;
+}
+
+#recentTransactions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#recentTransactions > p {
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 16px;
+    padding: 20px;
+    color: #999;
+    font-size: 13px;
+    text-align: center;
+}
+
+.transaction-item {
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 16px;
+    padding: 16px;
+    color: #f5f5f5;
+}
+
+.transaction-item h4 {
+    color: #fff;
+    font-size: 14px;
+}
+
+.transaction-item small {
+    color: #999;
+}
+
+/* Vendora Business Header Upgrade */
+.business-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+#businessLogoDisplay {
+    flex-shrink: 0;
+    border: 2px solid rgba(32, 201, 151, 0.7);
+}
+
+.business-identity > div {
+    min-width: 0;
+}
+
+#businessNameDisplay {
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+#businessOwnerNameDisplay {
+    display: block;
+    color: #a3a3a3;
+    font-size: 12px;
+}
+/* =================================
+   VENDORA PREMIUM RECEIPT DESIGN
+================================= */
+
+.receipt-modal {
+    background: rgba(0, 0, 0, 0.82);
+    padding: 18px;
+    gap: 0;
+}
+
+.receipt-content {
+    background: #ffffff;
+    color: #222222;
+    width: 100%;
+    max-width: 420px;
+    max-height: 65vh;
+    overflow-y: auto;
+    padding: 28px 24px;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+
+#receiptBusinessName {
+    color: #101010;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+}
+
+#receiptContent > p:first-of-type {
+    color: #20C997;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+#receiptContent hr {
+    border: 0;
+    border-top: 1px dashed #cccccc;
+    margin: 17px 0;
+}
+
+#receiptContent > p {
+    text-align: left;
+    font-size: 12px;
+    color: #555555;
+    margin: 10px 0;
+}
+
+#receiptContent > p span {
+    color: #111111;
+    font-weight: bold;
+}
+
+#receiptItems {
+    text-align: left;
+    color: #333333;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+#receiptContent h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #101010;
+    font-size: 18px;
+    margin: 20px 0;
+}
+
+#receiptContent > p:last-child {
+    text-align: center;
+    color: #20A77D;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.receipt-printer-settings {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 12px 18px;
+    color: #222222;
+    font-size: 12px;
+}
+
+.receipt-printer-settings select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 8px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #222222;
+}
+
+.receipt-actions {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 12px 18px 18px;
+    border-radius: 0 0 18px 18px;
+    display: flex;
+    gap: 10px;
+}
+
+.receipt-actions button {
+    flex: 1;
+    padding: 13px 8px;
+    border: none;
+    border-radius: 9px;
+    background: #20C997;
+    color: #101010;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.receipt-actions button:last-child {
+    background: #eeeeee;
+    color: #222222;
+}
+
+.receipt-actions button:active {
+    transform: scale(0.97);
+}
+/* Dashboard Recent Transaction Receipt Button */
+.transaction-item .transaction-actions {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.transaction-item .receipt-view-btn {
+    background: #20C997;
+    color: #101010;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 16px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.transaction-item .receipt-view-btn:active {
+    transform: scale(0.97);
+}
+.transaction-item .transaction-actions {
+    width: auto;
+    margin-top: 8px;
+}
+
+.transaction-item .receipt-view-btn {
+    width: auto;
+    min-width: 120px;
+    padding: 9px 13px;
+}
+/* Compact View Receipt Buttons */
+.transaction-actions {
+    width: auto !important;
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    margin-top: 10px;
+}
+
+.transaction-actions .receipt-view-btn {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 9px 13px !important;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .transaction-actions .receipt-view-btn {
+        flex: 0 0 auto !important;
+        width: auto !important;
+    }
+}
+/* Vendora Owner Profile Button */
+.profile-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border: 2px solid #20C997;
+    border-radius: 50%;
+    background: #20C997;
+    color: #101010;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+/* =================================
+   VENDORA RECEIPT BUSINESS HEADER
+================================= */
+
+.receipt-business-header {
+    text-align: center;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+#receiptBusinessLogo {
+    display: block;
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    margin: 0 auto 10px;
+}
+
+#receiptBusinessName {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 5px 0 8px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+#receiptBusinessEmail,
+#receiptBusinessPhone,
+#receiptBusinessAddress {
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 3px 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.receipt-content > h3 {
+    text-align: center;
+}
+
+/* Smaller header for thermal printers */
+.receipt-content.thermal-58 #receiptBusinessLogo {
+    width: 60px;
+    height: 60px;
+}
+
+.receipt-content.thermal-80 #receiptBusinessLogo {
+    width: 70px;
+    height: 70px;
+}
+
+@media print {
+    .receipt-business-header {
+        text-align: center;
+    }
+
+    #receiptBusinessLogo {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    }
+@media print {
+    #receiptBusinessLogo {
+        width: 30px !important;
+        height: 30px !important;
+        max-width: 30px !important;
+        max-height: 30px !important;
+        object-fit: contain !important;
+    }
+}
+/* =================================
+   VENDORA PROFESSIONAL REPORTS PAGE
+================================= */
+
+.reports-page {
+    padding: 20px;
+    padding-bottom: 35px;
+    color: #f8fafc;
+}
+
+.reports-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.reports-header h1 {
+    font-size: 27px;
+    font-weight: 800;
+    margin: 8px 0;
+    color: #ffffff;
+}
+
+.reports-header p {
+    color: #aab3c2;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.reports-tag,
+.section-label {
+    color: #f59e0b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.report-filter-card,
+.report-results-card,
+.report-download-card {
+    background: #202b3b;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+}
+
+.report-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.report-card-heading h2 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 750;
+    margin: 7px 0;
+}
+
+.report-card-heading p {
+    color: #aab3c2;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.report-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: rgba(245,158,11,0.13);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.reports-page .form-group {
+    margin-bottom: 17px;
+}
+
+.reports-page .form-group label {
+    display: block;
+    color: #dce3ed;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.reports-page select,
+.reports-page input[type="date"] {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    border: 1px solid #3c4a60;
+    background: #111b2a;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+.reports-page select:focus,
+.reports-page input[type="date"]:focus {
+    border-color: #f59e0b;
+}
+
+.report-generate-btn {
+    width: 100%;
+    min-height: 49px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #20c997, #18a878);
+    color: #172033;
+    font-size: 14px;
+    font-weight: 800;
+    border: none;
+    margin-top: 5px;
+}
+
+.report-results-content {
+    color: #ffffff;
+}
+
+.report-empty-state {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.report-empty-state span {
+    font-size: 38px;
+}
+
+.report-empty-state h3 {
+    margin: 12px 0 7px;
+    font-size: 16px;
+}
+
+.report-empty-state p {
+    color: #aab3c2;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.report-download-options {
+    display: grid;
+    gap: 12px;
+}
+
+.report-download-btn {
+    width: 100%;
+    min-height: 67px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 15px;
+    border-radius: 13px;
+    border: 1px solid #3b485b;
+    background: #111b2a;
+    color: #ffffff;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.report-download-btn:active {
+    transform: scale(0.98);
+}
+
+.download-format-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: rgba(32,201,151,0.13);
+    font-size: 20px;
+}
+
+.report-download-btn strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.report-download-btn small {
+    display: block;
+    color: #aab3c2;
+    font-size: 11px;
+}
+
+.download-arrow {
+    margin-left: auto;
+    color: #f59e0b;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 600px) {
+    .reports-page {
+        padding: 14px;
+        padding-bottom: 30px;
+    }
+
+    .reports-header h1 {
+        font-size: 24px;
+    }
+
+    .report-filter-card,
+    .report-results-card,
+    .report-download-card {
+        padding: 16px;
+        border-radius: 15px;
+    }
+}
+/* VENDORA FINANCIAL REPORT CARDS */
+
+.report-period-label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 14px;
+    margin-bottom: 16px;
+    background: rgba(32, 201, 151, 0.08);
+    border: 1px solid rgba(32, 201, 151, 0.2);
+    border-radius: 12px;
+}
+
+.report-period-label span {
+    color: #20c997;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.report-period-label strong {
+    color: #fff;
+    font-size: 14px;
+}
+
+.financial-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.financial-stat {
+    min-width: 0;
+    padding: 15px;
+    border-radius: 15px;
+    background: #111b2a;
+    border: 1px solid #344257;
+}
+
+.financial-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+
+.financial-stat-top span:first-child {
+    color: #aab3c2;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.financial-stat-icon {
+    font-size: 19px;
+}
+
+.financial-stat h3 {
+    color: #fff;
+    font-size: clamp(15px, 4vw, 21px);
+    font-weight: 800;
+    margin: 15px 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.financial-stat small {
+    color: #8995a8;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.revenue-stat {
+    border-top: 3px solid #20c997;
+}
+
+.cost-stat {
+    border-top: 3px solid #60a5fa;
+}
+
+.expense-stat {
+    border-top: 3px solid #f59e0b;
+}
+
+.profit-stat {
+    border-top: 3px solid #20c997;
+}
+
+.report-extra-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    padding: 16px;
+    background: #111b2a;
+    border: 1px solid #344257;
+    border-radius: 13px;
+}
+
+.report-extra-summary div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.report-extra-summary span {
+    color: #aab3c2;
+    font-size: 11px;
+}
+
+.report-extra-summary strong {
+    color: #20c997;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.report-warning {
+    margin-top: 14px;
+    padding: 13px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: #fbbf24;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 360px) {
+    .financial-summary-grid {
+        grid-template-columns: 1fr;
+    }
+    }
+/* ==========================================
+   VENDORA PREMIUM DASHBOARD REDESIGN
+========================================== */
+
+/* Dashboard layout */
+#dashboardScreen {
+    max-width: 100%;
+    animation: screenFade 0.3s ease;
+}
+
+.main-content {
+    padding: 18px;
+}
+
+/* Welcome section */
+#dashboardScreen .welcome {
+    margin: 5px 0 22px;
+}
+
+#dashboardScreen .welcome p {
+    color: #20C997;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+#dashboardScreen .welcome h1 {
+    color: #FFFFFF;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+#dashboardScreen .welcome small {
+    color: #A3A3A3;
+    font-size: 12px;
+}
+
+/* Revenue overview */
+#dashboardScreen .business-card {
+    min-height: 145px;
+    padding: 23px;
+    margin-bottom: 18px;
+    border-radius: 20px;
+    background: linear-gradient(125deg, #087F62, #20C997);
+    color: #061F19;
+    box-shadow: 0 10px 25px rgba(32, 201, 151, 0.12);
+}
+
+#dashboardScreen .business-card span {
+    color: rgba(0, 0, 0, 0.7);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#dashboardScreen .business-card h2 {
+    color: #062D25;
+    font-size: clamp(23px, 6vw, 31px);
+    font-weight: 800;
+    margin: 12px 0 7px;
+    overflow-wrap: anywhere;
+}
+
+#dashboardScreen .business-card small {
+    color: rgba(0, 0, 0, 0.65);
+    font-size: 11px;
+}
+
+#dashboardScreen .revenue-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.15);
+    color: #FFFFFF;
+    font-size: 23px;
+}
+
+/* Financial statistics */
+#dashboardScreen .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+    margin: 18px 0 27px;
+}
+
+#dashboardScreen .stat-card {
+    min-width: 0;
+    min-height: 105px;
+    padding: 15px;
+    border-radius: 16px;
+    background: #202020;
+    border: 1px solid #333333;
+    transition: transform 0.2s ease;
+}
+
+#dashboardScreen .stat-card span {
+    color: #A3A3A3;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#dashboardScreen .stat-card h3 {
+    color: #20C997;
+    font-size: clamp(16px, 4vw, 21px);
+    font-weight: 800;
+    margin: 11px 0 6px;
+    overflow-wrap: anywhere;
+}
+
+#dashboardScreen .stat-card small {
+    color: #858585;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+/* Quick actions */
+#dashboardScreen .quick-section {
+    margin: 27px 0;
+}
+
+#dashboardScreen .quick-section h2,
+#dashboardScreen .transactions h2 {
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+#dashboardScreen .action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 25px;
+}
+
+#dashboardScreen .action-grid button {
+    min-width: 0;
+    min-height: 70px;
+    padding: 10px 4px;
+    border-radius: 13px;
+    background: #202020;
+    border: 1px solid #353535;
+    color: #EDEDED;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#dashboardScreen .action-grid button span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    margin: 0;
+    border-radius: 9px;
+    background: rgba(32, 201, 151, 0.12);
+    color: #20C997;
+    font-size: 17px;
+}
+
+#dashboardScreen .action-grid button:active {
+    transform: scale(0.95);
+    background: #292929;
+}
+
+/* Recent transactions */
+#dashboardScreen .transactions {
+    margin: 28px 0 20px;
+}
+
+#dashboardScreen #recentTransactions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#dashboardScreen #recentTransactions > p {
+    background: #202020;
+    border: 1px solid #333333;
+    border-radius: 14px;
+    padding: 20px 12px;
+    color: #999999;
+    font-size: 12px;
+    text-align: center;
+}
+
+#dashboardScreen .transaction-item {
+    background: #202020;
+    border: 1px solid #333333;
+    border-radius: 14px;
+    padding: 14px;
+    color: #FFFFFF;
+}
+
+/* Tablet and desktop */
+@media (min-width: 768px) {
+    .main-content {
+        padding: 28px;
+    }
+
+    #dashboardScreen .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #dashboardScreen .action-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    #dashboardScreen .action-grid button {
+        min-height: 85px;
+        font-size: 12px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+    .main-content {
+        padding: 13px;
+    }
+
+    #dashboardScreen .action-grid {
+        gap: 6px;
+    }
+
+    #dashboardScreen .action-grid button {
+        min-height: 65px;
+        font-size: 9px;
+    }
+
+    #dashboardScreen .stat-card {
+        padding: 12px;
+    }
+    }
+/* Centre the fifth dashboard statistics card on mobile */
+@media (max-width: 767px) {
+    #dashboardScreen .stats-grid .stat-card:last-child {
+        grid-column: 1 / -1;
+        width: calc(50% - 6px);
+        justify-self: center;
+    }
+}
+.stock-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-top: 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.in-stock {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.low-stock {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.out-of-stock {
+    background: #fee2e2;
+    color: #991b1b;
+        }
+.stock-alert-section {
+    margin: 20px 0;
+    padding: 18px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #f1d5a5;
+}
+
+.stock-alert-heading h2 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.stock-alert-heading p {
+    font-size: 13px;
+    color: #777;
+}
+
+.dashboard-stock-alert {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.dashboard-stock-alert:last-child {
+    border-bottom: none;
+}
+
+.dashboard-stock-alert small {
+    display: block;
+    margin-top: 5px;
+    color: #777;
+}
+.stock-alert-section {
+margin: 22px 0;
+padding: 20px;
+background: #202020;
+border: 1px solid #3a3a3a;
+border-radius: 18px;
+color: #ffffff;
+}
+
+.stock-alert-heading h2 {
+color: #20c997;
+font-size: 19px;
+margin-bottom: 6px;
+}
+
+.stock-alert-heading p {
+color: #b5b5b5;
+font-size: 13px;
+}
+
+.dashboard-stock-alert {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+padding: 15px 0;
+border-bottom: 1px solid #383838;
+}
+
+.dashboard-stock-alert:last-child {
+border-bottom: none;
+}
+
+.dashboard-stock-alert strong {
+color: #ffffff;
+display: block;
+}
+
+.dashboard-stock-alert small {
+color: #b5b5b5;
+display: block;
+margin-top: 6px;
+}
+
+.dashboard-stock-alert .out-of-stock {
+background: #fee2e2;
+color: #991b1b;
+padding: 6px 10px;
+border-radius: 20px;
+font-size: 11px;
+font-weight: 700;
+}
+
+.dashboard-stock-alert .low-stock {
+background: #fef3c7;
+color: #92400e;
+padding: 6px 10px;
+border-radius: 20px;
+font-size: 11px;
+font-weight: 700;
+}
+.stock-alert-section {
+margin: 14px 0;
+padding: 12px 16px;
+border-radius: 14px;
+}
+
+.stock-alert-heading h2 {
+font-size: 16px;
+margin-bottom: 4px;
+}
+
+.stock-alert-heading p {
+font-size: 12px;
+margin-bottom: 4px;
+}
+
+.dashboard-stock-alert {
+padding: 9px 0;
+}
+
+.dashboard-stock-alert small {
+margin-top: 3px;
+}
+/* =================================
+   VENDORA PREMIUM SCREEN UPGRADES
+================================= */
+
+/* PAGE HEADINGS */
+#salesHistoryScreen .page-heading,
+#customersScreen .page-heading,
+#productsScreen .page-heading,
+#accountScreen .page-heading {
+    margin-bottom: 28px;
+}
+
+#salesHistoryScreen .page-heading h1,
+#customersScreen .page-heading h1,
+#customersScreen .page-heading h2,
+#productsScreen .page-heading h1,
+#accountScreen .page-heading h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 22px 0 8px;
+}
+
+#salesHistoryScreen .page-heading p,
+#customersScreen .page-heading p,
+#productsScreen .page-heading p,
+#accountScreen .page-heading p {
+    color: #aeb8c8;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* SUMMARY CARDS */
+#salesHistoryScreen .sales-summary-card,
+#customersScreen .sales-summary-card,
+#productsScreen .sales-summary-card {
+    background: #1e2b3e;
+    border: 1px solid #304057;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+#salesHistoryScreen .sales-summary-card span,
+#customersScreen .sales-summary-card span,
+#productsScreen .sales-summary-card span {
+    color: #b9c3d1;
+}
+
+#salesHistoryScreen .sales-summary-card h2,
+#customersScreen .sales-summary-card h3,
+#productsScreen .sales-summary-card h2 {
+    color: #20c997;
+    font-size: 25px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+/* SEARCH INPUTS */
+#salesHistoryScreen .sales-search input,
+#customersScreen .sales-search input,
+#productsScreen .sales-search input {
+    width: 100%;
+    background: #1e2b3e;
+    border: 1px solid #34445c;
+    border-radius: 14px;
+    padding: 17px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+
+#salesHistoryScreen .sales-search input:focus,
+#customersScreen .sales-search input:focus,
+#productsScreen .sales-search input:focus {
+    border-color: #20c997;
+}
+
+/* LIST CONTAINERS */
+#salesHistoryScreen .sales-history-container,
+#customersScreen .sales-history-container,
+#productsScreen .sales-history-container {
+    background: #1e2b3e;
+    border: 1px solid #304057;
+    border-radius: 20px;
+    padding: 22px;
+    margin-top: 22px;
+}
+
+#salesHistoryScreen .sales-history-heading h2,
+#customersScreen .sales-history-container h3,
+#productsScreen .sales-history-heading h2 {
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+/* TRANSACTION, CUSTOMER AND PRODUCT CARDS */
+#salesHistoryList > div,
+#customersList > div,
+#productsList > div {
+    background: #131e30;
+    border: 1px solid #34445c;
+    border-radius: 17px;
+    padding: 18px;
+    margin: 14px 0;
+    color: #ffffff;
+}
+
+/* PROFILE FORM */
+#accountScreen .form-card {
+    background: #1e2b3e;
+    border: 1px solid #304057;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+#accountScreen .form-group label {
+    color: #e0e6ef;
+    font-weight: 700;
+}
+
+#accountScreen input,
+#accountScreen textarea {
+    width: 100%;
+    background: #131e30;
+    border: 1px solid #34445c;
+    border-radius: 13px;
+    padding: 16px;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+#accountScreen textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+#accountScreen input:focus,
+#accountScreen textarea:focus {
+    border-color: #20c997;
+    outline: none;
+}
+
+/* BUTTONS */
+#salesHistoryScreen button,
+#customersScreen button,
+#productsScreen button,
+#accountScreen button {
+    border-radius: 12px;
+}
+
+/* MOBILE SPACING */
+@media (max-width: 600px) {
+    #salesHistoryScreen .sales-history-container,
+    #customersScreen .sales-history-container,
+    #productsScreen .sales-history-container,
+    #accountScreen .form-card {
+        padding: 16px;
+    }
+
+    #salesHistoryScreen .page-heading h1,
+    #customersScreen .page-heading h1,
+    #customersScreen .page-heading h2,
+    #productsScreen .page-heading h1,
+    #accountScreen .page-heading h1 {
+        font-size: 25px;
+    }
+}
+/* =====================================
+   VENDORA: EXPENSES MANAGEMENT
+===================================== */
+
+#expensesScreen,
+#customersScreen {
+    padding-bottom: 30px;
+}
+
+/* Page headings */
+#expensesScreen .page-heading,
+#customersScreen .page-heading {
+    margin-bottom: 28px;
+}
+
+#expensesScreen .page-heading h2,
+#customersScreen .page-heading h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-bottom: 8px;
+}
+
+#expensesScreen .page-heading p,
+#customersScreen .page-heading p {
+    color: #a8b6ce;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Summary cards */
+#expensesScreen .sales-summary-grid,
+#customersScreen .sales-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 24px 0;
+}
+
+#customersScreen .sales-summary-grid {
+    grid-template-columns: 1fr;
+}
+
+#expensesScreen .sales-summary-card,
+#customersScreen .sales-summary-card {
+    background: linear-gradient(145deg, #14243b, #0e1a2e);
+    border: 1px solid #294361;
+    border-radius: 20px;
+    padding: 22px 18px;
+    min-height: 125px;
+}
+
+#expensesScreen .sales-summary-card span,
+#customersScreen .sales-summary-card span {
+    color: #a8b6ce;
+    font-size: 14px;
+}
+
+#expensesScreen .sales-summary-card h2,
+#customersScreen .sales-summary-card h3 {
+    color: #08d6a0;
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+/* Search boxes */
+#expensesScreen .sales-search,
+#customersScreen .sales-search {
+    margin: 22px 0;
+}
+
+#expensesScreen .sales-search input,
+#customersScreen .sales-search input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 17px 20px;
+    border-radius: 17px;
+    border: 1px solid #294361;
+    background: #14243b;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+
+#expensesScreen .sales-search input:focus,
+#customersScreen .sales-search input:focus {
+    border-color: #08d6a0;
+    box-shadow: 0 0 0 3px rgba(8, 214, 160, 0.12);
+}
+
+#expensesScreen .sales-search input::placeholder,
+#customersScreen .sales-search input::placeholder {
+    color: #9baac2;
+}
+
+/* Add expense and customer buttons */
+#expensesScreen > .primary-button,
+#customersScreen > .primary-button {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(110deg, #08c99b, #00b98a);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 22px;
+    box-shadow: 0 8px 20px rgba(0, 201, 155, 0.12);
+}
+
+#expensesScreen > .primary-button:active,
+#customersScreen > .primary-button:active {
+    transform: scale(0.98);
+}
+
+/* History and directory containers */
+#expensesScreen .sales-history-container,
+#customersScreen .sales-history-container {
+    background: linear-gradient(145deg, #12233a, #0d192c);
+    border: 1px solid #294361;
+    border-radius: 21px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+#expensesScreen .sales-history-container h3,
+#customersScreen .sales-history-container h3 {
+    color: #f8fafc;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+/* =====================================
+   CUSTOMER DIRECTORY
+===================================== */
+
+#customersScreen .customer-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #0b192c;
+    border: 1px solid #263e5c;
+    border-radius: 17px;
+}
+
+#customersScreen .customer-item:last-child {
+    margin-bottom: 0;
+}
+
+#customersScreen .customer-item > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+#customersScreen .customer-item strong {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+#customersScreen .customer-item small {
+    color: #a8b6ce;
+    font-size: 13px;
+}
+
+/* Customer delete button */
+#customersScreen .customer-item button {
+    flex-shrink: 0;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #f43f50, #dc1736);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* =====================================
+   EXPENSE HISTORY
+===================================== */
+
+#expensesScreen .expense-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #0b192c;
+    border: 1px solid #263e5c;
+    border-radius: 17px;
+}
+
+#expensesScreen .expense-item > div {
+    flex: 1 1 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+#expensesScreen .expense-item > div strong {
+    color: #ffffff;
+    font-size: 15px;
+}
+
+#expensesScreen .expense-item small {
+    color: #a8b6ce;
+    font-size: 12px;
+}
+
+#expensesScreen .expense-item > strong {
+    color: #08d6a0;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* Expense delete button */
+#expensesScreen .expense-item button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f43f50, #dc1736);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Button interaction */
+#customersScreen .customer-item button:active,
+#expensesScreen .expense-item button:active {
+    transform: scale(0.96);
+}
+
+/* Empty states */
+#customersScreen #customersList > p,
+#expensesScreen #expensesList > p {
+    color: #a8b6ce;
+    text-align: center;
+    padding: 25px 10px;
+    line-height: 1.6;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 380px) {
+    #expensesScreen .sales-summary-card,
+    #customersScreen .sales-summary-card {
+        padding: 16px 12px;
+    }
+
+    #customersScreen .customer-item {
+        padding: 12px;
+    }
+
+    #customersScreen .customer-item button {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+}
+/* Smaller Product Action Buttons */
+.product-item button,
+.product-card button {
+    padding: 5px 11px;
+    border: none;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 4px;
+}
+
+.product-item button:first-of-type,
+.product-card button:first-of-type {
+    background: #20C997;
+    color: #06251D;
+}
+
+.product-item button:last-of-type,
+.product-card button:last-of-type {
+    background: #3A2025;
+    color: #FF7B86;
+    border: 1px solid #71343D;
+        }
+.sales-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px;
+    border-top: 1px solid #344256;
+}
+
+.sales-pagination button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 9px;
+    background: #20C997;
+    color: #06251D;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sales-pagination button:disabled {
+    background: #39465A;
+    color: #8995A6;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.sales-pagination span {
+    color: #FFFFFF;
+    font-size: 13px;
+    white-space: nowrap;
+}
+/* PRODUCT CARD LAYOUT */
+.product-item,
+.product-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 20px;
+    background: #121E30;
+    border: 1px solid #344256;
+    margin-bottom: 18px;
+}
+
+/* PRODUCT NAME */
+.product-item strong,
+.product-card strong {
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* PRODUCT DETAILS */
+.product-item p,
+.product-card p {
+    color: #D1D5DB;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* STOCK STATUS */
+.product-item .stock-status,
+.product-card .stock-status {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #D1FAE5;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* PRODUCT BUTTONS */
+.product-item button,
+.product-card button {
+    padding: 7px 13px;
+    border: none;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+/* EDIT BUTTON */
+.product-item button:first-of-type,
+.product-card button:first-of-type {
+    background: #20C997;
+    color: #06251D;
+}
+
+/* DELETE BUTTON */
+.product-item button:last-of-type,
+.product-card button:last-of-type {
+    background: #3A2025;
+    color: #FF7B86;
+    border: 1px solid #71343D;
+}
+/* PRODUCT DETAILS LAYOUT */
+.product-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.product-name {
+    display: block;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* COST AND SELLING PRICE */
+.product-prices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.product-prices div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    background: #1E2C40;
+    border-radius: 10px;
+}
+
+.product-prices small {
+    color: #AAB6C5;
+    font-size: 11px;
+}
+
+.product-prices strong {
+    color: #20C997;
+    font-size: 14px;
+}
+
+/* STOCK INFORMATION */
+.product-stock-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #D1D5DB;
+    font-size: 13px;
+}
+
+.stock-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.in-stock {
+    background: #D1FAE5;
+    color: #166534;
+}
+
+.low-stock {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.out-of-stock {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+/* PRODUCTS PAGINATION */
+.products-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px;
+    border-top: 1px solid #344256;
+}
+
+.products-pagination button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 9px;
+    background: #20C997;
+    color: #06251D;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.products-pagination button:disabled {
+    background: #39465A;
+    color: #8995A6;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.products-pagination span {
+    color: #FFFFFF;
+    font-size: 13px;
+    white-space: nowrap;
+}
+/* EXPENSE CARD */
+.expense-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+    background: #121E30;
+    border: 1px solid #344256;
+    border-radius: 16px;
+}
+
+.expense-details {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.expense-details strong {
+    color: #FFFFFF;
+    font-size: 15px;
+}
+
+.expense-details small {
+    color: #AAB6C5;
+    font-size: 12px;
+}
+
+.expense-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.expense-amount {
+    color: #FF7B86;
+    font-size: 15px;
+}
+
+.expense-actions button {
+    padding: 7px 12px;
+    border: 1px solid #71343D;
+    border-radius: 8px;
+    background: #3A2025;
+    color: #FF7B86;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* EXPENSE PAGINATION */
+.expenses-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px;
+    border-top: 1px solid #344256;
+}
+
+.expenses-pagination button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 9px;
+    background: #20C997;
+    color: #06251D;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.expenses-pagination button:disabled {
+    background: #39465A;
+    color: #8995A6;
+    opacity: 0.7;
+}
+
+.expenses-pagination span {
+    color: #FFFFFF;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+    .expense-item {
+        padding: 13px;
+        gap: 8px;
+    }
+
+    .expense-details strong,
+    .expense-amount {
+        font-size: 13px;
+    }
+    }
+/* CUSTOMER CARD */
+.customer-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+    background: #121E30;
+    border: 1px solid #344256;
+    border-radius: 16px;
+}
+
+.customer-details {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.customer-details strong {
+    color: #FFFFFF;
+    font-size: 16px;
+}
+
+.customer-details small {
+    color: #AAB6C5;
+    font-size: 11px;
+}
+
+.customer-details span {
+    color: #D1D5DB;
+    font-size: 13px;
+}
+
+.customer-item button {
+    padding: 8px 13px;
+    border: 1px solid #71343D;
+    border-radius: 8px;
+    background: #3A2025;
+    color: #FF7B86;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* CUSTOMER PAGINATION */
+.customers-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px;
+    border-top: 1px solid #344256;
+}
+
+.customers-pagination button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 9px;
+    background: #20C997;
+    color: #06251D;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.customers-pagination button:disabled {
+    background: #39465A;
+    color: #8995A6;
+    opacity: 0.7;
+}
+
+.customers-pagination span {
+    color: #FFFFFF;
+    font-size: 13px;
+    white-space: nowrap;
+}
+/* SALES HISTORY — BUSINESS REPORT STYLE */
+
+#salesHistoryList {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#salesHistoryList .transaction-item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    background: linear-gradient(145deg, #14243b, #0e1a2e);
+    border: 1px solid #3b485b;
+    border-radius: 15px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#salesHistoryList .transaction-item:active {
+    transform: scale(0.985);
+}
+
+#salesHistoryList .transaction-info {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#salesHistoryList .transaction-info strong:first-child {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#salesHistoryList .transaction-info small {
+    color: #aab3c2;
+    font-size: 12px;
+}
+
+#salesHistoryList .transaction-info .sale-amount {
+    color: #20c997;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+#salesHistoryList .transaction-hint {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-top: 12px;
+    border-top: 1px solid #3b485b;
+}
+
+#salesHistoryList .transaction-hint small {
+    flex: 1;
+    color: #aab3c2;
+    font-size: 11px;
+}
+
+#salesHistoryList .transaction-hint span:last-child {
+    color: #f59e0b;
+    font-size: 22px;
+}
+
+/* SALES HISTORY PAGINATION */
+
+#salesHistoryList .sales-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 0 4px;
+    border-top: 1px solid #3b485b;
+}
+
+#salesHistoryList .sales-pagination button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #20c997, #18a878);
+    color: #172033;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#salesHistoryList .sales-pagination button:disabled {
+    background: #39465a;
+    color: #8995a6;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+#salesHistoryList .sales-pagination span {
+    color: #ffffff;
+    font-size: 13px;
+    white-space: nowrap;
+}
+/* COMPACT SALES HISTORY CARDS */
+
+#salesHistoryList {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#salesHistoryList .transaction-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 13px 15px;
+    margin: 0;
+    background: linear-gradient(145deg, #14243b, #0e1a2e);
+    border: 1px solid #3b485b;
+    border-radius: 13px;
+}
+
+#salesHistoryList .transaction-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#salesHistoryList .transaction-info strong:first-child {
+    font-size: 14px;
+}
+
+#salesHistoryList .transaction-info small {
+    font-size: 11px;
+}
+
+#salesHistoryList .transaction-info .sale-amount {
+    font-size: 15px;
+    color: #20c997;
+    font-weight: 800;
+}
+
+#salesHistoryList .transaction-hint {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-top: 7px;
+    border-top: 1px solid #3b485b;
+}
+
+#salesHistoryList .transaction-hint small {
+    font-size: 10px;
+    flex: 1;
+}
+/* COMPACT SALES HISTORY PAGINATION */
+
+#salesHistoryList .sales-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 0 2px;
+    margin-top: 5px;
+    border-top: 1px solid #3b485b;
+}
+
+#salesHistoryList .sales-pagination button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #20c997;
+    color: #172033;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#salesHistoryList .sales-pagination button:disabled {
+    background: #39465a;
+    color: #8995a6;
+    opacity: 0.7;
+}
+
+#salesHistoryList .sales-pagination span {
+    color: #ffffff;
+    font-size: 11px;
+    white-space: nowrap;
+}
+.auth-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+.revenue-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.revenue-toggle {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+    line-height: 1;
+}
+
+.revenue-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+/* EMPLOYEE MANAGEMENT */
+#employeesScreen {
+    padding: 22px 18px;
+    color: #f5f5f5;
+}
+
+#employeesScreen h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+#employeesScreen h3 {
+    font-size: 19px;
+    margin: 22px 0 12px;
+    color: #20c997;
+}
+
+#employeesScreen p {
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+#employeeInviteForm {
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 15px;
+}
+
+#employeeInviteForm label {
+    display: block;
+    margin: 12px 0 7px;
+    color: #ddd;
+    font-weight: 600;
+}
+
+#employeeInviteForm input,
+#employeeInviteForm select {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 12px;
+    border: 1px solid #444;
+    border-radius: 9px;
+    background: #151515;
+    color: #fff;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+#employeeInviteForm button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: #20c997;
+    color: #06251d;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#employeesList,
+#pendingInvitationsList {
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 10px;
+    color: #ccc;
+}
+
+#employeeManagementMessage {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* ==========================================================
+   VENDORA — MIDNIGHT PURPLE / ELECTRIC BLUE DESIGN SYSTEM
+   Full-app visual refresh. Existing HTML, IDs, layouts and JS
+   behaviours are intentionally preserved.
+   ========================================================== */
+:root {
+    --navy: #211A3C;
+    --green: #5577FF;
+    --white: #FFFFFF;
+    --bg: #F5F4FA;
+    --text: #25233A;
+    --muted: #77748E;
+    --border: #E8E5F1;
+    --purple: #211A3C;
+    --blue: #5577FF;
+    --lavender: #B9B5FF;
+    --surface: #FFFFFF;
+    --soft-blue: #EEF1FF;
+    --shadow-sm: 0 3px 12px rgba(33, 26, 60, .055);
+    --shadow-md: 0 12px 30px rgba(33, 26, 60, .09);
+}
+
+html { background: var(--bg); }
+body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; }
+button { transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid rgba(85,119,255,.22); outline-offset: 2px;
+}
+.app-container { background: var(--bg); }
+.topbar {
+    background: var(--purple) !important;
+    color: #fff !important;
+    padding: 17px 22px !important;
+    box-shadow: 0 5px 18px rgba(33,26,60,.12);
+}
+.brand-icon { background: var(--blue) !important; box-shadow: 0 5px 14px rgba(85,119,255,.28); }
+.brand h2 { color: #fff !important; font-weight: 800; letter-spacing: .7px; }
+.brand small { color: #D6D2EF !important; }
+.profile-btn { background: #fff !important; color: var(--purple) !important; box-shadow: 0 3px 10px rgba(0,0,0,.12); }
+.main-content { padding: 22px !important; }
+.welcome h1, .page-heading h1, .quick-section h2, .transactions h2,
+.section-label, .report-card-heading, .sales-history-heading,
+.stock-alert-heading { color: var(--purple) !important; }
+.welcome p, .welcome small, .section-label small { color: var(--muted) !important; }
+.business-card {
+    background: linear-gradient(125deg, #211A3C 0%, #39306B 58%, #5577FF 125%) !important;
+    color: #fff !important; border: 0 !important; border-radius: 22px !important;
+    box-shadow: 0 14px 30px rgba(46,39,91,.18) !important;
+}
+.business-card span, .business-card small { color: #E1DFFF !important; }
+.business-card h2 { color: #fff !important; }
+.revenue-icon { background: var(--lavender) !important; color: var(--purple) !important; }
+.stats-grid { gap: 14px !important; }
+.stat-card, .form-card, .report-filter-card, .report-results-card,
+.report-download-card, .sales-summary-card, .sales-history-container,
+.financial-stat, .sale-total-card, .dashboard-stock-alert,
+.stock-alert-section, .receipt-modal, .auth-card {
+    background: var(--surface) !important; border: 1px solid var(--border) !important;
+    border-radius: 17px !important; box-shadow: var(--shadow-sm) !important;
+}
+.stat-card { padding: 18px !important; }
+.stat-card h3, .financial-stat strong, .revenue-stat strong,
+.profit-stat strong, .expense-stat strong, .cost-stat strong { color: var(--purple) !important; }
+.stat-card span, .stat-card small, .financial-stat small,
+.product-details small, .customer-details small, .expense-details small { color: var(--muted) !important; }
+.action-grid button, .transaction-item, .product-item, .product-card,
+.customer-item, .expense-item, .sales-history-item, .download-format-icon {
+    background: #fff !important; color: var(--text) !important;
+    border: 1px solid var(--border) !important; border-radius: 14px !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+.action-grid button { font-weight: 700; }
+.action-grid button:hover, .transaction-item:hover, .product-item:hover,
+.product-card:hover, .customer-item:hover, .expense-item:hover,
+.sales-history-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-md) !important; }
+.action-grid button span, .report-icon, .financial-stat-icon { color: var(--blue) !important; }
+.transaction-item strong, .product-name, .customer-details strong,
+.expense-details strong, .sales-history-item strong { color: var(--purple) !important; }
+.income, .sale-amount, .sales-history-amount { color: #258A68 !important; }
+.expense-amount { color: #D65B75 !important; }
+
+/* Forms and controls */
+.form-group label { color: var(--purple) !important; font-weight: 650; }
+.form-group input, .form-group select, .form-group textarea,
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+    background: #fff !important; color: var(--text) !important;
+    border: 1px solid #DDD9EA !important; border-radius: 11px !important;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus,
+input:focus, select:focus, textarea:focus {
+    border-color: var(--blue) !important; box-shadow: 0 0 0 3px rgba(85,119,255,.12) !important;
+}
+.primary-button, .report-generate-btn, .receipt-download-btn,
+.receipt-print-btn, .report-download-btn {
+    background: var(--blue) !important; color: #fff !important;
+    border: 1px solid var(--blue) !important; border-radius: 11px !important;
+    font-weight: 750 !important; box-shadow: 0 5px 13px rgba(85,119,255,.2);
+}
+.primary-button:hover, .report-generate-btn:hover, .receipt-download-btn:hover,
+.receipt-print-btn:hover, .report-download-btn:hover { background: #3F63F0 !important; transform: translateY(-1px); }
+.secondary-button, .back-button, .receipt-view-btn {
+    background: var(--soft-blue) !important; color: var(--purple) !important;
+    border: 1px solid #DCE2FF !important; border-radius: 11px !important; font-weight: 700;
+}
+button:disabled { opacity: .55; cursor: not-allowed; transform: none !important; }
+
+/* Navigation */
+.bottom-nav {
+    background: rgba(255,255,255,.97) !important; border-top: 1px solid var(--border) !important;
+    box-shadow: 0 -5px 20px rgba(33,26,60,.06) !important;
+    backdrop-filter: blur(14px);
+}
+.bottom-nav button { color: #89869D !important; }
+.bottom-nav button.active, .bottom-nav button[aria-current="page"] { color: var(--blue) !important; }
+
+/* Reports, sales, inventory and management screens */
+.reports-page, .sales-history-container { color: var(--text) !important; }
+.reports-header, .sales-history-heading { color: var(--purple) !important; }
+.reports-tag, .stock-badge, .in-stock {
+    background: #E9F7F1 !important; color: #258A68 !important; border-radius: 20px !important;
+}
+.low-stock { background: #FFF4DF !important; color: #A96B13 !important; }
+.out-of-stock { background: #FDECEF !important; color: #C04460 !important; }
+.report-warning { background: #FFF7E8 !important; color: #94631D !important; border-radius: 12px; }
+.report-empty-state { color: var(--muted) !important; }
+.products-pagination, .customers-pagination, .expenses-pagination, .sales-pagination {
+    border-top: 1px solid var(--border) !important;
+}
+.products-pagination button, .customers-pagination button,
+.expenses-pagination button, .sales-pagination button {
+    background: var(--soft-blue) !important; color: var(--purple) !important;
+    border: 1px solid #DCE2FF !important; border-radius: 9px !important;
+}
+
+/* Authentication and receipt surfaces */
+.auth-screen { background: linear-gradient(145deg, #211A3C, #39306B) !important; }
+.auth-brand, .auth-card h1, .auth-card h2 { color: var(--purple) !important; }
+.auth-logo { background: var(--blue) !important; }
+.auth-switch { color: var(--blue) !important; }
+#vendoraReceiptOverlay { background: rgba(22,17,43,.72) !important; }
+#vendoraReceipt, .receipt-content, .receipt-header, .receipt-business-header {
+    background: #fff !important; color: #25233A !important;
+}
+.receipt-total { color: var(--purple) !important; }
+.receipt-thank-you { color: #77748E !important; }
+
+/* Ensure legacy dark-theme declarations cannot leak through */
+#dashboardScreen, #productsScreen, #customersScreen, #expensesScreen,
+#newSaleScreen, #salesHistoryScreen, #employeesScreen, #accountScreen,
+#dashboardScreen *, #productsScreen *, #customersScreen *, #expensesScreen *,
+#newSaleScreen *, #salesHistoryScreen *, #employeesScreen *, #accountScreen * {
+    scrollbar-color: #B9B5FF #F5F4FA;
+}
+
+@media (max-width: 600px) {
+    .topbar { padding: 14px 16px !important; }
+    .main-content { padding: 16px !important; }
+    .business-card { padding: 20px !important; border-radius: 18px !important; }
+    .business-card h2 { font-size: 23px !important; }
+    .stat-card { padding: 15px !important; }
+    .action-grid { gap: 10px !important; }
+    .action-grid button { padding: 15px 9px !important; }
+    .form-card, .report-filter-card, .report-results-card,
+    .report-download-card, .sales-summary-card { padding: 15px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behaviour: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
