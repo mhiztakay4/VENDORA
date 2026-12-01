@@ -792,6 +792,61 @@ async function loadPendingInvitations() {
         list.textContent = "Unable to load pending invitations. Please try again.";
     }
 }
+async function loadCurrentEmployees() {
+    const list = document.getElementById("employeesList");
+
+    if (!list || !currentBusiness || !currentUser) return;
+
+    list.textContent = "Loading current employees...";
+
+    try {
+        const { data, error } = await db
+            .from("business_members")
+            .select("id, user_id, role, status, joined_at")
+            .eq("business_id", currentBusiness.id)
+            .eq("status", "active")
+            .neq("user_id", currentUser.id)
+            .order("joined_at", { ascending: false });
+
+        if (error) throw error;
+
+        list.replaceChildren();
+
+        if (!data || data.length === 0) {
+            const message = document.createElement("p");
+            message.textContent = "No active employees yet.";
+            list.appendChild(message);
+            return;
+        }
+
+        data.forEach(employee => {
+            const card = document.createElement("div");
+            card.className = "employee-item";
+
+            const role = document.createElement("h4");
+            role.textContent = employee.role.replaceAll("_", " ");
+
+            const employeeId = document.createElement("p");
+            employeeId.textContent =
+                `Employee ID: ${employee.user_id}`;
+
+            const status = document.createElement("p");
+            status.textContent = `Status: ${employee.status}`;
+
+            const joined = document.createElement("small");
+            joined.textContent =
+                `Joined: ${new Date(employee.joined_at).toLocaleString()}`;
+
+            card.append(role, employeeId, status, joined);
+            list.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Error loading current employees:", error);
+        list.textContent = "Unable to load employees. Please try again.";
+    }
+}
+
 // ==========================================
 // EMPLOYEE MANAGEMENT
 // ==========================================
@@ -811,6 +866,7 @@ function openEmployeeManagement() {
 
     showScreen("employeesScreen");
 loadPendingInvitations();
+    loadCurrentEmployees();
 }
 
 // ==========================================
