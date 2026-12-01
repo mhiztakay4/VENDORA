@@ -3942,3 +3942,405 @@ hr { border: 0; border-top: 1px solid #E5EBF7; }
     .stat-card { border-radius: 16px !important; }
     .bottom-nav { border-radius: 18px 18px 0 0 !important; }
 }
+
+
+/* =========================================================
+   VENDORA FINAL THEME FIX — ROYAL BLUE + VIBRANT ORANGE
+   Applied after legacy rules so every screen uses one palette.
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+  --navy: #123B9A;
+  --green: #FF8A00;
+  --white: #FFFFFF;
+  --bg: #F4F7FF;
+  --text: #17264A;
+  --muted: #7180A0;
+  --border: #E1E8F5;
+  --vendora-blue: #0758F9;
+  --vendora-blue-dark: #0739B8;
+  --vendora-orange: #FF8A00;
+  --vendora-blue-soft: #EAF1FF;
+  --vendora-orange-soft: #FFF1DE;
+}
+
+html, body {
+  min-height: 100%;
+  background: #F4F7FF !important;
+  color: #17264A !important;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.app-container,
+#dashboard,
+#dashboardScreen,
+#newSaleScreen,
+#salesHistoryScreen,
+#productsScreen,
+#customersScreen,
+#expensesScreen,
+#employeesScreen,
+#accountScreen,
+.reports-page,
+.main-content {
+  background: #F4F7FF !important;
+  color: #17264A !important;
+}
+
+.app-container {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: 88px !important;
+}
+
+#dashboardScreen {
+  min-height: calc(100vh - 80px);
+  min-height: calc(100dvh - 80px);
+  padding-bottom: 24px;
+}
+
+.main-content {
+  padding: 18px !important;
+}
+
+.topbar {
+  background: linear-gradient(115deg, #0758F9 0%, #0644D2 72%, #FF8A00 150%) !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: 0 7px 22px rgba(7, 65, 196, .18) !important;
+}
+.topbar *,
+.topbar .brand h2,
+.topbar .brand small,
+.topbar button,
+.topbar p,
+.topbar span {
+  color: #fff !important;
+}
+.brand small { opacity: .82; }
+.profile-btn {
+  background: rgba(255,255,255,.18) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.35) !important;
+}
+
+/* Dashboard welcome and section headings */
+#dashboardScreen .welcome h1,
+#dashboardScreen .welcome h2,
+#dashboardScreen .quick-section h2,
+#dashboardScreen .transactions h2,
+.page-heading h1,
+.reports-header h1,
+#employeesScreen h2,
+#customersScreen h2,
+#productsScreen h2,
+#expensesScreen h2,
+#salesHistoryScreen h2 {
+  color: #17264A !important;
+}
+#dashboardScreen .welcome p { color: #0758F9 !important; }
+#dashboardScreen .welcome small,
+#dashboardScreen .welcome p:not(:first-child) {
+  color: #7180A0 !important;
+}
+
+/* Blue hero balance/revenue card */
+#dashboardScreen .business-card,
+.business-card,
+.sale-total-card {
+  background: linear-gradient(125deg, #0758F9 0%, #0644D2 68%, #168BFF 100%) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 21px !important;
+  box-shadow: 0 12px 26px rgba(7, 88, 249, .20) !important;
+}
+#dashboardScreen .business-card *,
+.business-card *,
+.sale-total-card * {
+  color: #fff !important;
+}
+#dashboardScreen .revenue-icon,
+.revenue-icon {
+  background: rgba(255,255,255,.18) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
+}
+
+/* White cards across all management screens */
+#dashboardScreen .stat-card,
+.stat-card,
+.sales-summary-card,
+.form-card,
+.sales-history-container,
+.transaction-item,
+.sales-history-item,
+.product-item,
+.customer-card,
+.expense-card,
+#employeesList,
+#pendingInvitationsList,
+#employeeInviteForm,
+.report-filter-card,
+.report-results-card,
+.report-download-card,
+.financial-stat,
+.report-extra-summary {
+  background: #fff !important;
+  color: #17264A !important;
+  border: 1px solid #E1E8F5 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 5px 18px rgba(24, 67, 153, .07) !important;
+}
+#dashboardScreen .stat-card span,
+#dashboardScreen .stat-card small,
+.stat-card span,
+.stat-card small,
+.sales-summary-card span,
+.transaction-item small,
+.sales-history-item small,
+#employeesScreen p,
+#employeesScreen small,
+.reports-page p,
+.report-card-heading p,
+.report-empty-state p {
+  color: #7180A0 !important;
+}
+#dashboardScreen .stat-card h3,
+.stat-card h3,
+.sales-summary-card h2,
+.transaction-item strong,
+.sales-history-item strong,
+#employeesScreen h2,
+#employeesScreen h3 {
+  color: #17264A !important;
+}
+
+/* Quick action tiles: blue lead action, orange second action */
+#dashboardScreen .action-grid button,
+.action-grid button {
+  background: #fff !important;
+  color: #17408F !important;
+  border: 1px solid #E1E8F5 !important;
+  border-radius: 15px !important;
+  box-shadow: 0 5px 14px rgba(24,67,153,.09) !important;
+}
+#dashboardScreen .action-grid button:first-child,
+.action-grid button:first-child {
+  background: linear-gradient(135deg, #168BFF, #0758F9) !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+#dashboardScreen .action-grid button:first-child *,
+.action-grid button:first-child * {
+  color: #fff !important;
+}
+#dashboardScreen .action-grid button:nth-child(2),
+.action-grid button:nth-child(2) {
+  background: linear-gradient(135deg, #FFB13B, #FF8A00) !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+#dashboardScreen .action-grid button:nth-child(2) *,
+.action-grid button:nth-child(2) * {
+  color: #fff !important;
+}
+#dashboardScreen .action-grid button:nth-child(n+3) span,
+.action-grid button:nth-child(n+3) span {
+  color: #0758F9 !important;
+}
+
+/* Recent transactions */
+#dashboardScreen .transaction-item,
+#recentTransactions > p,
+#salesHistoryList > *,
+#customersList > *,
+#productsList > * {
+  background: #fff !important;
+  color: #17264A !important;
+  border-color: #E1E8F5 !important;
+}
+#dashboardScreen .transaction-item h4,
+.transaction-item strong,
+.sales-history-item p {
+  color: #17264A !important;
+}
+.income, .sale-amount, .sales-history-amount { color: #079B65 !important; }
+.expense { color: #E5484D !important; }
+
+/* All forms, including reports and employee invitation */
+.form-group label,
+#employeeInviteForm label,
+.reports-page .form-group label {
+  color: #344568 !important;
+}
+input, select, textarea,
+.form-group input, .form-group select,
+.sales-search input,
+#employeeInviteForm input, #employeeInviteForm select,
+.reports-page select, .reports-page input[type="date"],
+.auth-card input, .auth-card select, .auth-card textarea {
+  background: #fff !important;
+  color: #17264A !important;
+  border: 1px solid #DCE5F5 !important;
+  border-radius: 10px !important;
+}
+input::placeholder, textarea::placeholder { color: #98A5BE !important; }
+input:focus, select:focus, textarea:focus {
+  border-color: #397BFF !important;
+  box-shadow: 0 0 0 3px rgba(7,88,249,.11) !important;
+  outline: none !important;
+}
+
+/* Primary and secondary controls */
+.primary-button,
+button.primary-button,
+button[type="submit"],
+#employeeInviteForm button,
+.report-generate-btn {
+  background: linear-gradient(110deg, #0758F9, #0644D2) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  box-shadow: 0 6px 15px rgba(7,88,249,.17) !important;
+}
+.secondary-button, .back-button {
+  background: #EAF1FF !important;
+  color: #0758F9 !important;
+  border: 1px solid #D6E3FF !important;
+}
+
+/* Reports page previously had its own dark palette */
+.reports-page { color: #17264A !important; }
+.reports-header h1,
+.report-card-heading h2,
+.report-results-content,
+.report-period-label strong,
+.financial-stat h3,
+.report-extra-summary strong {
+  color: #17264A !important;
+}
+.reports-header p,
+.report-card-heading p,
+.report-empty-state p,
+.financial-stat small,
+.report-extra-summary span {
+  color: #7180A0 !important;
+}
+.reports-tag, .section-label { color: #FF8A00 !important; }
+.report-icon {
+  background: #FFF1DE !important;
+  color: #FF8A00 !important;
+}
+.report-period-label {
+  background: #EAF1FF !important;
+  border-color: #D6E3FF !important;
+}
+.report-period-label span { color: #0758F9 !important; }
+.financial-stat, .report-extra-summary {
+  background: #F8FAFF !important;
+  border-color: #E1E8F5 !important;
+}
+.report-download-btn {
+  background: #F8FAFF !important;
+  color: #17264A !important;
+  border-color: #E1E8F5 !important;
+}
+.report-download-btn small { color: #7180A0 !important; }
+.download-format-icon {
+  background: #EAF1FF !important;
+}
+.download-arrow { color: #FF8A00 !important; }
+
+/* Employee management legacy dark overrides */
+#employeesScreen { color: #17264A !important; }
+#employeesScreen h2, #employeesScreen h3 { color: #17264A !important; }
+#employeeInviteForm,
+#employeesList,
+#pendingInvitationsList {
+  background: #fff !important;
+  color: #17264A !important;
+}
+#employeeInviteForm * { color: #344568; }
+#employeeInviteForm button { color: #fff !important; }
+
+/* Authentication */
+.auth-screen {
+  background: linear-gradient(145deg, #EAF1FF, #F8FAFF 65%, #FFF1DE) !important;
+}
+.auth-card {
+  background: #fff !important;
+  color: #17264A !important;
+  border: 1px solid #E1E8F5 !important;
+  box-shadow: 0 14px 38px rgba(24,67,153,.12) !important;
+}
+.auth-brand h1, .auth-card h1, .auth-card h2 { color: #17264A !important; }
+.auth-brand p, .auth-card form > p { color: #7180A0 !important; }
+.auth-switch a { color: #0758F9 !important; }
+
+/* Bottom navigation stays attached visually to the viewport */
+.bottom-nav {
+  position: fixed !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: 0 !important;
+  transform: translateX(-50%) !important;
+  width: 100% !important;
+  max-width: 1100px !important;
+  min-height: 66px;
+  background: rgba(255,255,255,.98) !important;
+  border: 1px solid #E1E8F5 !important;
+  border-bottom: 0 !important;
+  border-radius: 18px 18px 0 0 !important;
+  box-shadow: 0 -6px 24px rgba(24,67,153,.10) !important;
+  z-index: 1000 !important;
+}
+.bottom-nav button {
+  background: transparent !important;
+  color: #8190AC !important;
+}
+.bottom-nav button.active,
+.bottom-nav .active,
+.bottom-nav button.active small,
+.bottom-nav .active small {
+  color: #0758F9 !important;
+}
+.bottom-nav button.active { font-weight: 800 !important; }
+
+/* Keep receipts printable and readable */
+#vendoraReceipt, #receiptContent, .receipt-content {
+  background: #fff !important;
+  color: #222 !important;
+}
+.receipt-actions button,
+.receipt-actions button:first-child {
+  background: #0758F9 !important;
+  color: #fff !important;
+}
+.receipt-actions button:nth-child(2) {
+  background: #FF8A00 !important;
+  color: #fff !important;
+}
+.receipt-actions button:last-child {
+  background: #EAF1FF !important;
+  color: #17408F !important;
+}
+
+/* Responsive spacing and safe room above the fixed navigation */
+@media (max-width: 600px) {
+  .app-container { padding-bottom: 82px !important; }
+  .main-content { padding: 16px !important; }
+  #dashboardScreen { padding-bottom: 20px !important; }
+  #dashboardScreen .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 11px !important;
+  }
+  #dashboardScreen .action-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+}
