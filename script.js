@@ -13,7 +13,15 @@ const SUPABASE_ANON_KEY = "sb_publishable_RKACRnEeV8ym6T8BOuxuUA_Ox3dtilG";
 // "Identifier 'supabase' has already been declared" error.
 const db = window.supabase.createClient(
     SUPABASE_URL,
-    SUPABASE_ANON_KEY
+    SUPABASE_ANON_KEY,
+    {
+        auth: {
+            storage: window.sessionStorage,
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+        }
+    }
 );
 
 // ==========================================
