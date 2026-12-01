@@ -736,6 +736,62 @@ function openAccount() {
     showScreen("accountScreen");
     updateBusinessDisplay();
 }
+
+async function loadPendingInvitations() {
+    const list = document.getElementById("pendingInvitationsList");
+
+    if (!list || !currentBusiness) return;
+
+    list.textContent = "Loading pending invitations...";
+
+    try {
+        const { data, error } = await db
+            .from("business_invitations")
+            .select("id, invited_email, role, created_at, expires_at")
+            .eq("business_id", currentBusiness.id)
+            .is("accepted_at", null)
+            .is("revoked_at", null)
+            .gt("expires_at", new Date().toISOString())
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        list.replaceChildren();
+
+        if (!data || data.length === 0) {
+            const emptyMessage = document.createElement("p");
+            emptyMessage.textContent = "No pending invitations.";
+            list.appendChild(emptyMessage);
+            return;
+        }
+
+        data.forEach(invitation => {
+            const card = document.createElement("div");
+            card.className = "invitation-item";
+
+            const email = document.createElement("p");
+            email.textContent = `Email: ${invitation.invited_email}`;
+
+            const role = document.createElement("p");
+            role.textContent = `Role: ${invitation.role.replaceAll("_", " ")}`;
+
+            const created = document.createElement("small");
+            created.textContent =
+                `Created: ${new Date(invitation.created_at).toLocaleString()}`;
+
+            const expires = document.createElement("small");
+            expires.textContent =
+                `Expires: ${new Date(invitation.expires_at).toLocaleString()}`;
+
+            card.append(email, role, created, document.createElement("br"), expires);
+            list.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Error loading pending invitations:", error);
+        list.textContent = "Unable to load pending invitations. Please try again.";
+    }
+}
 // ==========================================
 // EMPLOYEE MANAGEMENT
 // ==========================================
@@ -754,6 +810,7 @@ function openEmployeeManagement() {
     }
 
     showScreen("employeesScreen");
+loadPendingInvitations();
 }
 
 // ==========================================
@@ -844,6 +901,7 @@ async function generateEmployeeInvitation(event) {
 
         message.append(success, linkLabel, linkBox, copyButton);
         form.reset();
+        await loadPendingInvitations();
 
     } catch (error) {
         console.error("Invitation generation error:", error);
