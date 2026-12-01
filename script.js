@@ -2921,6 +2921,60 @@ async function logoutUser() {
         showAlert("Unable to log out. Please try again.");
     }
 }
+// ==========================================
+// AUTOMATIC LOCK WHEN APP GOES TO BACKGROUND
+// ==========================================
+
+let vendoraWasBackgrounded = false;
+let vendoraBackgroundLogoutRunning = false;
+
+document.addEventListener("visibilitychange", async () => {
+
+    // Remember when the app is moved to the background.
+    if (document.visibilityState === "hidden") {
+        vendoraWasBackgrounded = true;
+        return;
+    }
+
+    // When the user returns to the same open app,
+    // require them to sign in again.
+    if (
+        document.visibilityState === "visible" &&
+        vendoraWasBackgrounded &&
+        !vendoraBackgroundLogoutRunning
+    ) {
+        vendoraBackgroundLogoutRunning = true;
+        vendoraWasBackgrounded = false;
+
+        try {
+            const { error } = await db.auth.signOut();
+
+            if (error) throw error;
+
+            currentUser = null;
+            currentBusiness = null;
+            availableBusinesses = [];
+
+            products = [];
+            customers = [];
+            sales = [];
+            expenses = [];
+            dailyClosings = [];
+
+            cloudReady = false;
+
+            showUnauthenticatedApp();
+            toggleAuthForms(false);
+
+        } catch (error) {
+            console.error("Background lock error:", error);
+            showAlert("Unable to lock Vendora. Please try again.");
+        } finally {
+            vendoraBackgroundLogoutRunning = false;
+        }
+    }
+});
+
 // UPDATE USER PASSWORD
 async function updateUserPassword(event) {
     event.preventDefault();
