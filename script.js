@@ -2653,6 +2653,9 @@ $("forgotPasswordForm")?.addEventListener("submit", async function (event) {
 // ==========================================
 
 function showUnauthenticatedApp() {
+    const app = document.querySelector(".app-container");
+    if (app) app.style.visibility = "visible";
+
     if ($("authScreen")) $("authScreen").hidden = false;
 
     document.querySelector(".topbar")?.style.setProperty("display", "none");
@@ -2661,6 +2664,9 @@ function showUnauthenticatedApp() {
 }
 
 function showAuthenticatedApp() {
+    const app = document.querySelector(".app-container");
+    if (app) app.style.visibility = "visible";
+
     if ($("authScreen")) $("authScreen").hidden = true;
 
     document.querySelector(".topbar")?.style.setProperty("display", "flex");
