@@ -5225,3 +5225,21 @@ padding-bottom: 35px !important;
     margin-left: auto;
     flex-shrink: 0;
 }
+/* Align report download icons to the far right */
+#reportsScreen .report-download-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 14px;
+}
+
+#reportsScreen .report-download-btn > span:nth-child(2) {
+    flex: 1;
+    text-align: left;
+    min-width: 0;
+}
+
+#reportsScreen .report-download-btn > span:last-child {
+    margin-left: auto;
+    flex-shrink: 0;
+}
