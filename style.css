@@ -604,7 +604,7 @@ body {
     box-sizing: border-box;
 }
 
-#.receipt-logo {
+#vendoraReceipt .receipt-logo {
     width: 45px !important;
     height: 45px !important;
     max-width: 45px !important;
@@ -3943,404 +3943,1274 @@ hr { border: 0; border-top: 1px solid #E5EBF7; }
     .bottom-nav { border-radius: 18px 18px 0 0 !important; }
 }
 
+/* =========================================================
+   VENDORA — ROYAL BLUE + VIBRANT ORANGE FINAL CONSISTENCY FIX
+   Appended after legacy rules so old hard-coded styles cannot
+   reintroduce dark panels or the previous green accent.
+========================================================= */
+:root {
+  --vendora-blue: #2457E6;
+  --vendora-blue-strong: #0758F9;
+  --vendora-blue-dark: #1645B8;
+  --vendora-orange: #FF8A00;
+  --vendora-orange-soft: #FFF0DB;
+  --vendora-blue-soft: #EAF1FF;
+  --vendora-bg: #F4F7FF;
+  --vendora-white: #FFFFFF;
+  --vendora-text: #172B4D;
+  --vendora-muted: #71809A;
+  --vendora-border: #E1E8F5;
+  --vendora-shadow: 0 8px 24px rgba(24, 67, 153, .09);
+}
+
+html, body { background: var(--vendora-bg) !important; color: var(--vendora-text) !important; }
+.app-container, .main-content, main, .screen, .page-content {
+  background-color: var(--vendora-bg) !important;
+  color: var(--vendora-text) !important;
+}
+
+/* Product cards and their price panels */
+.product-item, .product-card {
+  background: #fff !important;
+  color: var(--vendora-text) !important;
+  border: 1px solid var(--vendora-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--vendora-shadow) !important;
+}
+.product-item strong, .product-card strong,
+.product-name, .product-item .product-name, .product-card .product-name {
+  color: var(--vendora-text) !important;
+}
+.product-item p, .product-card p,
+.product-stock-info, .product-item .product-stock-info,
+.product-card .product-stock-info { color: var(--vendora-muted) !important; }
+.product-prices div, .product-item .product-prices div,
+.product-card .product-prices div {
+  background: var(--vendora-blue-soft) !important;
+  border: 1px solid #D8E5FF !important;
+  border-radius: 14px !important;
+}
+.product-prices small { color: #64748B !important; }
+.product-prices strong { color: var(--vendora-blue) !important; }
+.product-item button:first-of-type, .product-card button:first-of-type {
+  background: var(--vendora-blue) !important; color: #fff !important; border: 0 !important;
+}
+.product-item button:last-of-type, .product-card button:last-of-type {
+  background: #FFF0F0 !important; color: #C83242 !important; border: 1px solid #FFD5D8 !important;
+}
+.stock-status, .stock-badge { font-weight: 750 !important; }
+
+/* Inventory alerts — never use the old black panel */
+.stock-alert-section, #dashboardScreen .stock-alert-section,
+#dashboardScreen .inventory-alerts, .inventory-alerts {
+  background: #fff !important;
+  color: var(--vendora-text) !important;
+  border: 1px solid var(--vendora-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--vendora-shadow) !important;
+}
+.stock-alert-heading h2 { color: var(--vendora-blue) !important; }
+.stock-alert-heading p { color: var(--vendora-muted) !important; }
+.dashboard-stock-alert { border-bottom-color: #E9EEF7 !important; }
+.dashboard-stock-alert strong { color: var(--vendora-text) !important; }
+.dashboard-stock-alert small { color: var(--vendora-muted) !important; }
+.dashboard-stock-alert .low-stock {
+  background: var(--vendora-orange-soft) !important; color: #9A4F00 !important;
+}
+
+/* Customer and expense directory panels — restore readable headings */
+#customersScreen .sales-history-container,
+#expensesScreen .sales-history-container {
+  background: #fff !important;
+  color: var(--vendora-text) !important;
+  border: 1px solid var(--vendora-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--vendora-shadow) !important;
+}
+#customersScreen .sales-history-container h3,
+#expensesScreen .sales-history-container h3,
+#customersScreen .sales-history-container h2,
+#expensesScreen .sales-history-container h2 {
+  color: var(--vendora-text) !important;
+}
+#customersScreen .customer-item,
+#customersScreen #customersList > div,
+#customersScreen #customersList > p,
+#expensesScreen .expense-item {
+  background: #fff !important;
+  color: var(--vendora-text) !important;
+  border-color: var(--vendora-border) !important;
+}
+#customersScreen .customer-item strong,
+#customersScreen .customer-item span,
+#customersScreen .customer-item small,
+#customersScreen #customersList,
+#expensesScreen .expense-item strong,
+#expensesScreen .expense-item small { color: var(--vendora-text) !important; }
+
+/* Replace legacy green accents across the app with the chosen brand colours */
+.stat-card h3, .sales-summary-card h2, .sales-summary-card h3,
+#customersScreen .sales-summary-card h3,
+#customersScreen .sales-summary-card strong { color: var(--vendora-blue) !important; }
+.receipt-content #receiptContent > p:first-of-type,
+#receiptContent > p:first-of-type { color: var(--vendora-blue) !important; }
+.receipt-content .receipt-total, .receipt-total {
+  background: var(--vendora-blue-soft) !important; color: var(--vendora-blue) !important;
+}
+.receipt-content .receipt-total *, .receipt-total * { color: var(--vendora-blue) !important; }
+
+/* Consistent form, directory, pagination and secondary surfaces */
+.form-card, .sales-history-container, .report-card, .employee-card,
+.customer-card, .expense-card, .summary-card, .dashboard-card {
+  background: #fff !important; color: var(--vendora-text) !important;
+  border-color: var(--vendora-border) !important;
+}
+.sales-pagination { border-top-color: var(--vendora-border) !important; }
+.sales-pagination button, .customers-pagination button {
+  background: var(--vendora-blue) !important; color: #fff !important;
+}
+.sales-pagination button:disabled, .customers-pagination button:disabled {
+  background: #DCE5F5 !important; color: #73819A !important;
+}
+
+/* Bottom navigation: anchored, clean and consistent */
+.bottom-nav {
+  background: rgba(255,255,255,.98) !important;
+  border: 1px solid #E8EDF7 !important;
+  box-shadow: 0 -8px 28px rgba(25,55,110,.09) !important;
+}
+.bottom-nav button { color: #7B879B !important; }
+.bottom-nav button.active, .bottom-nav .active,
+.bottom-nav button.active small, .bottom-nav .active small {
+  color: var(--vendora-blue) !important;
+}
+
+/* Orange should be reserved for meaningful highlights and the second quick action */
+.action-grid button:nth-child(2), .quick-actions button:nth-child(2) {
+  background: linear-gradient(135deg, #FFB13B, var(--vendora-orange)) !important;
+  color: #fff !important;
+}
+.action-grid button:nth-child(2) *, .quick-actions button:nth-child(2) * { color: #fff !important; }
+
+/* Mobile spacing and legibility */
+@media (max-width: 600px) {
+  .product-prices { gap: 10px !important; }
+  .product-prices div { min-width: 0 !important; padding: 12px !important; }
+  .stock-alert-section { padding: 16px !important; }
+  #customersScreen .sales-history-container,
+  #expensesScreen .sales-history-container { padding: 16px !important; }
+}
+
+
 
 /* =========================================================
-   VENDORA FINAL THEME FIX — ROYAL BLUE + VIBRANT ORANGE
-   Applied after legacy rules so every screen uses one palette.
-   ========================================================= */
-
-:root {
-  color-scheme: light;
-  --navy: #123B9A;
-  --green: #FF8A00;
-  --white: #FFFFFF;
-  --bg: #F4F7FF;
-  --text: #17264A;
-  --muted: #7180A0;
-  --border: #E1E8F5;
-  --vendora-blue: #0758F9;
-  --vendora-blue-dark: #0739B8;
-  --vendora-orange: #FF8A00;
-  --vendora-blue-soft: #EAF1FF;
-  --vendora-orange-soft: #FFF1DE;
-}
-
-html, body {
-  min-height: 100%;
-  background: #F4F7FF !important;
-  color: #17264A !important;
-}
-
-body {
-  margin: 0;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-}
-
-.app-container,
-#dashboard,
-#dashboardScreen,
-#newSaleScreen,
-#salesHistoryScreen,
-#productsScreen,
-#customersScreen,
-#expensesScreen,
-#employeesScreen,
-#accountScreen,
-.reports-page,
-.main-content {
-  background: #F4F7FF !important;
-  color: #17264A !important;
-}
-
-.app-container {
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding-bottom: 88px !important;
-}
-
-#dashboardScreen {
-  min-height: calc(100vh - 80px);
-  min-height: calc(100dvh - 80px);
-  padding-bottom: 24px;
-}
-
-.main-content {
-  padding: 18px !important;
-}
-
-.topbar {
-  background: linear-gradient(115deg, #0758F9 0%, #0644D2 72%, #FF8A00 150%) !important;
-  color: #fff !important;
-  border: 0 !important;
-  box-shadow: 0 7px 22px rgba(7, 65, 196, .18) !important;
-}
-.topbar *,
-.topbar .brand h2,
-.topbar .brand small,
-.topbar button,
-.topbar p,
-.topbar span {
-  color: #fff !important;
-}
-.brand small { opacity: .82; }
-.profile-btn {
-  background: rgba(255,255,255,.18) !important;
-  color: #fff !important;
-  border: 1px solid rgba(255,255,255,.35) !important;
-}
-
-/* Dashboard welcome and section headings */
-#dashboardScreen .welcome h1,
-#dashboardScreen .welcome h2,
-#dashboardScreen .quick-section h2,
-#dashboardScreen .transactions h2,
-.page-heading h1,
-.reports-header h1,
-#employeesScreen h2,
-#customersScreen h2,
-#productsScreen h2,
-#expensesScreen h2,
-#salesHistoryScreen h2 {
-  color: #17264A !important;
-}
-#dashboardScreen .welcome p { color: #0758F9 !important; }
-#dashboardScreen .welcome small,
-#dashboardScreen .welcome p:not(:first-child) {
-  color: #7180A0 !important;
-}
-
-/* Blue hero balance/revenue card */
-#dashboardScreen .business-card,
-.business-card,
-.sale-total-card {
-  background: linear-gradient(125deg, #0758F9 0%, #0644D2 68%, #168BFF 100%) !important;
-  color: #fff !important;
-  border: 0 !important;
-  border-radius: 21px !important;
-  box-shadow: 0 12px 26px rgba(7, 88, 249, .20) !important;
-}
-#dashboardScreen .business-card *,
-.business-card *,
-.sale-total-card * {
-  color: #fff !important;
-}
-#dashboardScreen .revenue-icon,
-.revenue-icon {
-  background: rgba(255,255,255,.18) !important;
-  color: #fff !important;
-  border: 1px solid rgba(255,255,255,.2) !important;
-}
-
-/* White cards across all management screens */
-#dashboardScreen .stat-card,
-.stat-card,
-.sales-summary-card,
-.form-card,
-.sales-history-container,
-.transaction-item,
-.sales-history-item,
-.product-item,
-.customer-card,
-.expense-card,
-#employeesList,
-#pendingInvitationsList,
-#employeeInviteForm,
-.report-filter-card,
-.report-results-card,
-.report-download-card,
-.financial-stat,
-.report-extra-summary {
-  background: #fff !important;
-  color: #17264A !important;
-  border: 1px solid #E1E8F5 !important;
-  border-radius: 16px !important;
-  box-shadow: 0 5px 18px rgba(24, 67, 153, .07) !important;
-}
-#dashboardScreen .stat-card span,
-#dashboardScreen .stat-card small,
-.stat-card span,
-.stat-card small,
-.sales-summary-card span,
-.transaction-item small,
-.sales-history-item small,
-#employeesScreen p,
-#employeesScreen small,
-.reports-page p,
-.report-card-heading p,
-.report-empty-state p {
-  color: #7180A0 !important;
-}
-#dashboardScreen .stat-card h3,
-.stat-card h3,
-.sales-summary-card h2,
-.transaction-item strong,
-.sales-history-item strong,
-#employeesScreen h2,
-#employeesScreen h3 {
-  color: #17264A !important;
-}
-
-/* Quick action tiles: blue lead action, orange second action */
+   DASHBOARD FOLLOW-UP FIX — ROYAL BLUE + ORANGE
+   Corrects the dark quick-action tiles visible in the latest
+   mobile screenshot. Keeps only New Sale blue and Add Product
+   orange; all remaining actions use clean white cards.
+========================================================= */
 #dashboardScreen .action-grid button,
-.action-grid button {
-  background: #fff !important;
-  color: #17408F !important;
-  border: 1px solid #E1E8F5 !important;
-  border-radius: 15px !important;
-  box-shadow: 0 5px 14px rgba(24,67,153,.09) !important;
+#dashboardScreen .quick-actions button,
+#dashboardScreen .quick-action {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #172B4D !important;
+    border: 1px solid #E1E8F5 !important;
+    box-shadow: 0 8px 22px rgba(24, 67, 153, .08) !important;
 }
+
+#dashboardScreen .action-grid button *,
+#dashboardScreen .quick-actions button *,
+#dashboardScreen .quick-action * {
+    color: #172B4D !important;
+}
+
 #dashboardScreen .action-grid button:first-child,
-.action-grid button:first-child {
-  background: linear-gradient(135deg, #168BFF, #0758F9) !important;
-  color: #fff !important;
-  border: 0 !important;
+#dashboardScreen .quick-actions button:first-child,
+#dashboardScreen .quick-action:first-child {
+    background: linear-gradient(135deg, #2875FF, #0758F9) !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
 }
+
 #dashboardScreen .action-grid button:first-child *,
-.action-grid button:first-child * {
-  color: #fff !important;
+#dashboardScreen .quick-actions button:first-child *,
+#dashboardScreen .quick-action:first-child * {
+    color: #FFFFFF !important;
 }
+
 #dashboardScreen .action-grid button:nth-child(2),
-.action-grid button:nth-child(2) {
-  background: linear-gradient(135deg, #FFB13B, #FF8A00) !important;
-  color: #fff !important;
-  border: 0 !important;
+#dashboardScreen .quick-actions button:nth-child(2),
+#dashboardScreen .quick-action:nth-child(2) {
+    background: linear-gradient(135deg, #FFB13B, #FF8A00) !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
 }
+
 #dashboardScreen .action-grid button:nth-child(2) *,
-.action-grid button:nth-child(2) * {
-  color: #fff !important;
-}
-#dashboardScreen .action-grid button:nth-child(n+3) span,
-.action-grid button:nth-child(n+3) span {
-  color: #0758F9 !important;
+#dashboardScreen .quick-actions button:nth-child(2) *,
+#dashboardScreen .quick-action:nth-child(2) * {
+    color: #FFFFFF !important;
 }
 
-/* Recent transactions */
-#dashboardScreen .transaction-item,
-#recentTransactions > p,
-#salesHistoryList > *,
-#customersList > *,
-#productsList > * {
-  background: #fff !important;
-  color: #17264A !important;
-  border-color: #E1E8F5 !important;
-}
-#dashboardScreen .transaction-item h4,
-.transaction-item strong,
-.sales-history-item p {
-  color: #17264A !important;
-}
-.income, .sale-amount, .sales-history-amount { color: #079B65 !important; }
-.expense { color: #E5484D !important; }
-
-/* All forms, including reports and employee invitation */
-.form-group label,
-#employeeInviteForm label,
-.reports-page .form-group label {
-  color: #344568 !important;
-}
-input, select, textarea,
-.form-group input, .form-group select,
-.sales-search input,
-#employeeInviteForm input, #employeeInviteForm select,
-.reports-page select, .reports-page input[type="date"],
-.auth-card input, .auth-card select, .auth-card textarea {
-  background: #fff !important;
-  color: #17264A !important;
-  border: 1px solid #DCE5F5 !important;
-  border-radius: 10px !important;
-}
-input::placeholder, textarea::placeholder { color: #98A5BE !important; }
-input:focus, select:focus, textarea:focus {
-  border-color: #397BFF !important;
-  box-shadow: 0 0 0 3px rgba(7,88,249,.11) !important;
-  outline: none !important;
+#dashboardScreen .action-grid button:active,
+#dashboardScreen .quick-actions button:active,
+#dashboardScreen .quick-action:active {
+    transform: translateY(1px) scale(.985);
 }
 
-/* Primary and secondary controls */
-.primary-button,
-button.primary-button,
-button[type="submit"],
-#employeeInviteForm button,
-.report-generate-btn {
-  background: linear-gradient(110deg, #0758F9, #0644D2) !important;
-  color: #fff !important;
-  border: 0 !important;
-  border-radius: 11px !important;
-  box-shadow: 0 6px 15px rgba(7,88,249,.17) !important;
-}
-.secondary-button, .back-button {
-  background: #EAF1FF !important;
-  color: #0758F9 !important;
-  border: 1px solid #D6E3FF !important;
-}
-
-/* Reports page previously had its own dark palette */
-.reports-page { color: #17264A !important; }
-.reports-header h1,
-.report-card-heading h2,
-.report-results-content,
-.report-period-label strong,
-.financial-stat h3,
-.report-extra-summary strong {
-  color: #17264A !important;
-}
-.reports-header p,
-.report-card-heading p,
-.report-empty-state p,
-.financial-stat small,
-.report-extra-summary span {
-  color: #7180A0 !important;
-}
-.reports-tag, .section-label { color: #FF8A00 !important; }
-.report-icon {
-  background: #FFF1DE !important;
-  color: #FF8A00 !important;
-}
-.report-period-label {
-  background: #EAF1FF !important;
-  border-color: #D6E3FF !important;
-}
-.report-period-label span { color: #0758F9 !important; }
-.financial-stat, .report-extra-summary {
-  background: #F8FAFF !important;
-  border-color: #E1E8F5 !important;
-}
-.report-download-btn {
-  background: #F8FAFF !important;
-  color: #17264A !important;
-  border-color: #E1E8F5 !important;
-}
-.report-download-btn small { color: #7180A0 !important; }
-.download-format-icon {
-  background: #EAF1FF !important;
-}
-.download-arrow { color: #FF8A00 !important; }
-
-/* Employee management legacy dark overrides */
-#employeesScreen { color: #17264A !important; }
-#employeesScreen h2, #employeesScreen h3 { color: #17264A !important; }
-#employeeInviteForm,
-#employeesList,
-#pendingInvitationsList {
-  background: #fff !important;
-  color: #17264A !important;
-}
-#employeeInviteForm * { color: #344568; }
-#employeeInviteForm button { color: #fff !important; }
-
-/* Authentication */
-.auth-screen {
-  background: linear-gradient(145deg, #EAF1FF, #F8FAFF 65%, #FFF1DE) !important;
-}
-.auth-card {
-  background: #fff !important;
-  color: #17264A !important;
-  border: 1px solid #E1E8F5 !important;
-  box-shadow: 0 14px 38px rgba(24,67,153,.12) !important;
-}
-.auth-brand h1, .auth-card h1, .auth-card h2 { color: #17264A !important; }
-.auth-brand p, .auth-card form > p { color: #7180A0 !important; }
-.auth-switch a { color: #0758F9 !important; }
-
-/* Bottom navigation stays attached visually to the viewport */
-.bottom-nav {
-  position: fixed !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: 0 !important;
-  transform: translateX(-50%) !important;
-  width: 100% !important;
-  max-width: 1100px !important;
-  min-height: 66px;
-  background: rgba(255,255,255,.98) !important;
-  border: 1px solid #E1E8F5 !important;
-  border-bottom: 0 !important;
-  border-radius: 18px 18px 0 0 !important;
-  box-shadow: 0 -6px 24px rgba(24,67,153,.10) !important;
-  z-index: 1000 !important;
-}
-.bottom-nav button {
-  background: transparent !important;
-  color: #8190AC !important;
-}
-.bottom-nav button.active,
-.bottom-nav .active,
-.bottom-nav button.active small,
-.bottom-nav .active small {
-  color: #0758F9 !important;
-}
-.bottom-nav button.active { font-weight: 800 !important; }
-
-/* Keep receipts printable and readable */
-#vendoraReceipt, #receiptContent, .receipt-content {
-  background: #fff !important;
-  color: #222 !important;
-}
-.receipt-actions button,
-.receipt-actions button:first-child {
-  background: #0758F9 !important;
-  color: #fff !important;
-}
-.receipt-actions button:nth-child(2) {
-  background: #FF8A00 !important;
-  color: #fff !important;
-}
-.receipt-actions button:last-child {
-  background: #EAF1FF !important;
-  color: #17408F !important;
-}
-
-/* Responsive spacing and safe room above the fixed navigation */
-@media (max-width: 600px) {
-  .app-container { padding-bottom: 82px !important; }
-  .main-content { padding: 16px !important; }
-  #dashboardScreen { padding-bottom: 20px !important; }
-  #dashboardScreen .stats-grid {
+/* Give the dashboard summary cards a consistent, balanced grid. */
+#dashboardScreen .stats-grid {
+    display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 11px !important;
-  }
-  #dashboardScreen .action-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 9px !important;
-  }
+    gap: 14px !important;
+    align-items: stretch !important;
+}
+
+#dashboardScreen .stats-grid .stat-card,
+#dashboardScreen .stats-grid .stat-card:last-child {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    justify-self: stretch !important;
+}
+
+/* Keep all dashboard text legible on the light background. */
+#dashboardScreen .quick-section h2,
+#dashboardScreen .transactions h2 {
+    color: #172B4D !important;
+}
+
+@media (max-width: 380px) {
+    #dashboardScreen .action-grid,
+    #dashboardScreen .quick-actions {
+        gap: 10px !important;
+    }
+    #dashboardScreen .action-grid button,
+    #dashboardScreen .quick-actions button,
+    #dashboardScreen .quick-action {
+        min-width: 0 !important;
+        padding: 12px 8px !important;
+    }
+}
+.action-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #EAF1FF;
+    flex-shrink: 0;
+}
+
+.action-icon {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+    display: block;
+}
+.stat-icon-wrapper {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EAF1FF;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.stat-icon-wrapper img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+/* REVENUE OVERVIEW CARD */
+.revenue-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #2457E6, #173DAF);
+    color: #FFFFFF;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(36, 87, 230, 0.18);
+}
+
+.revenue-info {
+    position: relative;
+    z-index: 1;
+}
+
+.revenue-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: #EAF1FF;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.revenue-card h2 {
+    margin: 0 0 8px;
+    color: #FFFFFF;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.revenue-card small {
+    color: #DCE6FF;
+    font-size: 12px;
+}
+
+.revenue-toggle {
+    border: none;
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 6px 9px;
+    cursor: pointer;
+}
+
+.revenue-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.revenue-icon img {
+    width: 29px;
+    height: 29px;
+    filter: brightness(0) invert(1);
+}
+.revenue-toggle img {
+    width: 20px;
+    height: 20px;
+    display: block;
+    filter: brightness(0) invert(1);
+}
+/* =====================================
+   RECENT TRANSACTIONS
+===================================== */
+
+.recent-transactions-section {
+    margin-top: 25px;
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid #E5EAF5;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(23, 43, 77, 0.05);
+}
+
+.recent-transactions-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.recent-transactions-heading h2 {
+    margin: 0 0 5px;
+    color: #172B4D;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.recent-transactions-heading p {
+    margin: 0;
+    color: #7A869A;
+    font-size: 12px;
+}
+
+.recent-transactions-heading button {
+    border: none;
+    background: #EAF1FF;
+    color: #2457E6;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.transaction-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #EDF0F6;
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.transaction-item > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.transaction-item > div:first-child strong:first-child {
+    color: #172B4D;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.transaction-item > div:first-child small {
+    color: #8993A5;
+    font-size: 11px;
+}
+
+.transaction-item > div:first-child strong:last-child {
+    color: #2457E6;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.transaction-actions {
+    flex-shrink: 0;
+}
+
+.receipt-view-btn {
+    padding: 9px 11px;
+    border: none;
+    border-radius: 9px;
+    background: #FFF0DF;
+    color: #E87500;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.receipt-view-btn:active,
+.recent-transactions-heading button:active {
+    transform: scale(0.97);
+}
+
+#recentTransactions > p {
+    padding: 20px 10px;
+    text-align: center;
+    color: #8993A5;
+    font-size: 13px;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 380px) {
+    .recent-transactions-section {
+        padding: 15px;
+    }
+
+    .transaction-item {
+        align-items: flex-start;
+    }
+
+    .receipt-view-btn {
+        padding: 8px;
+        font-size: 10px;
+    }
+}
+/* RECENT TRANSACTION RECEIPT BUTTON */
+.recent-transactions-section .transaction-actions .receipt-view-btn {
+    background: #FFF0DF !important;
+    background-color: #FFF0DF !important;
+    color: #E87500 !important;
+    border: 1px solid #FFD5A8 !important;
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 11px;
+    font-weight: 600;
+}
+/* =====================================
+   VENDORA SALES HISTORY REDESIGN
+===================================== */
+
+#salesHistoryScreen {
+    padding-bottom: 30px;
+}
+
+/* SUMMARY CARDS */
+#salesHistoryScreen .sales-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 22px 0;
+}
+
+#salesHistoryScreen .sales-summary-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E5EAF5 !important;
+    border-radius: 20px !important;
+    padding: 20px 17px !important;
+    box-shadow: 0 5px 18px rgba(23, 43, 77, 0.06);
+}
+
+#salesHistoryScreen .sales-summary-card span {
+    color: #7A869A !important;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#salesHistoryScreen .sales-summary-card h2 {
+    color: #2457E6 !important;
+    font-size: clamp(19px, 5vw, 25px);
+    font-weight: 800;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* SEARCH FIELD */
+#salesHistoryScreen .sales-search {
+    margin: 22px 0;
+}
+
+#salesHistoryScreen .sales-search input {
+    width: 100%;
+    box-sizing: border-box;
+    background: #FFFFFF !important;
+    border: 1px solid #DFE6F2 !important;
+    border-radius: 15px !important;
+    padding: 16px !important;
+    color: #172B4D !important;
+    font-size: 15px;
+    box-shadow: 0 3px 12px rgba(23, 43, 77, 0.04);
+}
+
+#salesHistoryScreen .sales-search input:focus {
+    border-color: #2457E6 !important;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(36, 87, 230, 0.10);
+}
+
+/* TRANSACTIONS CONTAINER */
+#salesHistoryScreen .sales-history-container {
+    background: #FFFFFF !important;
+    border: 1px solid #E5EAF5 !important;
+    border-radius: 22px !important;
+    padding: 20px !important;
+    margin-top: 22px;
+    box-shadow: 0 5px 18px rgba(23, 43, 77, 0.05);
+}
+
+#salesHistoryScreen .sales-history-heading h2 {
+    color: #172B4D !important;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+/* INDIVIDUAL TRANSACTION CARDS */
+#salesHistoryScreen #salesHistoryList > .transaction-item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 13px;
+    background: #F8FAFF !important;
+    border: 1px solid #E5EAF5 !important;
+    border-radius: 17px !important;
+    padding: 18px !important;
+    margin: 13px 0 !important;
+    color: #172B4D !important;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+#salesHistoryScreen #salesHistoryList > .transaction-item:active {
+    transform: scale(0.99);
+    border-color: #2457E6 !important;
+}
+
+#salesHistoryScreen .transaction-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#salesHistoryScreen .transaction-info strong:first-child {
+    color: #172B4D !important;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#salesHistoryScreen .transaction-info small {
+    color: #8993A5 !important;
+    font-size: 12px;
+}
+
+#salesHistoryScreen .transaction-info .sale-amount {
+    color: #2457E6 !important;
+    font-size: 19px;
+    font-weight: 800;
+    margin-top: 3px;
+}
+
+/* RECEIPT HINT */
+#salesHistoryScreen .transaction-hint {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #E5EAF5;
+}
+
+#salesHistoryScreen .transaction-hint small {
+    color: #7A869A !important;
+    font-size: 11px;
+}
+
+#salesHistoryScreen .transaction-hint span {
+    color: #FF8A00 !important;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+/* PAGINATION */
+#salesHistoryScreen .sales-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #172B4D;
+    border-radius: 15px;
+    padding: 13px;
+    margin-top: 20px;
+}
+
+#salesHistoryScreen .sales-pagination span {
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#salesHistoryScreen .sales-pagination button {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    background: #2457E6;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#salesHistoryScreen .sales-pagination button:disabled {
+    background: #DCE3F0;
+    color: #7A869A;
+    cursor: not-allowed;
+}
+
+/* MOBILE ADJUSTMENTS */
+@media (max-width: 380px) {
+    #salesHistoryScreen .sales-summary-card {
+        padding: 15px 12px !important;
+    }
+
+    #salesHistoryScreen .sales-history-container {
+        padding: 14px !important;
+    }
+
+    #salesHistoryScreen #salesHistoryList > .transaction-item {
+        padding: 15px !important;
+    }
+}
+/* SALES HISTORY PAGINATION — MATCH EXPENSES */
+
+#salesHistoryList .sales-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 20px 0 4px;
+    margin-top: 12px;
+
+    border: none;
+    border-top: 1px solid #D9DEE8;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+#salesHistoryList .sales-pagination button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    background: #2457E6;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#salesHistoryList .sales-pagination button:disabled {
+    background: #AAB6C9;
+    color: #64748B;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+#salesHistoryList .sales-pagination span {
+    display: none;
+}
+/* =================================
+   VENDORA COMPACT PROFESSIONAL RECEIPT
+================================= */
+
+.receipt-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow-y: auto;
+    background: rgba(15, 30, 55, 0.72);
+    backdrop-filter: blur(5px);
+}
+
+.receipt-modal[hidden] {
+    display: none !important;
+}
+
+/* Receipt paper */
+.receipt-content {
+    width: 100% !important;
+    max-width: 360px !important;
+    max-height: 65vh !important;
+    overflow-y: auto;
+    padding: 20px 18px !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+    color: #172B4D !important;
+    border: 1px solid #E5EAF3 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16) !important;
+}
+
+/* Business heading */
+.receipt-business-header {
+    text-align: center;
+    line-height: 1.4;
+}
+
+.receipt-business-header h2 {
+    margin: 5px 0;
+    color: #172B4D;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.receipt-business-header p {
+    margin: 2px 0;
+    color: #64748B;
+    font-size: 11px;
+}
+
+#receiptBusinessLogo {
+    max-width: 48px;
+    max-height: 48px;
+    object-fit: contain;
+    margin: 0 auto 6px;
+}
+
+/* Receipt separators */
+.receipt-content hr {
+    border: none;
+    border-top: 1px dashed #CBD5E1;
+    margin: 12px 0;
+}
+
+/* Receipt title */
+.receipt-content > h3 {
+    margin: 10px 0;
+    color: #172B4D;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* Receipt information */
+.receipt-content > p {
+    margin: 5px 0;
+    color: #475569;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Purchased items */
+.receipt-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #EDF1F7;
+}
+
+.receipt-item p {
+    margin: 3px 0;
+    color: #475569;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.receipt-item strong {
+    color: #172B4D;
+    font-size: 12px;
+}
+
+/* Total */
+#receiptTotal {
+    color: #2457E6;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+/* Printer settings */
+.receipt-printer-settings {
+    width: 100%;
+    max-width: 360px;
+    padding: 12px 16px;
+    background: #FFFFFF;
+    border-top: 1px solid #EDF1F7;
+}
+
+.receipt-printer-settings label {
+    display: block;
+    margin-bottom: 6px;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.receipt-printer-settings select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #DCE4F0;
+    border-radius: 8px;
+    background: #F7F9FF;
+    color: #172B4D;
+    font-size: 12px;
+}
+
+/* Receipt action buttons */
+.receipt-actions {
+    display: flex;
+    gap: 7px;
+    width: 100%;
+    max-width: 360px;
+    padding: 12px;
+    background: #FFFFFF;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.receipt-actions button {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 5px;
+    border: none;
+    border-radius: 8px;
+    background: #2457E6;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.receipt-actions button:first-child {
+    background: #2457E6;
+}
+
+.receipt-actions button:nth-child(2) {
+    background: #FF8A00;
+}
+
+.receipt-actions button:last-child {
+    background: #EAF1FF;
+    color: #172B4D;
+}
+
+@media (max-width: 380px) {
+    .receipt-content {
+        padding: 16px 14px !important;
+    }
+
+    .receipt-actions {
+        gap: 5px;
+        padding: 9px;
+    }
+
+    .receipt-actions button {
+        font-size: 9px;
+        padding: 9px 3px;
+    }
+}
+/* Receipt thank-you message — Vendora theme */
+.receipt-thank-you {
+    color: #2457E6 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-align: center;
+    margin: 12px 0 !important;
+}
+/* PRODUCTS PAGINATION — MATCH EXPENSES AND SALES HISTORY */
+
+.products-pagination {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between !important;
+    gap: 10px;
+    margin-top: 12px !important;
+    padding: 20px 0 4px !important;
+
+    border: none !important;
+    border-top: 1px solid #D9DEE8 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.products-pagination button {
+    padding: 10px 16px !important;
+    border: none !important;
+    border-radius: 10px !important;
+    background: #2457E6 !important;
+    color: #FFFFFF !important;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.products-pagination button:disabled {
+    background: #AAB6C9 !important;
+    color: #64748B !important;
+    opacity: 1 !important;
+    cursor: not-allowed;
+}
+
+.products-pagination span {
+    display: none !important;
+}
+/* CUSTOMERS PAGINATION — MATCH EXPENSES AND SALES HISTORY */
+
+.customers-pagination {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between !important;
+    gap: 10px;
+    margin-top: 12px !important;
+    padding: 20px 0 4px !important;
+
+    border: none !important;
+    border-top: 1px solid #D9DEE8 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.customers-pagination button {
+    padding: 10px 16px !important;
+    border: none !important;
+    border-radius: 10px !important;
+    background: #2457E6 !important;
+    color: #FFFFFF !important;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.customers-pagination button:disabled {
+    background: #AAB6C9 !important;
+    color: #64748B !important;
+    opacity: 1 !important;
+    cursor: not-allowed;
+}
+
+.customers-pagination span {
+    display: none !important;
+}
+/* =================================
+VENDORA BUSINESS REPORTS REDESIGN
+Royal Blue + Vibrant Orange
+================================= */
+
+#reportsScreen {
+color: #172B4D !important;
+}
+
+/* PAGE HEADER */
+#reportsScreen .reports-header h1 {
+color: #172B4D !important;
+font-size: 26px;
+font-weight: 800;
+}
+
+#reportsScreen .reports-header p {
+color: #64748B !important;
+}
+
+#reportsScreen .reports-tag,
+#reportsScreen .section-label {
+color: #FF8A00 !important;
+}
+
+/* BACK BUTTON */
+#reportsScreen .back-button {
+background: #EAF1FF !important;
+color: #2457E6 !important;
+border: 1px solid #D8E5FF !important;
+border-radius: 12px !important;
+font-weight: 700;
+}
+
+/* MAIN CARDS */
+#reportsScreen .report-filter-card,
+#reportsScreen .report-results-card,
+#reportsScreen .report-download-card {
+background: #FFFFFF !important;
+border: 1px solid #E3EAF5 !important;
+border-radius: 18px !important;
+padding: 20px !important;
+margin-bottom: 20px !important;
+box-shadow: 0 5px 18px rgba(23, 43, 77, 0.07) !important;
+}
+
+/* CARD HEADINGS */
+#reportsScreen .report-card-heading h2 {
+color: #172B4D !important;
+font-size: 18px;
+font-weight: 800;
+}
+
+#reportsScreen .report-card-heading p {
+color: #64748B !important;
+}
+
+/* CARD ICONS */
+#reportsScreen .report-icon {
+background: #EAF1FF !important;
+color: #2457E6 !important;
+border-radius: 13px;
+}
+
+/* FORM LABELS */
+#reportsScreen .form-group label {
+color: #344563 !important;
+font-weight: 700;
+}
+
+/* SELECT AND DATE INPUTS */
+#reportsScreen select,
+#reportsScreen input[type="date"] {
+background: #F7F9FF !important;
+color: #172B4D !important;
+border: 1px solid #DCE5F2 !important;
+border-radius: 12px !important;
+min-height: 50px;
+}
+
+#reportsScreen select:focus,
+#reportsScreen input[type="date"]:focus {
+border-color: #2457E6 !important;
+box-shadow: 0 0 0 3px rgba(36, 87, 230, 0.10);
+}
+
+/* GENERATE REPORT BUTTON */
+#reportsScreen .report-generate-btn {
+background: linear-gradient(135deg, #2457E6, #1745C5) !important;
+color: #FFFFFF !important;
+border: none !important;
+border-radius: 12px !important;
+min-height: 52px;
+font-weight: 800;
+box-shadow: 0 5px 12px rgba(36, 87, 230, 0.18);
+}
+
+/* EMPTY REPORT STATE */
+#reportsScreen .report-empty-state h3 {
+color: #172B4D !important;
+}
+
+#reportsScreen .report-empty-state p {
+color: #64748B !important;
+}
+
+/* REPORTING PERIOD */
+#reportsScreen .report-period-label {
+background: #EAF1FF !important;
+border: 1px solid #D5E3FF !important;
+border-radius: 13px;
+}
+
+#reportsScreen .report-period-label span {
+color: #2457E6 !important;
+}
+
+#reportsScreen .report-period-label strong {
+color: #172B4D !important;
+}
+
+/* FINANCIAL SUMMARY GRID */
+#reportsScreen .financial-summary-grid {
+gap: 12px;
+}
+
+/* FINANCIAL STAT CARDS */
+#reportsScreen .financial-stat {
+background: #F7F9FF !important;
+border: 1px solid #E1E9F5 !important;
+border-radius: 15px !important;
+padding: 14px !important;
+}
+
+/* CARD TOP LABELS */
+#reportsScreen .financial-stat-top span:first-child {
+color: #64748B !important;
+font-weight: 700;
+}
+
+/* FINANCIAL VALUES */
+#reportsScreen .financial-stat h3 {
+color: #172B4D !important;
+}
+
+/* CARD DESCRIPTIONS */
+#reportsScreen .financial-stat small {
+color: #64748B !important;
+}
+
+/* INDIVIDUAL CARD ACCENTS */
+#reportsScreen .revenue-stat {
+border-top: 3px solid #2457E6 !important;
+}
+
+#reportsScreen .cost-stat {
+border-top: 3px solid #FF8A00 !important;
+}
+
+#reportsScreen .expense-stat {
+border-top: 3px solid #FF8A00 !important;
+}
+
+#reportsScreen .profit-stat {
+border-top: 3px solid #2457E6 !important;
+}
+
+/* GROSS PROFIT AND SALES SUMMARY */
+#reportsScreen .report-extra-summary {
+background: #F7F9FF !important;
+border: 1px solid #E1E9F5 !important;
+border-radius: 14px !important;
+}
+
+#reportsScreen .report-extra-summary span {
+color: #64748B !important;
+}
+
+#reportsScreen .report-extra-summary strong {
+color: #2457E6 !important;
+}
+
+/* WARNING MESSAGE */
+#reportsScreen .report-warning {
+background: #FFF7E8 !important;
+color: #9A5B00 !important;
+border: 1px solid #FFE0A8 !important;
+border-radius: 12px;
+}
+
+/* DOWNLOAD OPTIONS */
+#reportsScreen .report-download-btn {
+background: #F7F9FF !important;
+color: #172B4D !important;
+border: 1px solid #E1E9F5 !important;
+border-radius: 14px !important;
+}
+
+#reportsScreen .report-download-btn strong {
+color: #172B4D !important;
+}
+
+#reportsScreen .report-download-btn small {
+color: #64748B !important;
+}
+
+#reportsScreen .download-format-icon {
+background: #EAF1FF !important;
+border-radius: 12px;
+}
+
+#reportsScreen .download-arrow {
+color: #FF8A00 !important;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+#reportsScreen {
+padding: 14px !important;
+padding-bottom: 35px !important;
+}
+
+#reportsScreen .report-filter-card,
+#reportsScreen .report-results-card,
+#reportsScreen .report-download-card {
+    padding: 16px !important;
+    border-radius: 16px !important;
+}
+
+#reportsScreen .reports-header h1 {
+    font-size: 24px;
+}
+
+#reportsScreen .financial-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+}
+/* REPORTS SVG ICON POLISH */
+#reportsScreen .report-icon img,
+#reportsScreen .download-format-icon img,
+#reportsScreen .download-arrow img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    display: block;
+}
+
+#reportsScreen .download-format-icon img {
+    width: 24px;
+    height: 24px;
+}
+
+#reportsScreen .download-arrow img {
+    width: 18px;
+    height: 18px;
+}
+
+#reportsScreen .report-icon {
+    flex-shrink: 0;
+}
+
+#reportsScreen .report-download-btn {
+    min-width: 0;
+}
+
+#reportsScreen .report-download-btn strong,
+#reportsScreen .report-download-btn small {
+    overflow-wrap: anywhere;
 }

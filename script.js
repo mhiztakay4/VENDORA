@@ -1076,21 +1076,21 @@ function addCustomerFromScreen() {
 function generateReport() {
     const period = $("reportPeriod")?.value;
     const today = new Date();
-
+    
     const formatDate = date => {
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, "0");
         const day = String(date.getDate()).padStart(2, "0");
         return `${year}-${month}-${day}`;
     };
-
+    
     let startDate;
     let endDate;
-
+    
     if (period === "custom") {
         startDate = $("reportStartDate")?.value;
         endDate = $("reportEndDate")?.value;
-
+        
         if (!startDate || !endDate || startDate > endDate) {
             showAlert("Please select a valid start and end date.");
             return;
@@ -1101,168 +1101,200 @@ function generateReport() {
     } else if (period === "weekly") {
         const monday = new Date(today);
         const day = monday.getDay();
-        monday.setDate(monday.getDate() - (day === 0 ? 6 : day - 1));
-
+        
+        monday.setDate(
+            monday.getDate() - (day === 0 ? 6 : day - 1)
+        );
+        
         startDate = formatDate(monday);
         endDate = formatDate(today);
     } else if (period === "monthly") {
-        startDate = formatDate(new Date(
-            today.getFullYear(),
-            today.getMonth(),
-            1
-        ));
+        startDate = formatDate(
+            new Date(today.getFullYear(), today.getMonth(), 1)
+        );
         endDate = formatDate(today);
     }
-
+    
     const inRange = record => {
         if (!record.created_at) return false;
+        
         const date = formatDate(new Date(record.created_at));
         return date >= startDate && date <= endDate;
     };
-
+    
     const reportSales = sales.filter(inRange);
     const reportExpenses = expenses.filter(inRange);
-
+    
     const revenue = reportSales.reduce(
-        (sum, sale) => sum + Number(sale.total || 0), 0
+        (sum, sale) => sum + Number(sale.total || 0),
+        0
     );
-
+    
     let costOfGoods = 0;
     let missingCostRecords = false;
-
+    
     reportSales.forEach(sale => {
         (sale.sale_items || []).forEach(item => {
             const cost = Number(item.cost_price || 0);
-
+            
             if (cost <= 0) {
                 missingCostRecords = true;
             }
-
+            
             costOfGoods += cost * Number(item.quantity || 0);
         });
     });
-
+    
     const totalExpenses = reportExpenses.reduce(
-        (sum, expense) => sum + Number(expense.amount || 0), 0
+        (sum, expense) => sum + Number(expense.amount || 0),
+        0
     );
-
+    
     const grossProfit = revenue - costOfGoods;
     const netProfit = grossProfit - totalExpenses;
+    
     lastGeneratedReport = {
-    startDate,
-    endDate,
-    revenue,
-    costOfGoods,
-    grossProfit,
-    totalExpenses,
-    netProfit,
-    sales: reportSales,
-    expenses: reportExpenses,
-    missingCostRecords
-};
-
-    $("reportResults").innerHTML = `
-    <div class="report-period-label">
-        <span>📅 REPORTING PERIOD</span>
-        <strong>${startDate} — ${endDate}</strong>
-    </div>
-
-    <div class="financial-summary-grid">
-
-        <div class="financial-stat revenue-stat">
-            <div class="financial-stat-top">
-                <span>Total Revenue</span>
-                <span class="financial-stat-icon">💰</span>
-            </div>
-            <h3>${formatMoney(revenue)}</h3>
-            <small>Money received from sales</small>
-        </div>
-
-        <div class="financial-stat cost-stat">
-            <div class="financial-stat-top">
-                <span>Cost of Goods Sold</span>
-                <span class="financial-stat-icon">📦</span>
-            </div>
-            <h3>${formatMoney(costOfGoods)}</h3>
-            <small>Cost of products sold</small>
-        </div>
-
-        <div class="financial-stat expense-stat">
-            <div class="financial-stat-top">
-                <span>Operating Expenses</span>
-                <span class="financial-stat-icon">💳</span>
-            </div>
-            <h3>${formatMoney(totalExpenses)}</h3>
-            <small>Business expenses</small>
-        </div>
-
-        <div class="financial-stat profit-stat">
-            <div class="financial-stat-top">
-                <span>Net Profit</span>
-                <span class="financial-stat-icon">📈</span>
-            </div>
-            <h3>${formatMoney(netProfit)}</h3>
-            <small>Profit after all costs</small>
-        </div>
-
-    </div>
-
-    <div class="report-extra-summary">
-        <div>
-            <span>Gross Profit</span>
-            <strong>${formatMoney(grossProfit)}</strong>
-        </div>
-
-        <div>
-            <span>Number of Sales</span>
-            <strong>${reportSales.length}</strong>
-        </div>
-    </div>
-
-    ${
+        startDate,
+        endDate,
+        revenue,
+        costOfGoods,
+        grossProfit,
+        totalExpenses,
+        netProfit,
+        sales: reportSales,
+        expenses: reportExpenses,
         missingCostRecords
-            ? `<div class="report-warning">
-                ⚠️ Some products have missing or zero recorded cost prices.
-                Profit may be overstated.
-               </div>`
-            : ""
-    }
-`;
-    const historyContainer = $("dailyClosingHistory");
+    };
+    
+    $("reportResults").innerHTML = `
+        <div class="report-period-label">
+            <span>
+                <img src="icons/calendar-days.svg"
+                     alt=""
+                     class="report-inline-icon">
+                REPORTING PERIOD
+            </span>
+            <strong>${startDate} — ${endDate}</strong>
+        </div>
 
-if (historyContainer) {
-    if (!dailyClosings.length) {
-        historyContainer.innerHTML = "<p>No closing records yet.</p>";
-    } else {
-        historyContainer.innerHTML = dailyClosings.map(closing => `
-            <div class="transaction-item">
-                <div>
-                    <strong>${new Date(closing.closing_date + "T00:00:00").toLocaleDateString("en-NG", {
-                        day: "numeric",
-                        month: "long",
-                        year: "numeric"
-                    })}</strong>
+        <div class="financial-summary-grid">
 
-                    <small>
-                        Sales: ${Number(closing.sales_count || 0)}
-                        · Expenses: ${Number(closing.expenses_count || 0)}
-                    </small>
-
-                    <small>
-                        Net profit: ${formatMoney(closing.net_profit)}
-                    </small>
-
-                    ${closing.closing_note
-                        ? `<small>${escapeHTML(closing.closing_note)}</small>`
-                        : ""}
+            <div class="financial-stat revenue-stat">
+                <div class="financial-stat-top">
+                    <span>Total Revenue</span>
+                    <span class="financial-stat-icon">
+                        <img src="icons/trending-up.svg" alt="">
+                    </span>
                 </div>
-
-                <strong>${formatMoney(closing.total_revenue)}</strong>
+                <h3>${formatMoney(revenue)}</h3>
+                <small>Money received from sales</small>
             </div>
-        `).join("");
+
+            <div class="financial-stat cost-stat">
+                <div class="financial-stat-top">
+                    <span>Cost of Goods Sold</span>
+                    <span class="financial-stat-icon">
+                        <img src="icons/package.svg" alt="">
+                    </span>
+                </div>
+                <h3>${formatMoney(costOfGoods)}</h3>
+                <small>Cost of products sold</small>
+            </div>
+
+            <div class="financial-stat expense-stat">
+                <div class="financial-stat-top">
+                    <span>Operating Expenses</span>
+                    <span class="financial-stat-icon">
+                        <img src="icons/wallet.svg" alt="">
+                    </span>
+                </div>
+                <h3>${formatMoney(totalExpenses)}</h3>
+                <small>Business expenses</small>
+            </div>
+
+            <div class="financial-stat profit-stat">
+                <div class="financial-stat-top">
+                    <span>Net Profit</span>
+                    <span class="financial-stat-icon">
+                        <img src="icons/chart-line.svg" alt="">
+                    </span>
+                </div>
+                <h3>${formatMoney(netProfit)}</h3>
+                <small>Profit after all costs</small>
+            </div>
+
+        </div>
+
+        <div class="report-extra-summary">
+            <div>
+                <span>Gross Profit</span>
+                <strong>${formatMoney(grossProfit)}</strong>
+            </div>
+
+            <div>
+                <span>Number of Sales</span>
+                <strong>${reportSales.length}</strong>
+            </div>
+        </div>
+
+        ${
+            missingCostRecords
+                ? `<div class="report-warning">
+                    <img src="icons/alert-triangle.svg"
+                         alt=""
+                         class="report-inline-icon">
+                    <span>
+                        Some products have missing or zero recorded cost
+                        prices. Profit may be overstated.
+                    </span>
+                   </div>`
+                : ""
+        }
+    `;
+    
+    const historyContainer = $("dailyClosingHistory");
+    
+    if (historyContainer) {
+        if (!dailyClosings.length) {
+            historyContainer.innerHTML =
+                "<p>No closing records yet.</p>";
+        } else {
+            historyContainer.innerHTML = dailyClosings.map(closing => `
+                <div class="transaction-item">
+                    <div>
+                        <strong>
+                            ${new Date(
+                                closing.closing_date + "T00:00:00"
+                            ).toLocaleDateString("en-NG", {
+                                day: "numeric",
+                                month: "long",
+                                year: "numeric"
+                            })}
+                        </strong>
+
+                        <small>
+                            Sales: ${Number(closing.sales_count || 0)}
+                            · Expenses: ${Number(closing.expenses_count || 0)}
+                        </small>
+
+                        <small>
+                            Net profit: ${formatMoney(closing.net_profit)}
+                        </small>
+
+                        ${
+                            closing.closing_note
+                                ? `<small>${escapeHTML(closing.closing_note)}</small>`
+                                : ""
+                        }
+                    </div>
+
+                    <strong>
+                        ${formatMoney(closing.total_revenue)}
+                    </strong>
+                </div>
+            `).join("");
+        }
     }
-                            }
-       
 }
 function openReports() {
     showScreen("reportsScreen");
@@ -1503,7 +1535,7 @@ function renderRecentTransactions() {
         return;
     }
     
-    container.innerHTML = sales.slice(0, 5).map(sale => `
+    container.innerHTML = sales.slice(0, 3).map(sale => `
     <div class="transaction-item">
         <div>
             <strong>${escapeHTML(sale.customer_name || "Walk-in Customer")}</strong>
@@ -1515,7 +1547,7 @@ function renderRecentTransactions() {
     <button type="button"
         class="receipt-view-btn"
         onclick="viewSaleReceipt('${sale.id}')">
-        🧾 View Receipt
+         View Receipt
     </button>
 </div>
     </div>
@@ -1806,12 +1838,10 @@ const transactionHTML = pageSales.map(sale => `
             <small>${formatDateTime(sale.created_at)}</small>
             <strong class="sale-amount">${formatMoney(sale.total)}</strong>
         </div>
-
-        <div class="transaction-hint">
-            <span>🧾</span>
-            <small>Tap to view receipt and transaction details</small>
-            <span>›</span>
-        </div>
+<div class="transaction-hint">
+    <small>View receipt and transaction details</small>
+    <span>›</span>
+</div>
     </div>
 `).join("");
 
@@ -4013,16 +4043,20 @@ let actualDashboardRevenue = "₦0.00";
 function toggleRevenueVisibility() {
     const revenue = document.getElementById("dashboardRevenue");
     const button = document.getElementById("toggleRevenue");
-
-    if (!revenue || !button) return;
-
+    const eyeIcon = document.getElementById("revenueEyeIcon");
+    
+    if (!revenue || !button || !eyeIcon) return;
+    
     revenueVisible = !revenueVisible;
-
-    revenue.textContent = revenueVisible
-        ? actualDashboardRevenue
-        : "₦••••••";
-
-    button.textContent = revenueVisible ? "👁" : "🙈";
+    
+    revenue.textContent = revenueVisible ?
+        actualDashboardRevenue :
+        "₦••••••";
+    
+    eyeIcon.src = revenueVisible ?
+        "icons/eye.svg" :
+        "icons/eye-off.svg";
+    
     button.setAttribute(
         "aria-label",
         revenueVisible ? "Hide revenue" : "Show revenue"

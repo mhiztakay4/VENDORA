@@ -286,59 +286,91 @@
 <small>Your business at a glance.</small>  
         </section>  
 
-        <section class="business-card"
+        <!-- REVENUE OVERVIEW -->
+<section class="business-card revenue-card"
          data-roles="owner manager accountant viewer">
+
     <div class="revenue-info">
         <div class="revenue-title">
             <span>Total Revenue</span>
 
-            <button type="button"
-                    id="toggleRevenue"
-                    class="revenue-toggle"
-                    onclick="toggleRevenueVisibility()"
-                    aria-label="Hide revenue">
-                👁
-            </button>
+           <button type="button"
+        id="toggleRevenue"
+        class="revenue-toggle"
+        onclick="toggleRevenueVisibility()"
+        aria-label="Hide revenue">
+    <img src="icons/eye.svg" alt="" id="revenueEyeIcon">
+</button>
         </div>
 
         <h2 id="dashboardRevenue">₦0.00</h2>
+
         <small>Based on recorded sales</small>
     </div>
 
-    <div class="revenue-icon">↗</div>
-        </section>
+    <div class="revenue-icon">
+        <img src="icons/trending-up.svg"
+             alt=""
+             aria-hidden="true">
+    </div>
 
-        <section class="stats-grid">  
+</section>
 
-<div class="stat-card">  
-    <span>Today's Sales</span>  
-    <h3 id="dashboardSales">₦0</h3>  
-    <small>Today's transactions</small>  
-</div>  
+        <section class="stats-grid">
 
-<div class="stat-card" data-roles="owner manager accountant viewer"> 
-    <h3 id="dashboardExpenses">₦0</h3>  
-    <small>Today's recorded expenses</small>  
-</div>  
+    <!-- TODAY'S SALES -->
+    <div class="stat-card">
+        <span class="stat-icon-wrapper">
+            <img src="icons/shopping-cart.svg" alt="">
+        </span>
+        <span>Today's Sales</span>
+        <h3 id="dashboardSales">₦0</h3>
+        <small>Today's transactions</small>
+    </div>
 
-<div class="stat-card" data-roles="owner manager accountant viewer">
-    <h3 id="dashboardProfit">₦0</h3>  
-    <small>After product costs and expenses</small>  
-</div>  
+    <!-- TODAY'S EXPENSES -->
+    <div class="stat-card"
+         data-roles="owner manager accountant viewer">
+        <span class="stat-icon-wrapper">
+            <img src="icons/wallet.svg" alt="">
+        </span>
+        <span>Today's Expenses</span>
+        <h3 id="dashboardExpenses">₦0</h3>
+        <small>Today's recorded expenses</small>
+    </div>
 
-<div class="stat-card">  
-    <span>Products</span>  
-    <h3 id="dashboardProducts">0</h3>  
-    <small>Products added</small>  
-</div>  
+    <!-- PROFIT -->
+    <div class="stat-card"
+         data-roles="owner manager accountant viewer">
+        <span class="stat-icon-wrapper">
+            <img src="icons/trending-up.svg" alt="">
+        </span>
+        <span>Profit</span>
+        <h3 id="dashboardProfit">₦0</h3>
+        <small>After product costs and expenses</small>
+    </div>
 
-<div class="stat-card">  
-    <span>Customers</span>  
-    <h3 id="dashboardCustomers">0</h3>  
-    <small>Registered customers</small>  
-</div>  
+    <!-- PRODUCTS -->
+    <div class="stat-card">
+        <span class="stat-icon-wrapper">
+            <img src="icons/package-plus.svg" alt="">
+        </span>
+        <span>Products</span>
+        <h3 id="dashboardProducts">0</h3>
+        <small>Products added</small>
+    </div>
 
-        </section>
+    <!-- CUSTOMERS -->
+    <div class="stat-card">
+        <span class="stat-icon-wrapper">
+            <img src="icons/users.svg" alt="">
+        </span>
+        <span>Customers</span>
+        <h3 id="dashboardCustomers">0</h3>
+        <small>Registered customers</small>
+    </div>
+
+</section>
 
 <!-- LOW STOCK ALERTS -->  
        <section class="stock-alert-section" id="dashboardStockAlerts" hidden>
@@ -354,57 +386,91 @@
 </section>  
             <div class="action-grid">
 
-    <button type="button"
-        data-roles="owner manager cashier sales_representative"
-        onclick="openNewSale()">
-        <span>＋</span>
-        New Sale
-    </button>
+<button type="button"
+    data-roles="owner manager cashier sales_representative"
+    onclick="openNewSale()">
+    <span class="action-icon-wrapper">
+        <img src="icons/shopping-cart.svg" alt="" class="action-icon">
+    </span>
+    New Sale
+</button>
 
-    <button type="button" 
-        data-roles="owner manager inventory_manager"
-        onclick="openAddProduct()">
-        <span>📦</span>
-        Add Product
-    </button>
-
-    <button type="button" 
-        data-roles="owner manager"
-        onclick="openExpenses()">
-        <span>💳</span>
-        Expenses
-    </button>
+   <button type="button"
+    data-roles="owner manager inventory_manager"
+    onclick="openAddProduct()">
+    <span class="action-icon-wrapper">
+        <img src="icons/package-plus.svg" alt="" class="action-icon">
+    </span>
+    Add Product
+</button>
 
     <button type="button"
-        data-roles="owner manager sales_representative"
-        onclick="openAddCustomer()">
-    <span>👤</span>
+    data-roles="owner manager"
+    onclick="openExpenses()">
+    <span class="action-icon-wrapper">
+        <img src="icons/wallet.svg" alt="" class="action-icon">
+    </span>
+    Expenses
+</button>
+
+<button type="button"
+    data-roles="owner manager sales_representative"
+    onclick="openAddCustomer()">
+    <span class="action-icon-wrapper">
+        <img src="icons/users.svg" alt="" class="action-icon">
+    </span>
     Add Customer
-    </button>
+</button>
+
+   <button type="button"
+    data-roles="owner manager accountant"
+    onclick="openReports()">
+    <span class="action-icon-wrapper">
+        <img src="icons/chart-no-axes-combined.svg" alt="" class="action-icon">
+    </span>
+    Reports
+</button>
+
+<button type="button"
+    data-roles="owner manager accountant viewer"
+    onclick="openDailyClosing()">
+    <span class="action-icon-wrapper">
+        <img src="icons/clipboard-check.svg" alt="" class="action-icon">
+    </span>
+    Daily Closing
+</button>
 
     <button type="button"
-        data-roles="owner manager accountant"
-        onclick="openReports()">
-        <span>📊</span>
-        Reports
-    </button>
-
-    <button type="button" 
-        data-roles="owner manager accountant viewer"
-        onclick="openDailyClosing()">
-        <span>🔒</span>
-        Daily Closing
-    </button>
-
-    <button type="button"
-        data-roles="owner"
-        onclick="openEmployeeManagement()">
-        <span>👥</span>
-        Employee Management
-    </button>
+    data-roles="owner"
+    onclick="openEmployeeManagement()">
+    <span class="action-icon-wrapper">
+        <img src="icons/user-round-cog.svg" alt="" class="action-icon">
+    </span>
+    Employee Management
+</button>
 
             </div>
+<!-- RECENT TRANSACTIONS -->
+<section class="recent-transactions-section"
+         data-roles="owner manager cashier sales_representative accountant viewer">
 
+    <div class="recent-transactions-heading">
+        <div>
+            <h2>Recent Transactions</h2>
+            <p>Your latest business sales.</p>
+        </div>
+
+        <button type="button"
+                onclick="openSalesHistory()">
+            View All →
+        </button>
+    </div>
+
+    <div id="recentTransactions">
+        <p>No transactions yet.</p>
+    </div>
+
+</section>
     </section>  
     <!-- END DASHBOARD SCREEN -->
 
@@ -433,7 +499,9 @@
                 <h2>Choose Report Period</h2>
                 <p>Select the period you want to analyse.</p>
             </div>
-            <span class="report-icon">📊</span>
+            <span class="report-icon">
+    <img src="icons/chart-no-axes-combined.svg" alt="">
+</span>
         </div>
 
         <div class="form-group">
@@ -468,12 +536,16 @@
                 <h2>Report Summary</h2>
                 <p>Your financial performance for the selected period.</p>
             </div>
-            <span class="report-icon">💼</span>
+         <span class="report-icon">
+    <img src="icons/briefcase-business.svg" alt="">
+</span>
         </div>
 
         <div id="reportResults" class="report-results-content">
             <div class="report-empty-state">
-                <span>📈</span>
+                <span class="report-icon">
+    <img src="icons/chart-no-axes-combined.svg" alt="">
+</span>
                 <h3>No report generated yet</h3>
                 <p>Select a reporting period above and tap Generate Report.</p>
             </div>
@@ -488,42 +560,62 @@
                 <h2>Download Report</h2>
                 <p>Save your business report in your preferred format.</p>
             </div>
-            <span class="report-icon">📥</span>
+           <span class="report-icon">
+    <img src="icons/download.svg" alt="">
+</span>
         </div>
 
-        <div class="report-download-options">
+     <div class="report-download-options">
 
-            <button class="report-download-btn csv-btn"
-                    onclick="downloadReport('csv')">
-                <span class="download-format-icon">📄</span>
-                <span>
-                    <strong>Download CSV</strong>
-                    <small>Spreadsheet data</small>
-                </span>
-                <span class="download-arrow">↓</span>
-            </button>
+    <button class="report-download-btn csv-btn"
+            onclick="downloadReport('csv')">
+        <span class="report-icon">
+            <img src="icons/file-spreadsheet.svg" alt="">
+        </span>
 
-            <button class="report-download-btn excel-btn"
-                    onclick="downloadReport('excel')">
-                <span class="download-format-icon">📊</span>
-                <span>
-                    <strong>Download Excel</strong>
-                    <small>Excel workbook</small>
-                </span>
-                <span class="download-arrow">↓</span>
-            </button>
+        <span>
+            <strong>Download CSV</strong>
+            <small>Spreadsheet data</small>
+        </span>
 
-            <button class="report-download-btn pdf-btn"
-                    onclick="downloadReport('pdf')">
-                <span class="download-format-icon">📕</span>
-                <span>
-                    <strong>Download PDF</strong>
-                    <small>Printable report</small>
-                </span>
-                <span class="download-arrow">↓</span>
-            </button>
+        <span class="report-icon">
+            <img src="icons/download.svg" alt="">
+        </span>
+    </button>
 
-        </div>
+    <button class="report-download-btn excel-btn"
+            onclick="downloadReport('excel')">
+        <span class="report-icon">
+            <img src="icons/file-spreadsheet.svg" alt="">
+        </span>
+
+        <span>
+            <strong>Download Excel</strong>
+            <small>Excel workbook</small>
+        </span>
+
+        <span class="report-icon">
+            <img src="icons/download.svg" alt="">
+        </span>
+    </button>
+
+    <button class="report-download-btn pdf-btn"
+            onclick="downloadReport('pdf')">
+        <span class="report-icon">
+            <img src="icons/briefcase-business.svg" alt="">
+        </span>
+
+        <span>
+            <strong>Download PDF</strong>
+            <small>Printable report</small>
+        </span>
+
+        <span class="report-icon">
+            <img src="icons/download.svg" alt="">
+        </span>
+    </button>
+
+</div>
     </div>
 
 </section>
