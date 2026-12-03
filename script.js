@@ -1305,7 +1305,7 @@ function openDailyClosing() {
 }
 function loadDailyClosing() {
     const today = new Date();
-    
+
     const formatDate = date => {
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -1360,7 +1360,7 @@ function loadDailyClosing() {
             <div class="financial-stat revenue-stat">
                 <div class="financial-stat-top">
                     <span>Total Revenue</span>
-                    <span>💰</span>
+                    <img src="icons/trending-up.svg" alt="">
                 </div>
                 <h3>${formatMoney(revenue)}</h3>
             </div>
@@ -1368,7 +1368,7 @@ function loadDailyClosing() {
             <div class="financial-stat cost-stat">
                 <div class="financial-stat-top">
                     <span>Cost of Goods Sold</span>
-                    <span>📦</span>
+                    <img src="icons/package.svg" alt="">
                 </div>
                 <h3>${formatMoney(costOfGoods)}</h3>
             </div>
@@ -1376,7 +1376,7 @@ function loadDailyClosing() {
             <div class="financial-stat expense-stat">
                 <div class="financial-stat-top">
                     <span>Operating Expenses</span>
-                    <span>💳</span>
+                    <img src="icons/wallet.svg" alt="">
                 </div>
                 <h3>${formatMoney(totalExpenses)}</h3>
             </div>
@@ -1384,7 +1384,7 @@ function loadDailyClosing() {
             <div class="financial-stat profit-stat">
                 <div class="financial-stat-top">
                     <span>Net Profit</span>
-                    <span>📈</span>
+                    <img src="icons/chart-line.svg" alt="">
                 </div>
                 <h3>${formatMoney(netProfit)}</h3>
             </div>
@@ -1407,7 +1407,7 @@ function loadDailyClosing() {
                 <strong>${todayExpenses.length}</strong>
             </div>
         </div>
-        `;
+    `;
 
     // DISPLAY DAILY CLOSING HISTORY
     const historyContainer = $("dailyClosingHistory");
