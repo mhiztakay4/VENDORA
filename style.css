@@ -5214,3 +5214,14 @@ padding-bottom: 35px !important;
 #reportsScreen .report-download-btn small {
     overflow-wrap: anywhere;
 }
+/* Move report download icons to the far right */
+#reportsScreen .report-download-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#reportsScreen .report-download-btn .download-arrow {
+    margin-left: auto;
+    flex-shrink: 0;
+}
