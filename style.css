@@ -5243,3 +5243,129 @@ padding-bottom: 35px !important;
     margin-left: auto;
     flex-shrink: 0;
 }
+/* DAILY CLOSING — VENDORA LIGHT THEME */
+#dailyClosingScreen {
+    background: #F7F9FF !important;
+    color: #172B4D !important;
+}
+
+#dailyClosingScreen .reports-header h1 {
+    color: #172B4D !important;
+    font-size: 28px;
+}
+
+#dailyClosingScreen .reports-header p {
+    color: #64748B !important;
+}
+
+#dailyClosingScreen .report-results-card {
+    background: #FFFFFF !important;
+    color: #172B4D !important;
+    border: 1px solid #E1E9F5 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 25px rgba(23, 43, 77, 0.06);
+}
+
+#dailyClosingScreen .report-card-heading h2 {
+    color: #172B4D !important;
+}
+
+#dailyClosingScreen .report-card-heading p {
+    color: #64748B !important;
+}
+
+/* FINANCIAL SUMMARY */
+#dailyClosingScreen .financial-stat {
+    background: #F7F9FF !important;
+    color: #172B4D !important;
+    border: 1px solid #E1E9F5 !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+}
+
+#dailyClosingScreen .financial-stat-top span:first-child {
+    color: #64748B !important;
+}
+
+#dailyClosingScreen .financial-stat h3 {
+    color: #172B4D !important;
+}
+
+#dailyClosingScreen .revenue-stat,
+#dailyClosingScreen .profit-stat {
+    border-top: 3px solid #2457E6 !important;
+}
+
+#dailyClosingScreen .cost-stat,
+#dailyClosingScreen .expense-stat {
+    border-top: 3px solid #FF8A00 !important;
+}
+
+#dailyClosingScreen .report-extra-summary {
+    background: #EAF1FF !important;
+    border: 1px solid #D8E5FF !important;
+    border-radius: 16px !important;
+}
+
+#dailyClosingScreen .report-extra-summary span {
+    color: #64748B !important;
+}
+
+#dailyClosingScreen .report-extra-summary strong {
+    color: #2457E6 !important;
+}
+
+/* CLOSING NOTE */
+#dailyClosingScreen #closingNote {
+    width: 100% !important;
+    min-height: 110px !important;
+    padding: 14px !important;
+    background: #F7F9FF !important;
+    color: #172B4D !important;
+    border: 1px solid #D8E2F0 !important;
+    border-radius: 12px !important;
+    font-size: 15px;
+    resize: vertical;
+}
+
+#dailyClosingScreen .form-group label {
+    color: #172B4D !important;
+}
+
+/* CLOSE BUSINESS DAY BUTTON */
+#dailyClosingScreen #confirmDailyClosingBtn {
+    width: 100%;
+    background: linear-gradient(110deg, #2457E6, #1045D8) !important;
+    color: #FFFFFF !important;
+    border-radius: 14px !important;
+    min-height: 54px;
+}
+
+/* CLOSING HISTORY */
+#dailyClosingScreen #dailyClosingHistory > div {
+    background: #F7F9FF !important;
+    color: #172B4D !important;
+    border: 1px solid #E1E9F5 !important;
+    border-radius: 16px !important;
+    margin-bottom: 14px;
+    padding: 16px !important;
+}
+
+#dailyClosingScreen #dailyClosingHistory strong {
+    color: #172B4D !important;
+}
+
+@media (max-width: 600px) {
+    #dailyClosingScreen {
+        padding: 14px !important;
+        padding-bottom: 35px !important;
+    }
+
+    #dailyClosingScreen .report-results-card {
+        padding: 16px !important;
+    }
+
+    #dailyClosingScreen .financial-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    }
