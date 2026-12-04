@@ -5489,3 +5489,13 @@ padding-bottom: 35px !important;
         min-height: 48px;
     }
 }
+/* Employee Management Page Title */
+#employeesScreen > .section-header h2 {
+    color: #172B4D !important;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+#employeesScreen > .section-header p {
+    color: #718096 !important;
+}
