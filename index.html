@@ -1148,64 +1148,101 @@
 </section>
         
 <!-- BUSINESS PROFILE SCREEN -->
-        <section id="accountScreen"
+<section id="accountScreen"
+         class="screen business-profile-page"
          data-roles="owner"
          hidden>
-            <div class="page-heading">
-    <button class="back-button" onclick="goHome()">
-        ← Back
-    </button>
 
-    <h1>Business Profile</h1>
-    <p>Set up your business information.</p>
-</div>
+    <div class="page-heading business-profile-heading">
 
-<div class="form-card">
-
-    <form id="businessProfileForm">
-
-        <div class="form-group">
-            <label for="businessName">Business Name</label>
-            <input type="text" id="businessName"
-                placeholder="Enter business name" required>
-        </div>
-
-        <div class="form-group">
-            <label for="businessPhone">Phone Number</label>
-            <input type="tel" id="businessPhone"
-                placeholder="Enter phone number">
-        </div>
-
-        <div class="form-group">
-            <label for="businessAddress">Business Address</label>
-            <textarea id="businessAddress"
-                placeholder="Enter business address"></textarea>
-        </div>
-
-        <div class="form-group">
-            <label for="businessLogo">Business Logo</label>
-            <input type="file" id="businessLogo"
-                accept="image/*">
-        </div>
-
-        <button type="submit" class="primary-button">
-            Save Business Profile
+        <button class="back-button" onclick="goHome()">
+            ← Back
         </button>
 
-    </form>
+        <h1>Business Profile</h1>
+        <p>Manage your business information and preferences.</p>
 
-</div>
-<div class="form-card printer-settings-card">
-    <h2>🖨️ Printer Settings</h2>
-    <p>Manage your receipt printing preferences.</p><button type="button" class="primary-button"
-    onclick="openPrinterSettings()">
-    Configure Printer
-</button>
+    </div>
 
-</div>
+    <!-- BUSINESS INFORMATION -->
+    <div class="form-card business-information-card">
+
+        <div class="business-card-heading">
+            <h2>Business Information</h2>
+            <p>Keep your business details up to date.</p>
+        </div>
+
+        <form id="businessProfileForm">
+
+            <div class="form-group">
+                <label for="businessName">Business Name</label>
+                <input
+                    type="text"
+                    id="businessName"
+                    placeholder="Enter business name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="businessPhone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="businessPhone"
+                    placeholder="Enter phone number"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="businessAddress">Business Address</label>
+                <textarea
+                    id="businessAddress"
+                    placeholder="Enter business address"
+                    rows="3"
+                ></textarea>
+            </div>
+
+            <div class="form-group business-logo-group">
+                <label for="businessLogo">Business Logo</label>
+
+                <input
+                    type="file"
+                    id="businessLogo"
+                    accept="image/*"
+                >
+
+                <small>
+                    Upload an image to represent your business.
+                </small>
+            </div>
+
+            <button type="submit" class="primary-button">
+                Save Business Profile
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- PRINTER SETTINGS -->
+    <div class="form-card printer-settings-card">
+
+        <div class="business-card-heading">
+            <h2>Printer Settings</h2>
+            <p>Manage your receipt printing preferences.</p>
+        </div>
+
+        <button
+            type="button"
+            class="primary-button"
+            onclick="openPrinterSettings()"
+        >
+            Configure Printer
+        </button>
+
+    </div>
+
 </section>
-        
-    </main>
 
 
     <!-- BOTTOM NAVIGATION -->
