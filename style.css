@@ -5624,3 +5624,141 @@ padding-bottom: 35px !important;
         font-size: 16px;
     }
     }
+/* =====================================
+   VENDORA PRINTER SETTINGS
+===================================== */
+
+#printerSettings {
+    color: #172B4D;
+}
+
+#printerSettings .printer-settings-card,
+#printerSettings .printer-connection-card {
+    background: #FFFFFF;
+    border: 1px solid #E3EAF7;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(23, 43, 77, 0.05);
+}
+
+#printerSettings .printer-card-heading {
+    margin-bottom: 20px;
+}
+
+#printerSettings .printer-card-heading h2,
+#printerSettings .printer-card-heading h3 {
+    color: #172B4D;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 7px;
+}
+
+#printerSettings .printer-card-heading p {
+    color: #718096;
+    font-size: 13px;
+    margin: 0;
+}
+
+#printerSettings .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+#printerSettings .form-group label {
+    color: #172B4D;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#printerSettings .form-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #D7E1F2;
+    border-radius: 10px;
+    background: #F7F9FF;
+    color: #172B4D;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+#printerSettings .form-group select:focus {
+    border-color: #2457E6;
+    box-shadow: 0 0 0 3px rgba(36, 87, 230, 0.10);
+}
+
+#printerSettings .printer-action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+#printerSettings .printer-save-button,
+#printerSettings .printer-test-button {
+    min-height: 48px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#printerSettings .printer-save-button {
+    background: #2457E6;
+    color: #FFFFFF;
+}
+
+#printerSettings .printer-test-button {
+    background: #FF8A00;
+    color: #FFFFFF;
+}
+
+#printerSettings .printer-connection-card {
+    border-left: 4px solid #FF8A00;
+}
+
+#printerSettings .printer-connection-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #E3EAF7;
+}
+
+#printerSettings .printer-connection-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+#printerSettings .printer-connection-item h4 {
+    color: #2457E6;
+    font-size: 14px;
+    margin: 0 0 6px;
+}
+
+#printerSettings .printer-connection-item p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    #printerSettings .printer-settings-card,
+    #printerSettings .printer-connection-card {
+        padding: 16px;
+        border-radius: 13px;
+    }
+
+    #printerSettings .printer-card-heading h2,
+    #printerSettings .printer-card-heading h3 {
+        font-size: 17px;
+    }
+
+    #printerSettings .printer-action-buttons {
+        grid-template-columns: 1fr;
+    }
+}
