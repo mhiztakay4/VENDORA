@@ -5499,3 +5499,128 @@ padding-bottom: 35px !important;
 #employeesScreen > .section-header p {
     color: #718096 !important;
 }
+/* =====================================
+   VENDORA BUSINESS PROFILE
+===================================== */
+
+#accountScreen {
+    color: #172B4D;
+}
+
+#accountScreen .business-profile-heading h1 {
+    color: #172B4D;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+#accountScreen .business-profile-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+#accountScreen .business-information-card,
+#accountScreen .printer-settings-card {
+    background: #FFFFFF;
+    border: 1px solid #E3EAF7;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(23, 43, 77, 0.05);
+}
+
+#accountScreen .business-card-heading {
+    margin-bottom: 20px;
+}
+
+#accountScreen .business-card-heading h2 {
+    color: #172B4D;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+#accountScreen .business-card-heading p {
+    color: #718096;
+    font-size: 13px;
+    margin: 0;
+}
+
+#accountScreen .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+#accountScreen .form-group label {
+    color: #172B4D;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#accountScreen .form-group input,
+#accountScreen .form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #D7E1F2;
+    border-radius: 10px;
+    background: #F7F9FF;
+    color: #172B4D;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+#accountScreen .form-group input:focus,
+#accountScreen .form-group textarea:focus {
+    border-color: #2457E6;
+    box-shadow: 0 0 0 3px rgba(36, 87, 230, 0.10);
+}
+
+#accountScreen .form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+#accountScreen .business-logo-group small {
+    color: #718096;
+    font-size: 12px;
+}
+
+#accountScreen .primary-button {
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 10px;
+    background: #2457E6;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#accountScreen .primary-button:hover {
+    background: #1946C4;
+}
+
+/* Printer Settings */
+#accountScreen .printer-settings-card {
+    border-left: 4px solid #FF8A00;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    #accountScreen .business-information-card,
+    #accountScreen .printer-settings-card {
+        padding: 16px;
+        border-radius: 13px;
+    }
+
+    #accountScreen .business-profile-heading h1 {
+        font-size: 22px;
+    }
+
+    #accountScreen .business-card-heading h2 {
+        font-size: 16px;
+    }
+    }
