@@ -1346,41 +1346,70 @@
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <!-- VENDORA PRINTER SETTINGS -->
 <section id="printerSettings"
-         class="section"
+         class="section vendora-printer-settings"
          data-roles="owner"
          hidden>
 
-    <div class="card">
-        <h2>🖨️ Printer Settings</h2>
-        <p>Configure your receipt printing preferences.</p>
+    <!-- RECEIPT SETTINGS -->
+    <div class="card printer-settings-card">
 
-        <label for="printerPaperSize">Receipt Paper Size</label>
+        <div class="printer-card-heading">
+            <h2>Printer Settings</h2>
+            <p>Configure your receipt printing preferences.</p>
+        </div>
 
-<select id="printerPaperSize">
-            <option value="58">58mm Thermal Printer</option>
-            <option value="80">80mm Thermal Printer</option>
-        </select>
+        <div class="form-group">
+            <label for="printerPaperSize">Receipt Paper Size</label>
 
-        <button type="button" onclick="savePrinterSettings()">
-            Save Settings
-        </button>
-        <button type="button" class="primary-button"
-    onclick="testPrintReceipt()">
-    🖨️ Test Print
-        </button>
+            <select id="printerPaperSize">
+                <option value="58">58mm Thermal Printer</option>
+                <option value="80">80mm Thermal Printer</option>
+            </select>
+        </div>
+
+        <div class="printer-action-buttons">
+
+            <button
+                type="button"
+                class="printer-save-button"
+                onclick="savePrinterSettings()">
+                Save Settings
+            </button>
+
+            <button
+                type="button"
+                class="printer-test-button"
+                onclick="testPrintReceipt()">
+                Test Print
+            </button>
+
+        </div>
+
     </div>
 
-    <div class="card">
-        <h3>Printer Connection Guide</h3>
+    <!-- CONNECTION GUIDE -->
+    <div class="card printer-connection-card">
 
-        <p><strong>Bluetooth Printer</strong></p>
-        <p>Pair your printer with your Android phone through Bluetooth settings.</p>
+        <div class="printer-card-heading">
+            <h3>Printer Connection Guide</h3>
+            <p>Learn how to connect your receipt printer.</p>
+        </div>
 
-        <p><strong>USB Printer</strong></p>
-        <p>Connect a compatible printer using a suitable USB adapter.</p>
+        <div class="printer-connection-item">
+            <h4>Bluetooth Printer</h4>
+            <p>Pair your printer with your Android phone through Bluetooth settings.</p>
+        </div>
 
-        <p><strong>Wi-Fi Printer</strong></p>
-        <p>Connect your phone and printer to the same Wi-Fi network.</p>
+        <div class="printer-connection-item">
+            <h4>USB Printer</h4>
+            <p>Connect a compatible printer using a suitable USB adapter.</p>
+        </div>
+
+        <div class="printer-connection-item">
+            <h4>Wi-Fi Printer</h4>
+            <p>Connect your phone and printer to the same Wi-Fi network.</p>
+        </div>
+
     </div>
 
 </section>
