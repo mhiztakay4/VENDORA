@@ -5369,3 +5369,123 @@ padding-bottom: 35px !important;
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     }
+/* =====================================
+   VENDORA EMPLOYEE MANAGEMENT
+===================================== */
+
+#employeesScreen {
+    color: #172B4D;
+}
+
+#employeesScreen .employee-invite-card,
+#employeesScreen .employee-list-card {
+    background: #FFFFFF;
+    border: 1px solid #E3EAF7;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(23, 43, 77, 0.05);
+}
+
+#employeesScreen .employee-card-header {
+    margin-bottom: 20px;
+}
+
+#employeesScreen .employee-card-header h3 {
+    color: #172B4D;
+    font-size: 18px;
+    margin: 0 0 6px;
+}
+
+#employeesScreen .employee-card-header p {
+    color: #718096;
+    font-size: 13px;
+    margin: 0;
+}
+
+#employeesScreen .employee-invite-form {
+    display: grid;
+    gap: 16px;
+}
+
+#employeesScreen .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#employeesScreen .form-group label {
+    color: #172B4D;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#employeesScreen .form-group input,
+#employeesScreen .form-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #D7E1F2;
+    border-radius: 10px;
+    background: #F7F9FF;
+    color: #172B4D;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#employeesScreen .form-group input:focus,
+#employeesScreen .form-group select:focus {
+    border-color: #2457E6;
+    box-shadow: 0 0 0 3px rgba(36, 87, 230, 0.10);
+}
+
+#employeesScreen .employee-invite-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #2457E6;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#employeesScreen .employee-invite-button:hover {
+    background: #1946C4;
+}
+
+#employeesScreen #employeeManagementMessage {
+    margin-top: 12px;
+}
+
+#employeesScreen #employeesList,
+#employeesScreen #pendingInvitationsList {
+    overflow-x: auto;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    #employeesScreen .employee-invite-card,
+    #employeesScreen .employee-list-card {
+        padding: 16px;
+        border-radius: 13px;
+    }
+
+    #employeesScreen .employee-card-header h3 {
+        font-size: 16px;
+    }
+
+    #employeesScreen .form-group input,
+    #employeesScreen .form-group select {
+        min-height: 46px;
+        font-size: 14px;
+    }
+
+    #employeesScreen .employee-invite-button {
+        min-height: 48px;
+    }
+}
