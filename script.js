@@ -822,6 +822,7 @@ async function loadCurrentEmployees() {
 
         if (!data || data.length === 0) {
             const message = document.createElement("p");
+            message.className = "employee-empty-state";
             message.textContent = "No active employees yet.";
             list.appendChild(message);
             return;
@@ -829,23 +830,50 @@ async function loadCurrentEmployees() {
 
         data.forEach(employee => {
             const card = document.createElement("div");
-            card.className = "employee-item";
+            card.className = "employee-item employee-profile-card";
 
-            const role = document.createElement("h4");
-            role.textContent = employee.role.replaceAll("_", " ");
+            const header = document.createElement("div");
+            header.className = "employee-profile-header";
 
-            const employeeId = document.createElement("p");
-            employeeId.textContent =
-                `Employee ID: ${employee.user_id}`;
+            const avatar = document.createElement("div");
+            avatar.className = "employee-avatar";
+            avatar.textContent = "E";
 
-            const status = document.createElement("p");
-            status.textContent = `Status: ${employee.status}`;
+            const identity = document.createElement("div");
+            identity.className = "employee-identity";
+
+            const name = document.createElement("h4");
+            name.textContent = "Team Member";
+
+            const id = document.createElement("small");
+            id.textContent = `ID: ${employee.user_id}`;
+
+            identity.append(name, id);
+            header.append(avatar, identity);
+
+            const role = document.createElement("span");
+            role.className = `employee-role-badge role-${employee.role}`;
+            role.textContent = employee.role
+                .replaceAll("_", " ")
+                .replace(/\b\w/g, letter => letter.toUpperCase());
+
+            const details = document.createElement("div");
+            details.className = "employee-profile-details";
+
+            const status = document.createElement("span");
+            status.className = "employee-status";
+            status.textContent = "Active";
 
             const joined = document.createElement("small");
-            joined.textContent =
-                `Joined: ${new Date(employee.joined_at).toLocaleString()}`;
+            const joinedDate = employee.joined_at
+                ? new Date(employee.joined_at).toLocaleDateString()
+                : "Not available";
 
-            card.append(role, employeeId, status, joined);
+            joined.textContent = `Joined: ${joinedDate}`;
+
+            details.append(status, joined);
+
+            card.append(header, role, details);
             list.appendChild(card);
         });
 
@@ -854,7 +882,6 @@ async function loadCurrentEmployees() {
         list.textContent = "Unable to load employees. Please try again.";
     }
 }
-
 // ==========================================
 // EMPLOYEE MANAGEMENT
 // ==========================================
