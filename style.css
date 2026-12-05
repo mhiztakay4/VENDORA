@@ -5762,3 +5762,45 @@ padding-bottom: 35px !important;
         grid-template-columns: 1fr;
     }
 }
+/* PRINTER SETTINGS PAGE ALIGNMENT FIX */
+
+#printerSettings {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 20px 16px 110px;
+    box-sizing: border-box;
+    position: relative;
+    top: 0;
+    align-self: stretch;
+}
+
+#printerSettings .printer-settings-card,
+#printerSettings .printer-connection-card {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto 18px;
+    box-sizing: border-box;
+}
+
+/* Prevent content from being vertically centred */
+#printerSettings .printer-card-heading {
+    text-align: left;
+}
+
+/* Keep the last connection instruction visible */
+#printerSettings .printer-connection-card {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    #printerSettings {
+        padding: 16px 12px 120px;
+    }
+
+    #printerSettings .printer-settings-card,
+    #printerSettings .printer-connection-card {
+        max-width: 100%;
+    }
+}
