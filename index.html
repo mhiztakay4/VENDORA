@@ -1244,6 +1244,75 @@
 
 </section>
 
+        <!-- VENDORA PRINTER SETTINGS -->
+<section id="printerSettings"
+         class="section vendora-printer-settings"
+         data-roles="owner"
+         hidden>
+
+    <!-- RECEIPT SETTINGS -->
+    <div class="card printer-settings-card">
+
+        <div class="printer-card-heading">
+            <h2>Printer Settings</h2>
+            <p>Configure your receipt printing preferences.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="printerPaperSize">Receipt Paper Size</label>
+
+            <select id="printerPaperSize">
+                <option value="58">58mm Thermal Printer</option>
+                <option value="80">80mm Thermal Printer</option>
+            </select>
+        </div>
+
+        <div class="printer-action-buttons">
+
+            <button
+                type="button"
+                class="printer-save-button"
+                onclick="savePrinterSettings()">
+                Save Settings
+            </button>
+
+            <button
+                type="button"
+                class="printer-test-button"
+                onclick="testPrintReceipt()">
+                Test Print
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- CONNECTION GUIDE -->
+    <div class="card printer-connection-card">
+
+        <div class="printer-card-heading">
+            <h3>Printer Connection Guide</h3>
+            <p>Learn how to connect your receipt printer.</p>
+        </div>
+
+        <div class="printer-connection-item">
+            <h4>Bluetooth Printer</h4>
+            <p>Pair your printer with your Android phone through Bluetooth settings.</p>
+        </div>
+
+        <div class="printer-connection-item">
+            <h4>USB Printer</h4>
+            <p>Connect a compatible printer using a suitable USB adapter.</p>
+        </div>
+
+        <div class="printer-connection-item">
+            <h4>Wi-Fi Printer</h4>
+            <p>Connect your phone and printer to the same Wi-Fi network.</p>
+        </div>
+
+    </div>
+
+</section>
 
     <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
@@ -1344,75 +1413,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="script.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-    <!-- VENDORA PRINTER SETTINGS -->
-<section id="printerSettings"
-         class="section vendora-printer-settings"
-         data-roles="owner"
-         hidden>
-
-    <!-- RECEIPT SETTINGS -->
-    <div class="card printer-settings-card">
-
-        <div class="printer-card-heading">
-            <h2>Printer Settings</h2>
-            <p>Configure your receipt printing preferences.</p>
-        </div>
-
-        <div class="form-group">
-            <label for="printerPaperSize">Receipt Paper Size</label>
-
-            <select id="printerPaperSize">
-                <option value="58">58mm Thermal Printer</option>
-                <option value="80">80mm Thermal Printer</option>
-            </select>
-        </div>
-
-        <div class="printer-action-buttons">
-
-            <button
-                type="button"
-                class="printer-save-button"
-                onclick="savePrinterSettings()">
-                Save Settings
-            </button>
-
-            <button
-                type="button"
-                class="printer-test-button"
-                onclick="testPrintReceipt()">
-                Test Print
-            </button>
-
-        </div>
-
-    </div>
-
-    <!-- CONNECTION GUIDE -->
-    <div class="card printer-connection-card">
-
-        <div class="printer-card-heading">
-            <h3>Printer Connection Guide</h3>
-            <p>Learn how to connect your receipt printer.</p>
-        </div>
-
-        <div class="printer-connection-item">
-            <h4>Bluetooth Printer</h4>
-            <p>Pair your printer with your Android phone through Bluetooth settings.</p>
-        </div>
-
-        <div class="printer-connection-item">
-            <h4>USB Printer</h4>
-            <p>Connect a compatible printer using a suitable USB adapter.</p>
-        </div>
-
-        <div class="printer-connection-item">
-            <h4>Wi-Fi Printer</h4>
-            <p>Connect your phone and printer to the same Wi-Fi network.</p>
-        </div>
-
-    </div>
-
-</section>
+    
     <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
