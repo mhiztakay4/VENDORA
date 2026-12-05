@@ -846,14 +846,15 @@ async function loadCurrentEmployees() {
             name.textContent = "Team Member";
 
             const id = document.createElement("small");
-            id.textContent = `ID: ${employee.user_id}`;
+            id.className = "employee-id";
+            id.textContent = `Employee ID: ${employee.user_id}`;
 
             identity.append(name, id);
             header.append(avatar, identity);
 
             const role = document.createElement("span");
-            role.className = `employee-role-badge role-${employee.role}`;
-            role.textContent = employee.role
+            role.className = "employee-role-badge";
+            role.textContent = (employee.role || "viewer")
                 .replaceAll("_", " ")
                 .replace(/\b\w/g, letter => letter.toUpperCase());
 
@@ -865,11 +866,12 @@ async function loadCurrentEmployees() {
             status.textContent = "Active";
 
             const joined = document.createElement("small");
-            const joinedDate = employee.joined_at
-                ? new Date(employee.joined_at).toLocaleDateString()
-                : "Not available";
-
-            joined.textContent = `Joined: ${joinedDate}`;
+            joined.className = "employee-joined";
+            joined.textContent = `Joined: ${
+                employee.joined_at
+                    ? new Date(employee.joined_at).toLocaleDateString("en-GB")
+                    : "Not available"
+            }`;
 
             details.append(status, joined);
 
@@ -882,6 +884,7 @@ async function loadCurrentEmployees() {
         list.textContent = "Unable to load employees. Please try again.";
     }
 }
+
 // ==========================================
 // EMPLOYEE MANAGEMENT
 // ==========================================
