@@ -5904,3 +5904,88 @@ padding-bottom: 35px !important;
         height: 40px;
     }
         }
+/* Employee cards - mobile layout fix */
+#employeesList .employee-profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 18px;
+    overflow: hidden;
+}
+
+#employeesList .employee-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+#employeesList .employee-avatar {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+}
+
+#employeesList .employee-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+#employeesList .employee-identity h4 {
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+}
+
+#employeesList .employee-id {
+    display: block;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+#employeesList .employee-role-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#employeesList .employee-profile-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid #E5EAF5;
+}
+
+#employeesList .employee-status {
+    display: inline-flex;
+    color: #16834A;
+    background: #E7F8EF;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#employeesList .employee-joined {
+    color: #718096;
+    font-size: 12px;
+}
+
+#employeesList .employee-empty-state {
+    color: #718096;
+    text-align: center;
+    padding: 20px;
+}
