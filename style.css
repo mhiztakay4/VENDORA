@@ -5811,3 +5811,11 @@ padding-bottom: 35px !important;
 #printerSettings:not([hidden]) {
     display: block;
 }
+/* Printer Settings bottom spacing */
+#printerSettings {
+    padding-bottom: 110px !important;
+}
+
+#printerSettings .printer-connection-card {
+    margin-bottom: 20px;
+}
