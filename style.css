@@ -5819,3 +5819,88 @@ padding-bottom: 35px !important;
 #printerSettings .printer-connection-card {
     margin-bottom: 20px;
 }
+/* Employee Profile Cards */
+.employee-profile-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+    background: #FFFFFF;
+    border: 1px solid #E5EAF5;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(23, 43, 77, 0.05);
+}
+
+.employee-avatar {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #EAF1FF;
+    color: #2457E6;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.employee-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.employee-identity h4 {
+    margin: 0 0 6px;
+    color: #172B4D;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.employee-identity p {
+    margin: 4px 0;
+    color: #718096;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.employee-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.employee-role-badge,
+.employee-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.employee-role-badge {
+    background: #EAF1FF;
+    color: #2457E6;
+}
+
+.employee-status-badge {
+    background: #E7F8EF;
+    color: #16834A;
+}
+
+@media (max-width: 480px) {
+    .employee-profile-card {
+        padding: 14px;
+        gap: 11px;
+    }
+
+    .employee-avatar {
+        width: 40px;
+        height: 40px;
+    }
+        }
