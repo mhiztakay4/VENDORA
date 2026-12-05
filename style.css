@@ -5765,7 +5765,6 @@ padding-bottom: 35px !important;
 /* PRINTER SETTINGS PAGE ALIGNMENT FIX */
 
 #printerSettings {
-    display: block;
     width: 100%;
     max-width: 100%;
     margin: 0 auto;
@@ -5803,4 +5802,12 @@ padding-bottom: 35px !important;
     #printerSettings .printer-connection-card {
         max-width: 100%;
     }
+}
+/* Preserve Vendora screen navigation */
+#printerSettings[hidden] {
+    display: none !important;
+}
+
+#printerSettings:not([hidden]) {
+    display: block;
 }
