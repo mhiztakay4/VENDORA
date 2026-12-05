@@ -979,32 +979,19 @@ async function generateEmployeeInvitation(event) {
     }
 function openPrinterSettings() {
     showScreen("printerSettings");
-    
+
     const savedSize = localStorage.getItem("vendora_paper_size") || "58";
 
     if ($("printerPaperSize")) {
         $("printerPaperSize").value = savedSize;
     }
-}
-// Close buttons used by the HTML
-function closeSaleScreen() {
-    goHome();
-}
 
-function closeSalesScreen() {
-    goHome();
-}
-
-function closeProductsScreen() {
-    goHome();
-}
-
-function closeCustomersScreen() {
-    goHome();
-}
-
-function closeExpensesScreen() {
-    goHome();
+    // Move to the top when Printer Settings opens
+    window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "smooth"
+    });
 }
 
 // ==========================================
