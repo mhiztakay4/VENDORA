@@ -6097,3 +6097,23 @@ padding-bottom: 35px !important;
 #employeesScreen > .section-header .back-button {
     margin-bottom: 4px;
 }
+/* VENDORA BOTTOM NAV SVG ICONS */
+.bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.bottom-nav button .nav-icon {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    flex-shrink: 0;
+}
+
+.bottom-nav button small {
+    font-size: 12px;
+    line-height: 1.2;
+}
