@@ -1531,6 +1531,9 @@ function refreshDashboard() {
     }, 0);
 
     const dailyProfit = totalRevenue - costOfGoodsSold - totalExpenses;
+    const totalStockUnits = products.reduce(
+    (sum, product) => sum + Number(product.quantity || 0), 0
+);
 
     if ($("dashboardRevenue")) {
     actualDashboardRevenue = formatMoney(totalRevenue);
