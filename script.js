@@ -1532,7 +1532,7 @@ function refreshDashboard() {
 
     const dailyProfit = totalRevenue - costOfGoodsSold - totalExpenses;
     const totalStockUnits = products.reduce(
-    (sum, product) => sum + Number(product.quantity || 0), 0
+    (sum, product) => sum + Number(product.stock || 0), 0
 );
 
     if ($("dashboardRevenue")) {
