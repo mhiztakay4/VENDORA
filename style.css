@@ -6209,3 +6209,66 @@ padding-bottom: 35px !important;
     color: #2458d3;
     text-align: center;
 }
+/* VENDORA QUICK ACTIONS — 3 COLUMNS, 2 ROWS */
+#dashboardScreen .action-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    width: 100% !important;
+    align-items: stretch !important;
+}
+
+#dashboardScreen .action-grid > button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 115px !important;
+    padding: 14px 8px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    text-align: center !important;
+    white-space: normal !important;
+}
+
+/* Employee Management sits separately below the grid */
+#dashboardScreen .team-management-shortcut {
+    width: 100% !important;
+    margin-top: 24px !important;
+}
+
+#dashboardScreen .team-management-shortcut > button {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    min-height: 100px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 18px !important;
+    text-align: left !important;
+}
+
+#dashboardScreen .team-management-shortcut > button > span:nth-child(2) {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+#dashboardScreen .team-management-shortcut strong,
+#dashboardScreen .team-management-shortcut small {
+    display: block !important;
+    white-space: normal !important;
+}
+
+@media (max-width: 360px) {
+    #dashboardScreen .action-grid {
+        gap: 9px !important;
+    }
+
+    #dashboardScreen .action-grid > button {
+        padding: 12px 5px !important;
+        font-size: 12px !important;
+    }
+}
