@@ -1991,7 +1991,113 @@ async function deleteProduct(productId) {
         showAlert("Unable to delete product.");
     }
 }
+async function manageProductStock(productId, movementType) {
+    if (!["owner", "manager", "inventory_manager"].includes(currentRole)) {
+        showAlert("You do not have permission to manage stock.");
+        return;
+    }
 
+    const product = products.find(
+        item => String(item.id) === String(productId)
+    );
+
+    if (!product || !currentBusiness) {
+        showAlert("Product or business not found.");
+        return;
+    }
+
+    let quantity = null;
+    let adjustedStock = null;
+    let reason = "";
+
+    if (movementType === "adjustment") {
+        const value = prompt(
+            `Current stock: ${product.stock}\nEnter the correct stock quantity:`
+        );
+
+        if (value === null) return;
+
+        adjustedStock = Number(value);
+
+        if (!Number.isInteger(adjustedStock) || adjustedStock < 0) {
+            showAlert("Enter a valid stock quantity.");
+            return;
+        }
+    } else {
+        const value = prompt("Enter quantity:");
+
+        if (value === null) return;
+
+        quantity = Number(value);
+
+        if (!Number.isInteger(quantity) || quantity <= 0) {
+            showAlert("Enter a valid quantity greater than zero.");
+            return;
+        }
+    }
+
+    reason = prompt("Reason for this stock movement:") || "";
+
+    try {
+        const { error } = await db.rpc("manage_stock_movement", {
+            p_business_id: currentBusiness.id,
+            p_product_id: product.id,
+            p_movement_type: movementType,
+            p_quantity: quantity,
+            p_reason: reason.trim(),
+            p_adjusted_stock: adjustedStock
+        });
+
+        if (error) throw error;
+
+        await loadAllCloudData();
+        renderProducts();
+
+        showAlert("Stock updated successfully!");
+
+    } catch (error) {
+        console.error("Stock movement error:", error);
+        showAlert("Unable to update stock: " + error.message);
+    }
+}
+
+async function viewStockHistory(productId) {
+    if (!["owner", "manager", "inventory_manager"].includes(currentRole)) {
+        showAlert("You do not have permission to view stock history.");
+        return;
+    }
+
+    try {
+        const { data, error } = await db
+            .from("stock_movements")
+            .select("*")
+            .eq("business_id", currentBusiness.id)
+            .eq("product_id", productId)
+            .order("created_at", { ascending: false })
+            .limit(20);
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+            showAlert("No stock movement history found.");
+            return;
+        }
+
+        const history = data.map(item => {
+            return `${item.movement_type.replaceAll("_", " ").toUpperCase()}
+Quantity: ${item.quantity}
+Stock: ${item.previous_stock} → ${item.new_stock}
+Reason: ${item.reason || "Not specified"}
+Date: ${formatDateTime(item.created_at)}`;
+        }).join("\n\n--------------------\n\n");
+
+        showAlert(history);
+
+    } catch (error) {
+        console.error("Stock history error:", error);
+        showAlert("Unable to load stock history: " + error.message);
+    }
+}
 let productsPage = 1;
 const PRODUCTS_PER_PAGE = 3;
 
@@ -2092,6 +2198,26 @@ const productHTML = pageProducts.map(product => {
 
             <div class="product-actions">
     ${["owner", "manager", "inventory_manager"].includes(currentRole) ? `
+        <button type="button"
+            onclick="manageProductStock('${product.id}', 'stock_in')">
+            Stock In
+        </button>
+
+        <button type="button"
+            onclick="manageProductStock('${product.id}', 'stock_out')">
+            Stock Out
+        </button>
+
+        <button type="button"
+            onclick="manageProductStock('${product.id}', 'adjustment')">
+            Adjust Stock
+        </button>
+
+        <button type="button"
+            onclick="viewStockHistory('${product.id}')">
+            Movement History
+        </button>
+
         <button type="button"
             onclick="editProduct('${product.id}')">
             Edit
