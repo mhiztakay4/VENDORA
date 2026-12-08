@@ -5989,3 +5989,92 @@ padding-bottom: 35px !important;
     text-align: center;
     padding: 20px;
 }
+/* =========================================
+   VENDORA PRODUCT ACTION BUTTON REDESIGN
+   Royal Blue + Orange
+========================================= */
+
+.product-actions {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px !important;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.product-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 43px;
+    margin: 0 !important;
+    padding: 10px 7px !important;
+    border: 1px solid transparent !important;
+    border-radius: 11px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.3;
+    white-space: normal;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    box-shadow: 0 3px 8px rgba(23, 43, 77, 0.06);
+}
+
+/* Stock In */
+.product-actions button:nth-child(1) {
+    background: #E7F8EF !important;
+    color: #16834A !important;
+    border-color: #C5EED7 !important;
+}
+
+/* Stock Out */
+.product-actions button:nth-child(2) {
+    background: #FFF0DB !important;
+    color: #D97706 !important;
+    border-color: #FFE0B2 !important;
+}
+
+/* Adjust Stock */
+.product-actions button:nth-child(3) {
+    background: #EAF1FF !important;
+    color: #2457E6 !important;
+    border-color: #D4E2FF !important;
+}
+
+/* Movement History */
+.product-actions button:nth-child(4) {
+    grid-column: span 2;
+    background: #2457E6 !important;
+    color: #FFFFFF !important;
+}
+
+/* Edit */
+.product-actions button:nth-child(5) {
+    background: #F0F3F9 !important;
+    color: #344568 !important;
+    border-color: #E1E8F5 !important;
+}
+
+/* Delete */
+.product-actions button:nth-child(6) {
+    background: #FFF0F0 !important;
+    color: #D14343 !important;
+    border-color: #F5D0D0 !important;
+}
+
+.product-actions button:active {
+    transform: scale(0.96);
+    filter: brightness(0.96);
+}
+
+@media (max-width: 360px) {
+    .product-actions {
+        gap: 7px !important;
+    }
+
+    .product-actions button {
+        font-size: 11px !important;
+        padding: 9px 4px !important;
+    }
+}
