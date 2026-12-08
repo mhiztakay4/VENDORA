@@ -1932,15 +1932,16 @@ async function addProduct(name, costPrice, price, stock) {
     }
 
     try {
-        const { error } = await db
-            .from("products")
-            .insert({
-                business_id: currentBusiness.id,
-                name,
-                cost_price: costPrice,
-                price,
-                stock
-            });
+        const { data, error } = await db.rpc(
+            "create_product_with_opening_stock",
+            {
+                p_business_id: currentBusiness.id,
+                p_name: name,
+                p_cost_price: costPrice,
+                p_price: price,
+                p_initial_stock: stock
+            }
+        );
 
         if (error) throw error;
 
@@ -1952,10 +1953,13 @@ async function addProduct(name, costPrice, price, stock) {
 
     } catch (error) {
         console.error("Add product error:", error);
-        showAlert("Unable to add product: " + (error.message || "Please try again."));
+        showAlert(
+            "Unable to add product: " +
+            (error.message || "Please try again.")
+        );
         return false;
     }
-}
+          }
 async function deleteProduct(productId) {
 
     // Only owners, managers and inventory managers can delete products
