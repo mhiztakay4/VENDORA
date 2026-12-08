@@ -6129,19 +6129,22 @@ padding-bottom: 35px !important;
     height: 23px;
     flex-shrink: 0;
 }
-/* TEAM MANAGEMENT SHORTCUT */
+/* TEAM MANAGEMENT SECTION */
 .team-management-shortcut {
-    margin-top: 28px;
-    margin-bottom: 25px;
+    display: block;
+    width: 100%;
+    margin: 28px 0;
 }
 
 .team-management-heading {
+    width: 100%;
     margin-bottom: 14px;
 }
 
 .team-management-heading h2 {
     font-size: 19px;
     margin-bottom: 5px;
+    color: #101B35;
 }
 
 .team-management-heading p {
@@ -6150,21 +6153,42 @@ padding-bottom: 35px !important;
     margin: 0;
 }
 
+/* EMPLOYEE MANAGEMENT CARD */
 .team-management-shortcut > button {
     width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 14px;
+    min-height: 85px;
+    height: auto;
     padding: 16px;
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 12px;
+
+    background: #ffffff !important;
+    color: #101B35 !important;
     border: 1px solid #e5eaf3;
     border-radius: 16px;
-    background: #fff;
+    box-shadow: 0 4px 15px rgba(16, 27, 53, 0.05);
+
     text-align: left;
-    cursor: pointer;
+    box-sizing: border-box;
 }
 
 .team-management-shortcut .action-icon-wrapper {
-    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.team-management-shortcut .action-icon {
+    width: 25px;
+    height: 25px;
+}
+
+.team-management-shortcut > button > span:nth-child(2) {
+    min-width: 0;
 }
 
 .team-management-shortcut > button strong {
@@ -6175,13 +6199,13 @@ padding-bottom: 35px !important;
 
 .team-management-shortcut > button small {
     display: block;
-    margin-top: 4px;
+    margin-top: 5px;
     color: #7b879b;
     font-size: 12px;
 }
 
-.team-arrow {
-    margin-left: auto;
+.team-management-shortcut .team-arrow {
     font-size: 22px;
     color: #2458d3;
-    }
+    text-align: center;
+}
