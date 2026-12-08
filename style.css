@@ -6129,3 +6129,59 @@ padding-bottom: 35px !important;
     height: 23px;
     flex-shrink: 0;
 }
+/* TEAM MANAGEMENT SHORTCUT */
+.team-management-shortcut {
+    margin-top: 28px;
+    margin-bottom: 25px;
+}
+
+.team-management-heading {
+    margin-bottom: 14px;
+}
+
+.team-management-heading h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.team-management-heading p {
+    font-size: 13px;
+    color: #7b879b;
+    margin: 0;
+}
+
+.team-management-shortcut > button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid #e5eaf3;
+    border-radius: 16px;
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+}
+
+.team-management-shortcut .action-icon-wrapper {
+    flex-shrink: 0;
+}
+
+.team-management-shortcut > button strong {
+    display: block;
+    font-size: 14px;
+    color: #101B35;
+}
+
+.team-management-shortcut > button small {
+    display: block;
+    margin-top: 4px;
+    color: #7b879b;
+    font-size: 12px;
+}
+
+.team-arrow {
+    margin-left: auto;
+    font-size: 22px;
+    color: #2458d3;
+    }
