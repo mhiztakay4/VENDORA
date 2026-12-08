@@ -6117,3 +6117,15 @@ padding-bottom: 35px !important;
     font-size: 12px;
     line-height: 1.2;
 }
+/* LOW STOCK ALERT SVG */
+.stock-alert-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.stock-alert-icon {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+}
