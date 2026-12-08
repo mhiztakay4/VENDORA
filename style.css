@@ -6078,3 +6078,11 @@ padding-bottom: 35px !important;
         padding: 9px 4px !important;
     }
 }
+/* Keep all six product actions in two balanced rows */
+.product-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.product-actions button:nth-child(4) {
+    grid-column: auto !important;
+}
