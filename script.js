@@ -687,6 +687,25 @@ function goHome() {
     showScreen("dashboardScreen");
     refreshDashboard();
 }
+function closeSaleScreen() {
+    goHome();
+}
+
+function closeSalesScreen() {
+    goHome();
+}
+
+function closeProductsScreen() {
+    goHome();
+}
+
+function closeCustomersScreen() {
+    goHome();
+}
+
+function closeExpensesScreen() {
+    goHome();
+}
 
 function showMessage(section) {
 const actions = {
