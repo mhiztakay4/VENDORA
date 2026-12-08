@@ -3537,7 +3537,6 @@ setTimeout(() => URL.revokeObjectURL(pdfUrl), 10000);
 }
 async function editProduct(productId) {
 
-    // Check permission
     if (!["owner", "manager", "inventory_manager"].includes(currentRole)) {
         showAlert("You do not have permission to edit products.");
         return;
@@ -3564,19 +3563,14 @@ async function editProduct(productId) {
     const price = prompt("Selling price:", product.price);
     if (price === null) return;
 
-    const stock = prompt("Available stock:", product.stock);
-    if (stock === null) return;
-
     const cleanName = name.trim();
     const cleanCostPrice = Number(costPrice);
     const cleanPrice = Number(price);
-    const cleanStock = Number(stock);
 
     if (
         !cleanName ||
         !Number.isFinite(cleanCostPrice) || cleanCostPrice < 0 ||
-        !Number.isFinite(cleanPrice) || cleanPrice <= 0 ||
-        !Number.isInteger(cleanStock) || cleanStock < 0
+        !Number.isFinite(cleanPrice) || cleanPrice <= 0
     ) {
         showAlert("Please enter valid product details.");
         return;
@@ -3588,8 +3582,7 @@ async function editProduct(productId) {
             .update({
                 name: cleanName,
                 cost_price: cleanCostPrice,
-                price: cleanPrice,
-                stock: cleanStock
+                price: cleanPrice
             })
             .eq("id", product.id)
             .eq("business_id", currentBusiness.id);
@@ -3605,7 +3598,7 @@ async function editProduct(productId) {
         console.error("Edit product error:", error);
         showAlert("Unable to update product: " + error.message);
     }
-}
+        }
 
 async function getSaleReceiptDetails(saleId) {
 try {
