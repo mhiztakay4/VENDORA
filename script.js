@@ -1561,6 +1561,9 @@ function refreshDashboard() {
     if ($("dashboardCustomers")) {
         $("dashboardCustomers").textContent = customers.length;
     }
+    if ($("dashboardStockUnits")) {
+    $("dashboardStockUnits").textContent = totalStockUnits;
+    }
 
     renderRecentTransactions();
 }
