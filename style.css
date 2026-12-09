@@ -6289,3 +6289,58 @@ padding-bottom: 35px !important;
         font-size: 12px !important;
     }
 }
+/* VENDORA DEVICE PIN LOCK */
+.pin-lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #101B35;
+}
+
+.pin-lock-screen[hidden] {
+    display: none !important;
+}
+
+.pin-lock-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 24px;
+    background: #ffffff;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.pin-lock-card h2 {
+    margin: 18px 0 10px;
+    color: #101B35;
+}
+
+.pin-lock-card p {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.pin-lock-card .form-group {
+    margin: 20px 0;
+    text-align: left;
+}
+
+.pin-lock-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 20px;
+    letter-spacing: 8px;
+    text-align: center;
+}
+
+.pin-lock-card button {
+    width: 100%;
+    margin-top: 12px;
+}
