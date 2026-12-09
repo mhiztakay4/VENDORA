@@ -16,10 +16,10 @@ const db = window.supabase.createClient(
     SUPABASE_ANON_KEY,
     {
         auth: {
-            storage: window.sessionStorage,
-            persistSession: true,
-            autoRefreshToken: true,
-            detectSessionInUrl: true
+    storage: window.localStorage,
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true
         }
     }
 );
@@ -3091,8 +3091,13 @@ await loadAllCloudData();
         }
 
         ensureLogoutButton();
-        showAuthenticatedApp();
 
+const pinKey = getVendoraPinKey();
+const savedPin = pinKey
+    ? localStorage.getItem(pinKey)
+    : null;
+
+showPinLockScreen(savedPin ? "unlock" : "create");
     } catch (error) {
         console.error("Account initialization error:", error);
 
@@ -3130,59 +3135,305 @@ async function logoutUser() {
     }
 }
 // ==========================================
-// AUTOMATIC LOCK WHEN APP GOES TO BACKGROUND
+// VENDORA DEVICE PIN FUNCTIONS
 // ==========================================
 
-let vendoraWasBackgrounded = false;
-let vendoraBackgroundLogoutRunning = false;
+function getVendoraPinKey() {
+    if (!currentUser?.id) return null;
 
-document.addEventListener("visibilitychange", async () => {
+    return `vendora_device_pin_${currentUser.id}`;
+}
 
-    // Remember when the app is moved to the background.
-    if (document.visibilityState === "hidden") {
-        vendoraWasBackgrounded = true;
+function showPinLockScreen(mode) {
+    const screen = $("pinLockScreen");
+    const createForm = $("createPinForm");
+    const unlockForm = $("unlockPinForm");
+    const title = $("pinLockTitle");
+    const description = $("pinLockDescription");
+    const message = $("pinLockMessage");
+    const forgotButton = $("pinForgotButton");
+
+    if (!screen || !createForm || !unlockForm) {
+        console.error("Vendora PIN screen elements are missing.");
         return;
     }
 
-    // When the user returns to the same open app,
-    // require them to sign in again.
-    if (
-        document.visibilityState === "visible" &&
-        vendoraWasBackgrounded &&
-        !vendoraBackgroundLogoutRunning
-    ) {
-        vendoraBackgroundLogoutRunning = true;
-        vendoraWasBackgrounded = false;
+    screen.hidden = false;
+    const app = document.querySelector(".app-container");
 
-        try {
-            const { error } = await db.auth.signOut();
+if (app) {
+    app.style.visibility = "visible";
+}
 
-            if (error) throw error;
+    createForm.hidden = mode !== "create";
+    unlockForm.hidden = mode !== "unlock";
 
-            currentUser = null;
-            currentBusiness = null;
-            availableBusinesses = [];
+    if (forgotButton) {
+        forgotButton.hidden = mode !== "unlock";
+    }
 
-            products = [];
-            customers = [];
-            sales = [];
-            expenses = [];
-            dailyClosings = [];
+    if (message) message.textContent = "";
 
-            cloudReady = false;
+    if (mode === "create") {
+        title.textContent = "Secure Your Vendora";
+        description.textContent =
+            "Create your personal 6-digit PIN for this device.";
+    } else {
+        title.textContent = "Welcome Back";
+        description.textContent =
+            "Enter your PIN to unlock your Vendora account.";
+    }
 
-            showUnauthenticatedApp();
-            toggleAuthForms(false);
+    const input = mode === "create"
+        ? $("createDevicePin")
+        : $("unlockDevicePin");
 
-        } catch (error) {
-            console.error("Background lock error:", error);
-            showAlert("Unable to lock Vendora. Please try again.");
-        } finally {
-            vendoraBackgroundLogoutRunning = false;
+    if (input) {
+        input.value = "";
+        setTimeout(() => input.focus(), 100);
+    }
+}
+
+function hidePinLockScreen() {
+    const screen = $("pinLockScreen");
+
+    if (screen) {
+        screen.hidden = true;
+    }
+}
+
+async function createVendoraPin(pin) {
+    if (!currentUser?.id) {
+        throw new Error("No signed-in user was found.");
+    }
+
+    if (!/^[0-9]{6}$/.test(pin)) {
+        throw new Error("Your PIN must contain exactly 6 digits.");
+    }
+
+    if (!window.crypto?.subtle) {
+        throw new Error(
+            "Secure PIN storage is unavailable. Open Vendora using a secure HTTPS connection."
+        );
+    }
+
+    const salt = window.crypto.getRandomValues(
+        new Uint8Array(16)
+    );
+
+    const encoder = new TextEncoder();
+
+    const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        encoder.encode(pin),
+        "PBKDF2",
+        false,
+        ["deriveBits"]
+    );
+
+    const derivedBits = await crypto.subtle.deriveBits(
+        {
+            name: "PBKDF2",
+            salt: salt,
+            iterations: 310000,
+            hash: "SHA-256"
+        },
+        keyMaterial,
+        256
+    );
+
+    const pinRecord = {
+        salt: Array.from(salt),
+        hash: Array.from(new Uint8Array(derivedBits)),
+        version: 1
+    };
+
+    localStorage.setItem(
+        getVendoraPinKey(),
+        JSON.stringify(pinRecord)
+    );
+}
+
+async function verifyVendoraPin(pin) {
+    if (!/^[0-9]{6}$/.test(pin)) {
+        return false;
+    }
+
+    if (!window.crypto?.subtle) {
+        throw new Error("Secure PIN verification is unavailable.");
+    }
+
+    const storageKey = getVendoraPinKey();
+    if (!storageKey) return false;
+
+    const savedRecord = localStorage.getItem(storageKey);
+    if (!savedRecord) return false;
+
+    const record = JSON.parse(savedRecord);
+
+    const salt = new Uint8Array(record.salt);
+    const savedHash = new Uint8Array(record.hash);
+
+    const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(pin),
+        "PBKDF2",
+        false,
+        ["deriveBits"]
+    );
+
+    const derivedBits = await crypto.subtle.deriveBits(
+        {
+            name: "PBKDF2",
+            salt: salt,
+            iterations: 310000,
+            hash: "SHA-256"
+        },
+        keyMaterial,
+        256
+    );
+
+    const enteredHash = new Uint8Array(derivedBits);
+
+    if (enteredHash.length !== savedHash.length) {
+        return false;
+    }
+
+    let difference = 0;
+
+    for (let i = 0; i < savedHash.length; i++) {
+        difference |= enteredHash[i] ^ savedHash[i];
+    }
+
+    return difference === 0;
         }
+// ==========================================
+// VENDORA PIN FORM HANDLERS
+// ==========================================
+
+$("createPinForm")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const pin = $("createDevicePin")?.value || "";
+    const confirmPin = $("confirmDevicePin")?.value || "";
+    const message = $("pinLockMessage");
+
+    if (pin.length !== 6 || !/^[0-9]{6}$/.test(pin)) {
+        message.textContent = "Enter a valid 6-digit PIN.";
+        return;
+    }
+
+    if (pin !== confirmPin) {
+        message.textContent = "The PINs do not match.";
+        return;
+    }
+
+    try {
+        message.textContent = "Securing your device...";
+
+        await createVendoraPin(pin);
+
+        message.textContent = "PIN created successfully.";
+
+        $("createDevicePin").value = "";
+        $("confirmDevicePin").value = "";
+
+        hidePinLockScreen();
+        showAuthenticatedApp();
+
+    } catch (error) {
+        console.error("PIN creation error:", error);
+        message.textContent =
+            error.message || "Unable to create your PIN.";
     }
 });
 
+
+$("unlockPinForm")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const pin = $("unlockDevicePin")?.value || "";
+    const message = $("pinLockMessage");
+
+    if (!/^[0-9]{6}$/.test(pin)) {
+        message.textContent = "Enter your 6-digit PIN.";
+        return;
+    }
+
+    try {
+        message.textContent = "Verifying PIN...";
+
+        const isValid = await verifyVendoraPin(pin);
+
+        $("unlockDevicePin").value = "";
+
+        if (!isValid) {
+            message.textContent = "Incorrect PIN. Try again.";
+            return;
+        }
+
+        message.textContent = "PIN verified.";
+
+        hidePinLockScreen();
+        showAuthenticatedApp();
+
+    } catch (error) {
+        console.error("PIN verification error:", error);
+        message.textContent =
+            error.message || "Unable to verify your PIN.";
+    }
+});
+
+
+$("pinLogoutButton")?.addEventListener("click", () => {
+    logoutUser();
+});
+
+
+$("pinForgotButton")?.addEventListener("click", () => {
+    const message = $("pinLockMessage");
+
+    if (message) {
+        message.textContent =
+            "PIN recovery requires online identity verification. This feature is not ready yet.";
+    }
+});
+// ==========================================
+// VENDORA DEVICE APP LOCK
+// ==========================================
+
+let vendoraWasBackgrounded = false;
+
+document.addEventListener("visibilitychange", () => {
+
+    // Remember when Vendora moves into the background.
+    if (document.visibilityState === "hidden") {
+        if (currentUser) {
+            vendoraWasBackgrounded = true;
+        }
+
+        return;
+    }
+
+    // Lock the app when the user returns.
+    if (
+        document.visibilityState === "visible" &&
+        vendoraWasBackgrounded &&
+        currentUser
+    ) {
+        vendoraWasBackgrounded = false;
+
+        const pinKey = getVendoraPinKey();
+
+        const savedPin = pinKey
+            ? localStorage.getItem(pinKey)
+            : null;
+
+        showPinLockScreen(
+            savedPin ? "unlock" : "create"
+        );
+    }
+});
 // UPDATE USER PASSWORD
 async function updateUserPassword(event) {
     event.preventDefault();
