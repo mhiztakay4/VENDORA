@@ -693,6 +693,7 @@ function hideAllScreens() {
         "accountScreen",
         "printerSettings",
         "employeesScreen"
+        "superAdminScreen",
     ];
 
     screens.forEach(id => {
