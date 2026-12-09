@@ -272,6 +272,90 @@
     </div>
 
 </section>
+    <!-- VENDORA DEVICE PIN LOCK -->
+<section id="pinLockScreen" class="pin-lock-screen" hidden>
+
+    <div class="pin-lock-card">
+
+        <img src="./vendora-logo.png"
+             alt="Vendora Logo"
+             class="auth-logo">
+
+        <h2 id="pinLockTitle">Secure Your Vendora</h2>
+
+        <p id="pinLockDescription">
+            Create your personal device PIN.
+        </p>
+
+        <!-- CREATE PIN -->
+        <form id="createPinForm" hidden>
+
+            <div class="form-group">
+                <label for="createDevicePin">Create 6-digit PIN</label>
+                <input type="password"
+                       id="createDevicePin"
+                       inputmode="numeric"
+                       pattern="[0-9]{6}"
+                       maxlength="6"
+                       autocomplete="new-password"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmDevicePin">Confirm PIN</label>
+                <input type="password"
+                       id="confirmDevicePin"
+                       inputmode="numeric"
+                       pattern="[0-9]{6}"
+                       maxlength="6"
+                       autocomplete="new-password"
+                       required>
+            </div>
+
+            <button type="submit" class="primary-button">
+                Create PIN
+            </button>
+
+        </form>
+
+        <!-- UNLOCK -->
+        <form id="unlockPinForm" hidden>
+
+            <div class="form-group">
+                <label for="unlockDevicePin">Enter your PIN</label>
+                <input type="password"
+                       id="unlockDevicePin"
+                       inputmode="numeric"
+                       pattern="[0-9]{6}"
+                       maxlength="6"
+                       autocomplete="current-password"
+                       required>
+            </div>
+
+            <button type="submit" class="primary-button">
+                Unlock Vendora
+            </button>
+
+        </form>
+
+        <p id="pinLockMessage" role="status"></p>
+
+        <button type="button"
+                id="pinForgotButton"
+                class="secondary-button"
+                hidden>
+            Forgot PIN?
+        </button>
+
+        <button type="button"
+                id="pinLogoutButton"
+                class="secondary-button">
+            Log Out
+        </button>
+
+    </div>
+
+</section>
 
     <main class="main-content">
 
