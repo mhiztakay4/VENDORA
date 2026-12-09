@@ -120,6 +120,11 @@ async function loadCurrentBusinessSubscription() {
     currentSubscription = data[0];
 
     console.log("Current subscription:", currentSubscription);
+    alert(
+    "Plan: " + currentSubscription.plan +
+    "\nStatus: " + currentSubscription.status +
+    "\nPremium Access: " + currentSubscription.premium_access
+);
 
     return true;
 }
