@@ -23,7 +23,15 @@ const db = window.supabase.createClient(
         }
     }
 );
+// ==========================================
+// VENDORA SUBSCRIPTION STATE
+// ==========================================
 
+let currentSubscription = {
+    plan: "free",
+    status: "active",
+    premium_access: false
+};
 // ==========================================
 // APPLICATION STATE
 // ==========================================
