@@ -85,6 +85,45 @@ async function loadCurrentBusinessRole() {
     return true;
 }
 // ==========================================
+// LOAD BUSINESS SUBSCRIPTION
+// ==========================================
+
+async function loadCurrentBusinessSubscription() {
+    if (!currentBusiness) {
+        currentSubscription = {
+            plan: "free",
+            status: "active",
+            premium_access: false
+        };
+        return false;
+    }
+
+    const { data, error } = await db.rpc(
+        "get_business_subscription_status",
+        {
+            p_business_id: currentBusiness.id
+        }
+    );
+
+    if (error || !data || !data.length) {
+        console.error("Subscription loading failed:", error);
+
+        currentSubscription = {
+            plan: "free",
+            status: "unknown",
+            premium_access: false
+        };
+
+        return false;
+    }
+
+    currentSubscription = data[0];
+
+    console.log("Current subscription:", currentSubscription);
+
+    return true;
+}
+// ==========================================
 // GENERAL HELPERS
 // ==========================================
 
@@ -512,6 +551,7 @@ const roleLoaded = await loadCurrentBusinessRole();
 if (!roleLoaded) {
     throw new Error("You do not have access to this business.");
 }
+await loadCurrentBusinessSubscription();
 applyRoleBasedUI();
 await loadAllCloudData();
 
@@ -3089,6 +3129,7 @@ if (!roleLoaded) {
     showUnauthenticatedApp();
     return;
 }
+await loadCurrentBusinessSubscription();
         applyRoleBasedUI();
 
 await loadAllCloudData();
