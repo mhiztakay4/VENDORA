@@ -33,6 +33,11 @@ let currentSubscription = {
     premium_access: false
 };
 // ==========================================
+// VENDORA PLATFORM ADMIN STATE
+// ==========================================
+
+let isPlatformAdmin = false;
+// ==========================================
 // APPLICATION STATE
 // ==========================================
 
@@ -710,7 +715,13 @@ function showScreen(screenId) {
         return;
     }
 
-    // Check whether the current role can access this page.
+    // Super Admin screen protection
+    if (screenId === "superAdminScreen" && !isPlatformAdmin) {
+        showAlert("Access denied. Super Admin only.");
+        return;
+    }
+
+    // Check existing business-role permissions.
     const allowedRoles = screen.dataset.roles;
 
     if (allowedRoles) {
@@ -3041,6 +3052,8 @@ async function loginUser(event) {
 
 async function initializeAuthenticatedUser(user, preferredBusinessId = null) {
     currentUser = user;
+    // Verify whether this account is a Vendora Super Admin.
+await checkPlatformAdminStatus();
 
     try {
         const businesses = await loadBusinessProfile();
@@ -3129,6 +3142,28 @@ const roleLoaded = await loadCurrentBusinessRole();
 if (!roleLoaded) {
     showUnauthenticatedApp();
     return;
+}
+        // ==========================================
+// CHECK VENDORA PLATFORM ADMIN
+// ==========================================
+
+async function checkPlatformAdminStatus() {
+    isPlatformAdmin = false;
+
+    const { data, error } = await db.rpc(
+        "is_platform_admin"
+    );
+
+    if (error) {
+        console.error("Platform admin verification failed:", error);
+        return false;
+    }
+
+    isPlatformAdmin = data === true;
+
+    console.log("Platform Admin:", isPlatformAdmin);
+
+    return isPlatformAdmin;
 }
 await loadCurrentBusinessSubscription();
         applyRoleBasedUI();
