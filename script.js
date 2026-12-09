@@ -412,6 +412,7 @@ async function loadBusinessProfile() {
     return data || [];
 }
 function applyRoleBasedUI() {
+    // Existing business-role permissions
     document.querySelectorAll("[data-roles]").forEach(element => {
 
         // Let showScreen() control page visibility.
@@ -423,7 +424,12 @@ function applyRoleBasedUI() {
 
         element.hidden = !allowedRoles.includes(currentRole);
     });
-            }
+
+    // Super Admin-only interface elements
+    document.querySelectorAll("[data-platform-admin]").forEach(element => {
+        element.hidden = !isPlatformAdmin;
+    });
+}
 
 async function saveBusinessProfile(event) {
     if (event) event.preventDefault();
