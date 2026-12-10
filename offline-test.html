@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vendora Offline Authorization Test</title>
+</head>
+<body>
+  <h2>Vendora Offline Authorization Test</h2>
+  <p id="status">Checking your login session...</p>
+  <button id="testButton" disabled>Test Authorization</button>
+  <pre id="result"></pre>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL =
+      "https://pfhvakrxiwqzutnrhhug.supabase.co";
+
+    const SUPABASE_ANON_KEY =
+      "sb_publishable_RKACRnEeV8ym6T8BOuxuUA_Ox3dtilG";
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    let businessId = null;
+
+    async function checkSession() {
+      const { data, error } = await db.auth.getUser();
+
+      if (error || !data.user) {
+        document.getElementById("status").textContent =
+          "No active session found. Open Vendora and sign in first.";
+        return;
+      }
+
+      businessId = localStorage.getItem(
+        `vendora_business_${data.user.id}`
+      );
+
+      if (!businessId) {
+        document.getElementById("status").textContent =
+          "Login found, but no selected business ID was found.";
+        return;
+      }
+
+      document.getElementById("status").textContent =
+        "Login and business found. Ready to test.";
+
+      document.getElementById("testButton").disabled = false;
+    }
+
+    document.getElementById("testButton").addEventListener(
+      "click",
+      async () => {
+        const result = document.getElementById("result");
+        const button = document.getElementById("testButton");
+
+        button.disabled = true;
+        result.textContent = "Testing authorization...";
+
+        try {
+          const { data, error } = await db.functions.invoke(
+            "vendora-offline-authorize",
+            {
+              body: { business_id: businessId }
+            }
+          );
+
+          if (error) throw error;
+
+          if (!data || !data.token) {
+            throw new Error("The function did not return an authorization token.");
+          }
+
+          result.textContent =
+            "SUCCESS: Offline authorization token received.\n" +
+            "Token has been kept private.\n" +
+            "Expires at: " + (data.expires_at || "Not supplied");
+
+        } catch (error) {
+          console.error("Authorization test error:", error);
+
+          result.textContent =
+            "TEST FAILED\n" +
+            "Error: " + (error.message || "Unknown error") +
+            "\nCheck the Supabase Edge Function logs for details.";
+        } finally {
+          button.disabled = false;
+        }
+      }
+    );
+
+    checkSession();
+  </script>
+</body>
+</html>
