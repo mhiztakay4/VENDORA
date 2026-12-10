@@ -3305,29 +3305,89 @@ try {
             : (plan === "premium" ? "Lifetime" : "—");
 
         return `
-            <div class="sales-summary-card"
-                 style="margin:15px 0; padding:18px;">
+    <div class="sales-summary-card"
+         style="margin:15px 0; padding:18px;">
 
-                <h3>${escapeHTML(business.business_name)}</h3>
+        <h3>${escapeHTML(business.business_name)}</h3>
 
-                <p>Owner: ${escapeHTML(business.owner_name || "Not provided")}</p>
+        <p>Owner: ${escapeHTML(business.owner_name || "Not provided")}</p>
 
-                <p>Email: ${escapeHTML(business.email || "Not provided")}</p>
+        <p>Email: ${escapeHTML(business.email || "Not provided")}</p>
 
-                <p>Category: ${escapeHTML(business.business_category || "Not provided")}</p>
+        <p>Category: ${escapeHTML(business.business_category || "Not provided")}</p>
 
-                <p>Plan:
-                    <strong>${escapeHTML(plan.toUpperCase())}</strong>
-                </p>
+        <p>Plan:
+            <strong>${escapeHTML(plan.toUpperCase())}</strong>
+        </p>
 
-                <p>Status:
-                    <strong>${escapeHTML(status.toUpperCase())}</strong>
-                </p>
+        <p>Status:
+            <strong>${escapeHTML(status.toUpperCase())}</strong>
+        </p>
 
-                <p>Expiry: ${escapeHTML(expiry)}</p>
+        <p>Expiry: ${escapeHTML(expiry)}</p>
 
-            </div>
-        `;
+        <div class="admin-subscription-actions"
+             style="display:flex; flex-wrap:wrap; gap:8px; margin-top:15px;">
+
+            ${
+                plan === "free" || status === "expired"
+                ? `<button type="button"
+                    class="primary-button"
+                    data-subscription-action="activate_premium"
+                    data-business-id="${escapeHTML(business.id)}">
+                    ${status === "expired" ? "Renew Premium" : "Activate Premium"}
+                   </button>`
+                : ""
+            }
+
+            ${
+                plan === "premium" && status === "active"
+                ? `<button type="button"
+                    class="primary-button"
+                    data-subscription-action="extend_premium"
+                    data-business-id="${escapeHTML(business.id)}">
+                    Extend Premium
+                   </button>`
+                : ""
+            }
+
+            ${
+                plan === "premium" && status === "suspended"
+                ? `<button type="button"
+                    class="primary-button"
+                    data-subscription-action="restore"
+                    data-business-id="${escapeHTML(business.id)}">
+                    Restore Premium
+                   </button>`
+                : ""
+            }
+
+            ${
+                plan === "premium" && status === "active"
+                ? `<button type="button"
+                    class="secondary-button"
+                    data-subscription-action="suspend"
+                    data-business-id="${escapeHTML(business.id)}">
+                    Suspend
+                   </button>`
+                : ""
+            }
+
+            ${
+                plan === "premium"
+                ? `<button type="button"
+                    class="secondary-button"
+                    data-subscription-action="downgrade"
+                    data-business-id="${escapeHTML(business.id)}">
+                    Downgrade to Free
+                   </button>`
+                : ""
+            }
+
+        </div>
+
+    </div>
+`;
     }).join("");
 
     console.log("Business subscriptions loaded:", businesses.length);
