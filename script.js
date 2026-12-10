@@ -3406,6 +3406,121 @@ try {
 }
 
 // ==========================================
+// SUPER ADMIN SUBSCRIPTION MANAGEMENT
+// ==========================================
+
+async function handleSubscriptionAction(action, businessId) {
+if (!isPlatformAdmin || !businessId) {
+showAlert("Access denied.");
+return;
+}
+
+let durationDays = null;
+let notes = "";
+
+if (action === "activate_premium" || action === "extend_premium") {
+    const choice = prompt(
+        "Choose Premium duration:\n\n" +
+        "30 = 30 days\n" +
+        "90 = 90 days\n" +
+        "365 = 365 days\n" +
+        "Custom = Enter your own number of days\n" +
+        "Lifetime = Permanent Premium\n\n" +
+        "Enter your choice:"
+    );
+
+    if (choice === null) return;
+
+    if (choice.trim().toLowerCase() === "lifetime") {
+        durationDays = null;
+    } else if (choice.trim().toLowerCase() === "custom") {
+        const customDays = prompt("Enter the number of Premium days:");
+
+        if (customDays === null) return;
+
+        durationDays = Number(customDays);
+
+        if (
+            !Number.isInteger(durationDays) ||
+            durationDays < 1 ||
+            durationDays > 36500
+        ) {
+            showAlert("Enter a valid duration between 1 and 36,500 days.");
+            return;
+        }
+    } else {
+        durationDays = Number(choice);
+
+        if (![30, 90, 365].includes(durationDays)) {
+            showAlert("Invalid duration selected.");
+            return;
+        }
+    }
+}
+
+const actionMessages = {
+    activate_premium: "Activate Premium for this business?",
+    extend_premium: "Extend this Premium subscription?",
+    suspend: "Suspend this Premium subscription?",
+    restore: "Restore this Premium subscription?",
+    downgrade: "Downgrade this business to the Free plan?"
+};
+
+const confirmed = confirm(actionMessages[action]);
+
+if (!confirmed) return;
+
+notes = prompt("Optional admin note:") || "";
+
+try {
+    const { error } = await db.rpc(
+        "manage_business_subscription",
+        {
+            p_business_id: businessId,
+            p_action: action,
+            p_duration_days: durationDays,
+            p_notes: notes
+        }
+    );
+
+    if (error) throw error;
+
+    showAlert("Subscription updated successfully.");
+
+    await loadPlatformAdminStatistics();
+    await loadPlatformAdminBusinesses();
+
+} catch (error) {
+    console.error("Subscription management error:", error);
+
+    showAlert(
+        "Subscription update failed: " +
+        (error.message || "Unknown error")
+    );
+}
+
+}
+
+// Handle subscription buttons
+const adminBusinessesContainer = $("adminBusinessesList");
+
+if (adminBusinessesContainer) {
+adminBusinessesContainer.addEventListener("click", event => {
+const button = event.target.closest(
+"[data-subscription-action]"
+);
+
+    if (!button) return;
+
+    const action = button.dataset.subscriptionAction;
+    const businessId = button.dataset.businessId;
+
+    handleSubscriptionAction(action, businessId);
+});
+
+}
+
+// ==========================================
 // OPEN SUPER ADMIN DASHBOARD
 // ==========================================
 
