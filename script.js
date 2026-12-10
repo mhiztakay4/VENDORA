@@ -355,7 +355,37 @@ function escapeHTML(value) {
         return entities[character];
     });
 }
+async function saveBusinessOfflineSnapshot() {
+    if (!currentBusiness || !currentUser) return false;
 
+    if (!currentSubscription || currentSubscription.premium_access !== true) {
+        return false;
+    }
+
+    const snapshot = {
+        business_id: currentBusiness.id,
+        user_id: currentUser.id,
+        role: currentRole,
+        saved_at: new Date().toISOString(),
+
+        products: products,
+        customers: customers,
+        sales: sales,
+        expenses: expenses,
+        dailyClosings: dailyClosings
+    };
+
+    try {
+        await saveOfflineRecord("businessSnapshots", snapshot);
+
+        console.log("Premium business data saved for offline use.");
+
+        return true;
+    } catch (error) {
+        console.error("Offline snapshot save failed:", error);
+        return false;
+    }
+        }
 // ==========================================
 // CLOUD DATA LOADING
 // ==========================================
@@ -418,6 +448,7 @@ async function loadAllCloudData() {
         console.log("Vendora daily closings:", dailyClosings);
 
         cloudReady = true;
+        await saveBusinessOfflineSnapshot();
 
 refreshDashboard();
 renderDashboardStockAlerts();
