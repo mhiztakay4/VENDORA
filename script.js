@@ -9,9 +9,9 @@ const SUPABASE_URL = "https://pfhvakrxiwqzutnrhhug.supabase.co";
 
 const SUPABASE_ANON_KEY = "sb_publishable_RKACRnEeV8ym6T8BOuxuUA_Ox3dtilG";
 // VENDORA OFFLINE AUTHORIZATION PUBLIC KEY
-const VENDORA_OFFLINE_PUBLIC_KEY = `BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEp76yL2MTzf5cBQy5Ukxufk86w8aJ
-63QQFgHrYKL1O793qBJiqoZz8gK4qXWQxrqD19c74m6EsQoOHFofniuYNg==
+const VENDORA_OFFLINE_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoUwtApbJqewnRfIkG7bjDiCPZmqE
+A0cGdPPp/auNrJcP0eQWqZgHLvWoeTrLfAYjsvI5N3KErSRXsxRBpYivhw==
 -----END PUBLIC KEY-----`;
 
 // Use a unique client variable to avoid the
