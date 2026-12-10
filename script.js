@@ -3077,34 +3077,6 @@ async function checkPlatformAdminStatus() {
 
     return isPlatformAdmin;
 }
-await loadCurrentBusinessSubscription();
-        applyRoleBasedUI();
-
-await loadAllCloudData();
-
-        if (!cloudReady) {
-            showUnauthenticatedApp();
-            return;
-        }
-
-        ensureLogoutButton();
-
-const pinKey = getVendoraPinKey();
-const savedPin = pinKey
-    ? localStorage.getItem(pinKey)
-    : null;
-
-showPinLockScreen(savedPin ? "unlock" : "create");
-    } catch (error) {
-        console.error("Account initialization error:", error);
-
-        showUnauthenticatedApp();
-
-        showAuthMessage(
-            "Unable to load your business account: " + error.message
-        );
-    }
-}
 
 async function initializeAuthenticatedUser(user, 
     preferredBusinessId = null) {
