@@ -55,6 +55,91 @@ let dailyClosings = [];
 let lastGeneratedReport = null;
 
 let cloudReady = false;
+// ==========================================
+// VENDORA OFFLINE DATABASE FOUNDATION
+// ==========================================
+
+const VENDORA_DB_NAME = "VendoraOfflineDB";
+const VENDORA_DB_VERSION = 1;
+
+let vendoraOfflineDB = null;
+
+function openVendoraOfflineDB() {
+return new Promise((resolve, reject) => {
+if (!("indexedDB" in window)) {
+reject(new Error("IndexedDB is not supported by this browser."));
+return;
+}
+
+    if (vendoraOfflineDB) {
+        resolve(vendoraOfflineDB);
+        return;
+    }
+
+    const request = indexedDB.open(
+        VENDORA_DB_NAME,
+        VENDORA_DB_VERSION
+    );
+
+    request.onupgradeneeded = event => {
+        const database = event.target.result;
+
+        if (!database.objectStoreNames.contains("businessSnapshots")) {
+            database.createObjectStore("businessSnapshots", {
+                keyPath: "business_id"
+            });
+        }
+
+        if (!database.objectStoreNames.contains("syncQueue")) {
+            database.createObjectStore("syncQueue", {
+                keyPath: "id"
+            });
+        }
+
+        if (!database.objectStoreNames.contains("metadata")) {
+            database.createObjectStore("metadata", {
+                keyPath: "key"
+            });
+        }
+    };
+
+    request.onsuccess = event => {
+        vendoraOfflineDB = event.target.result;
+
+        vendoraOfflineDB.onversionchange = () => {
+            vendoraOfflineDB.close();
+            vendoraOfflineDB = null;
+        };
+
+        console.log("Vendora offline database opened successfully.");
+
+        resolve(vendoraOfflineDB);
+    };
+
+    request.onerror = () => {
+        console.error(
+            "Vendora offline database error:",
+            request.error
+        );
+
+        reject(request.error);
+    };
+
+    request.onblocked = () => {
+        console.warn("Vendora offline database upgrade is blocked.");
+    };
+});
+
+}
+// Initialise Vendora's local database
+openVendoraOfflineDB()
+    .then(() => {
+        console.log("Vendora offline storage is ready.");
+    })
+    .catch(error => {
+        console.error("Offline storage initialization failed:", error);
+    });
+
 async function loadCurrentBusinessRole() {
     if (!currentUser || !currentBusiness) {
         currentRole = null;
