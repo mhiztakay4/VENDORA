@@ -703,7 +703,7 @@ function hideAllScreens() {
         "expensesScreen",
         "accountScreen",
         "printerSettings",
-        "employeesScreen"
+        "employeesScreen",
         "superAdminScreen",
     ];
 
