@@ -3242,6 +3242,110 @@ async function loadPlatformAdminStatistics() {
 }
 
 // ==========================================
+// LOAD ALL BUSINESS SUBSCRIPTIONS
+// ==========================================
+
+async function loadPlatformAdminBusinesses() {
+if (!isPlatformAdmin) return false;
+
+const container = $("adminBusinessesList");
+
+if (!container) return false;
+
+container.innerHTML = "<p>Loading businesses...</p>";
+
+try {
+    const { data: businesses, error: businessError } =
+        await db
+            .from("businesses")
+            .select(`
+                id,
+                business_name,
+                owner_name,
+                email,
+                business_category
+            `)
+            .order("created_at", { ascending: false });
+
+    if (businessError) throw businessError;
+
+    const { data: subscriptions, error: subscriptionError } =
+        await db
+            .from("subscriptions")
+            .select(`
+                business_id,
+                plan,
+                status,
+                started_at,
+                expires_at
+            `);
+
+    if (subscriptionError) throw subscriptionError;
+
+    if (!businesses || businesses.length === 0) {
+        container.innerHTML = "<p>No businesses found.</p>";
+        return true;
+    }
+
+    const subscriptionMap = new Map(
+        (subscriptions || []).map(subscription => [
+            subscription.business_id,
+            subscription
+        ])
+    );
+
+    container.innerHTML = businesses.map(business => {
+        const subscription = subscriptionMap.get(business.id);
+
+        const plan = subscription?.plan || "free";
+        const status = subscription?.status || "active";
+
+        const expiry = subscription?.expires_at
+            ? new Date(subscription.expires_at).toLocaleDateString()
+            : (plan === "premium" ? "Lifetime" : "—");
+
+        return `
+            <div class="sales-summary-card"
+                 style="margin:15px 0; padding:18px;">
+
+                <h3>${escapeHTML(business.business_name)}</h3>
+
+                <p>Owner: ${escapeHTML(business.owner_name || "Not provided")}</p>
+
+                <p>Email: ${escapeHTML(business.email || "Not provided")}</p>
+
+                <p>Category: ${escapeHTML(business.business_category || "Not provided")}</p>
+
+                <p>Plan:
+                    <strong>${escapeHTML(plan.toUpperCase())}</strong>
+                </p>
+
+                <p>Status:
+                    <strong>${escapeHTML(status.toUpperCase())}</strong>
+                </p>
+
+                <p>Expiry: ${escapeHTML(expiry)}</p>
+
+            </div>
+        `;
+    }).join("");
+
+    console.log("Business subscriptions loaded:", businesses.length);
+
+    return true;
+
+} catch (error) {
+    console.error("Business subscription loading failed:", error);
+
+    container.innerHTML =
+        "<p>Unable to load business subscriptions. Check the console for details.</p>";
+
+    return false;
+}
+
+}
+
+// ==========================================
 // OPEN SUPER ADMIN DASHBOARD
 // ==========================================
 
@@ -3253,7 +3357,8 @@ async function openPlatformAdminDashboard() {
 
     showScreen("superAdminScreen");
 
-    await loadPlatformAdminStatistics();
+await loadPlatformAdminStatistics();
+await loadPlatformAdminBusinesses();
 }
 
 async function logoutUser() {
