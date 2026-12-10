@@ -140,6 +140,76 @@ openVendoraOfflineDB()
         console.error("Offline storage initialization failed:", error);
     });
 
+// ==========================================
+// VENDORA OFFLINE DATABASE HELPERS
+// ==========================================
+
+async function saveOfflineRecord(storeName, record) {
+    const database = await openVendoraOfflineDB();
+
+    return new Promise((resolve, reject) => {
+        const transaction = database.transaction(
+            storeName,
+            "readwrite"
+        );
+
+        transaction.objectStore(storeName).put(record);
+
+        transaction.oncomplete = () => resolve(true);
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(transaction.error);
+    });
+}
+
+async function getOfflineRecord(storeName, key) {
+    const database = await openVendoraOfflineDB();
+
+    return new Promise((resolve, reject) => {
+        const transaction = database.transaction(
+            storeName,
+            "readonly"
+        );
+
+        const request = transaction.objectStore(storeName).get(key);
+
+        request.onsuccess = () => resolve(request.result || null);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+async function getAllOfflineRecords(storeName) {
+    const database = await openVendoraOfflineDB();
+
+    return new Promise((resolve, reject) => {
+        const transaction = database.transaction(
+            storeName,
+            "readonly"
+        );
+
+        const request = transaction.objectStore(storeName).getAll();
+
+        request.onsuccess = () => resolve(request.result || []);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+async function deleteOfflineRecord(storeName, key) {
+    const database = await openVendoraOfflineDB();
+
+    return new Promise((resolve, reject) => {
+        const transaction = database.transaction(
+            storeName,
+            "readwrite"
+        );
+
+        transaction.objectStore(storeName).delete(key);
+
+        transaction.oncomplete = () => resolve(true);
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(transaction.error);
+    });
+}
+
 async function loadCurrentBusinessRole() {
     if (!currentUser || !currentBusiness) {
         currentRole = null;
