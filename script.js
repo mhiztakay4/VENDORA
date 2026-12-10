@@ -3055,13 +3055,64 @@ async function loginUser(event) {
         showAuthMessage(error.message || "Unable to log in.");
     }
 }
+// ==========================================
+// CHECK VENDORA PLATFORM ADMIN
+// ==========================================
 
-async function initializeAuthenticatedUser(user, preferredBusinessId = null) {
+async function checkPlatformAdminStatus() {
+    isPlatformAdmin = false;
+
+    const { data, error } = await db.rpc(
+        "is_platform_admin"
+    );
+
+    if (error) {
+        console.error("Platform admin verification failed:", error);
+        return false;
+    }
+
+    isPlatformAdmin = data === true;
+
+    console.log("Platform Admin:", isPlatformAdmin);
+
+    return isPlatformAdmin;
+}
+await loadCurrentBusinessSubscription();
+        applyRoleBasedUI();
+
+await loadAllCloudData();
+
+        if (!cloudReady) {
+            showUnauthenticatedApp();
+            return;
+        }
+
+        ensureLogoutButton();
+
+const pinKey = getVendoraPinKey();
+const savedPin = pinKey
+    ? localStorage.getItem(pinKey)
+    : null;
+
+showPinLockScreen(savedPin ? "unlock" : "create");
+    } catch (error) {
+        console.error("Account initialization error:", error);
+
+        showUnauthenticatedApp();
+
+        showAuthMessage(
+            "Unable to load your business account: " + error.message
+        );
+    }
+}
+
+async function initializeAuthenticatedUser(user, 
+    preferredBusinessId = null) {
     currentUser = user;
     // Verify whether this account is a Vendora Super Admin.
-await checkPlatformAdminStatus();
 
     try {
+        await checkPlatformAdminStatus();
         const businesses = await loadBusinessProfile();
         availableBusinesses = businesses || [];
 
@@ -3149,56 +3200,7 @@ if (!roleLoaded) {
     showUnauthenticatedApp();
     return;
 }
-        // ==========================================
-// CHECK VENDORA PLATFORM ADMIN
-// ==========================================
-
-async function checkPlatformAdminStatus() {
-    isPlatformAdmin = false;
-
-    const { data, error } = await db.rpc(
-        "is_platform_admin"
-    );
-
-    if (error) {
-        console.error("Platform admin verification failed:", error);
-        return false;
-    }
-
-    isPlatformAdmin = data === true;
-
-    console.log("Platform Admin:", isPlatformAdmin);
-
-    return isPlatformAdmin;
-}
-await loadCurrentBusinessSubscription();
-        applyRoleBasedUI();
-
-await loadAllCloudData();
-
-        if (!cloudReady) {
-            showUnauthenticatedApp();
-            return;
-        }
-
-        ensureLogoutButton();
-
-const pinKey = getVendoraPinKey();
-const savedPin = pinKey
-    ? localStorage.getItem(pinKey)
-    : null;
-
-showPinLockScreen(savedPin ? "unlock" : "create");
-    } catch (error) {
-        console.error("Account initialization error:", error);
-
-        showUnauthenticatedApp();
-
-        showAuthMessage(
-            "Unable to load your business account: " + error.message
-        );
-    }
-}
+        
 // ==========================================
 // LOAD PLATFORM ADMIN STATISTICS
 // ==========================================
