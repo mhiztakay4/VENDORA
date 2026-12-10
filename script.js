@@ -60,7 +60,7 @@ let cloudReady = false;
 // ==========================================
 
 const VENDORA_DB_NAME = "VendoraOfflineDB";
-const VENDORA_DB_VERSION = 1;
+const VENDORA_DB_VERSION = 2;
 
 let vendoraOfflineDB = null;
 
@@ -88,6 +88,11 @@ return;
             database.createObjectStore("businessSnapshots", {
                 keyPath: "business_id"
             });
+        }
+        if (!database.objectStoreNames.contains("userBusinessSnapshots")) {
+    database.createObjectStore("userBusinessSnapshots", {
+        keyPath: "id"
+    });
         }
 
         if (!database.objectStoreNames.contains("syncQueue")) {
