@@ -368,20 +368,21 @@ async function saveBusinessOfflineSnapshot() {
     }
 
     const snapshot = {
-        business_id: currentBusiness.id,
-        user_id: currentUser.id,
-        role: currentRole,
-        saved_at: new Date().toISOString(),
+    id: `${currentBusiness.id}:${currentUser.id}`,
+    business_id: currentBusiness.id,
+    user_id: currentUser.id,
+    role: currentRole,
+    saved_at: new Date().toISOString(),
 
-        products: products,
-        customers: customers,
-        sales: sales,
-        expenses: expenses,
-        dailyClosings: dailyClosings
-    };
+    products: products,
+    customers: customers,
+    sales: sales,
+    expenses: expenses,
+    dailyClosings: dailyClosings
+};
 
     try {
-        await saveOfflineRecord("businessSnapshots", snapshot);
+        await saveOfflineRecord("userBusinessSnapshots", snapshot);
 
         console.log("Premium business data saved for offline use.");
 
