@@ -3199,6 +3199,58 @@ showPinLockScreen(savedPin ? "unlock" : "create");
         );
     }
 }
+// ==========================================
+// LOAD PLATFORM ADMIN STATISTICS
+// ==========================================
+
+async function loadPlatformAdminStatistics() {
+    if (!isPlatformAdmin) return false;
+
+    const { data, error } = await db.rpc(
+        "get_platform_admin_statistics"
+    );
+
+    if (error) {
+        console.error("Admin statistics loading failed:", error);
+        showAlert("Unable to load platform statistics.");
+        return false;
+    }
+
+    if (!data || !data.length) return false;
+
+    const stats = data[0];
+
+    $("adminTotalBusinesses").textContent =
+        stats.total_businesses;
+
+    $("adminFreeBusinesses").textContent =
+        stats.free_businesses;
+
+    $("adminPremiumBusinesses").textContent =
+        stats.premium_businesses;
+
+    $("adminExpiredSubscriptions").textContent =
+        stats.expired_subscriptions;
+
+    console.log("Platform statistics:", stats);
+
+    return true;
+}
+
+// ==========================================
+// OPEN SUPER ADMIN DASHBOARD
+// ==========================================
+
+async function openPlatformAdminDashboard() {
+    if (!isPlatformAdmin) {
+        showAlert("Access denied. Super Admin only.");
+        return;
+    }
+
+    showScreen("superAdminScreen");
+
+    await loadPlatformAdminStatistics();
+}
 
 async function logoutUser() {
     const confirmed = confirm("Are you sure you want to log out?");
