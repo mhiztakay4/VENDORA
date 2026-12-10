@@ -13,6 +13,122 @@ const VENDORA_OFFLINE_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
 MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoUwtApbJqewnRfIkG7bjDiCPZmqE
 A0cGdPPp/auNrJcP0eQWqZgHLvWoeTrLfAYjsvI5N3KErSRXsxRBpYivhw==
 -----END PUBLIC KEY-----`;
+// VENDORA OFFLINE JWT VERIFICATION
+function base64UrlToBytes(value) {
+    const base64 = value
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+
+    const binary = atob(base64);
+    return Uint8Array.from(binary, char => char.charCodeAt(0));
+}
+
+function decodeJwtPart(value) {
+    return JSON.parse(
+        new TextDecoder().decode(base64UrlToBytes(value))
+    );
+}
+
+async function verifyOfflineAuthorizationToken(
+    token,
+    expectedUserId,
+    expectedBusinessId,
+    expectedRole
+) {
+    try {
+        if (!window.crypto?.subtle) {
+            throw new Error("Secure cryptography is unavailable.");
+        }
+
+        const parts = token.split(".");
+
+        if (parts.length !== 3) {
+            throw new Error("Invalid token format.");
+        }
+
+        const [encodedHeader, encodedPayload, encodedSignature] = parts;
+
+        const header = decodeJwtPart(encodedHeader);
+        const payload = decodeJwtPart(encodedPayload);
+
+        if (header.alg !== "ES256" || header.typ !== "JWT") {
+            throw new Error("Unsupported token algorithm.");
+        }
+
+        const pem = VENDORA_OFFLINE_PUBLIC_KEY
+            .replace(/-----BEGIN PUBLIC KEY-----/g, "")
+            .replace(/-----END PUBLIC KEY-----/g, "")
+            .replace(/\s/g, "");
+
+        const publicKeyBytes = Uint8Array.from(
+            atob(pem),
+            char => char.charCodeAt(0)
+        );
+
+        const publicKey = await crypto.subtle.importKey(
+            "spki",
+            publicKeyBytes,
+            {
+                name: "ECDSA",
+                namedCurve: "P-256"
+            },
+            false,
+            ["verify"]
+        );
+
+        const signature = base64UrlToBytes(encodedSignature);
+
+        const signingInput = new TextEncoder().encode(
+            `${encodedHeader}.${encodedPayload}`
+        );
+
+        const signatureIsValid = await crypto.subtle.verify(
+            {
+                name: "ECDSA",
+                hash: "SHA-256"
+            },
+            publicKey,
+            signature,
+            signingInput
+        );
+
+        if (!signatureIsValid) {
+            throw new Error("Token signature is invalid.");
+        }
+
+        const now = Math.floor(Date.now() / 1000);
+
+        if (
+            payload.sub !== expectedUserId ||
+            payload.business_id !== expectedBusinessId ||
+            payload.role !== expectedRole
+        ) {
+            throw new Error("Token does not match this account.");
+        }
+
+        if (
+            !Number.isFinite(payload.iat) ||
+            !Number.isFinite(payload.exp) ||
+            payload.exp <= now ||
+            payload.iat > now + 60
+        ) {
+            throw new Error("Token has expired or has an invalid time.");
+        }
+
+        return {
+            valid: true,
+            payload
+        };
+
+    } catch (error) {
+        console.error("Offline token verification failed:", error);
+
+        return {
+            valid: false,
+            error: error.message
+        };
+    }
+}
 
 // Use a unique client variable to avoid the
 // "Identifier 'supabase' has already been declared" error.
