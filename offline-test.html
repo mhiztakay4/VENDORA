@@ -66,6 +66,69 @@ function base64UrlToBytes(value) {
     }
 
     document.getElementById("testButton").addEventListener(
+  "click",
+  async () => {
+    const result = document.getElementById("result");
+    const button = document.getElementById("testButton");
+
+    button.disabled = true;
+    result.textContent = "Testing authorization and signature...";
+
+    try {
+      const { data: userData, error: userError } =
+        await db.auth.getUser();
+
+      if (userError || !userData.user) {
+        throw new Error("Unable to verify the signed-in user.");
+      }
+
+      const { data, error } = await db.functions.invoke(
+        "vendora-offline-authorize",
+        {
+          body: { business_id: businessId }
+        }
+      );
+
+      if (error) throw error;
+
+      if (!data || !data.token || !data.role) {
+        throw new Error("Authorization response is incomplete.");
+      }
+
+      const verification = await verifyOfflineAuthorizationToken(
+        data.token,
+        userData.user.id,
+        businessId,
+        data.role
+      );
+
+      if (!verification.valid) {
+        throw new Error(
+          verification.error || "Token signature verification failed."
+        );
+      }
+
+      result.textContent =
+        "SUCCESS: Token received and signature verified.\n" +
+        "User ID: Verified\n" +
+        "Business ID: Verified\n" +
+        "Business role: Verified\n" +
+        "Token expiry: " + new Date(
+          verification.payload.exp * 1000
+        ).toLocaleString();
+
+    } catch (error) {
+      console.error("Authorization test error:", error);
+
+      result.textContent =
+        "TEST FAILED\n" +
+        "Error: " + (error.message || "Unknown error") +
+        "\nCheck the Supabase Edge Function logs if necessary.";
+    } finally {
+      button.disabled = false;
+    }
+  }
+);
       "click",
       async () => {
         const result = document.getElementById("result");
