@@ -4214,36 +4214,54 @@ $("pinForgotButton")?.addEventListener("click", () => {
 // VENDORA DEVICE APP LOCK
 // ==========================================
 
-let vendoraWasBackgrounded = false;
+const VENDORA_LOCK_TIMEOUT = 30 * 60 * 1000;
 
-document.addEventListener("visibilitychange", () => {
+function getVendoraBackgroundKey() {
+    if (!currentUser?.id) return null;
 
-    // Remember when Vendora moves into the background.
-    if (document.visibilityState === "hidden") {
-        if (currentUser) {
-            vendoraWasBackgrounded = true;
-        }
+    return `vendora_background_time_${currentUser.id}`;
+}
 
-        return;
-    }
+function checkVendoraBackgroundLock() {
+    if (!currentUser?.id) return;
 
-    // Lock the app when the user returns.
-    if (
-        document.visibilityState === "visible" &&
-        vendoraWasBackgrounded &&
-        currentUser
-    ) {
-        vendoraWasBackgrounded = false;
+    const key = getVendoraBackgroundKey();
+    if (!key) return;
+
+    const backgroundTime = Number(localStorage.getItem(key));
+
+    if (!backgroundTime) return;
+
+    const elapsed = Date.now() - backgroundTime;
+
+    if (elapsed >= VENDORA_LOCK_TIMEOUT) {
+        localStorage.removeItem(key);
 
         const pinKey = getVendoraPinKey();
-
         const savedPin = pinKey
             ? localStorage.getItem(pinKey)
             : null;
 
-        showPinLockScreen(
-            savedPin ? "unlock" : "create"
-        );
+        if (savedPin) {
+            showPinLockScreen("unlock");
+        }
+    } else {
+        localStorage.removeItem(key);
+    }
+}
+
+document.addEventListener("visibilitychange", () => {
+    const key = getVendoraBackgroundKey();
+
+    if (!key || !currentUser) return;
+
+    if (document.visibilityState === "hidden") {
+        localStorage.setItem(key, Date.now().toString());
+        return;
+    }
+
+    if (document.visibilityState === "visible") {
+        checkVendoraBackgroundLock();
     }
 });
 // UPDATE USER PASSWORD
