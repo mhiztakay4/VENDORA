@@ -3571,11 +3571,15 @@ await loadAllCloudData();
     ensureLogoutButton();
 
     const pinKey = getVendoraPinKey();
-    const savedPin = pinKey
-        ? localStorage.getItem(pinKey)
-        : null;
+const savedPin = pinKey
+    ? localStorage.getItem(pinKey)
+    : null;
 
-    showPinLockScreen(savedPin ? "unlock" : "create");
+if (!savedPin) {
+    showPinLockScreen("create");
+} else {
+    checkVendoraBackgroundLock();
+}
 
 } catch (error) {
     console.error("Account initialization error:", error);
