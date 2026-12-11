@@ -23,6 +23,20 @@
       SUPABASE_URL,
       SUPABASE_ANON_KEY
     );
+    // VENDORA OFFLINE AUTHORIZATION PUBLIC KEY
+const VENDORA_OFFLINE_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoUwtApbJqewnRfIkG7bjDiCPZmqE
+A0cGdPPp/auNrJcP0eQWqZgHLvWoeTrLfAYjsvI5N3KErSRXsxRBpYivhw==
+-----END PUBLIC KEY-----`;
+// VENDORA OFFLINE JWT VERIFICATION
+function base64UrlToBytes(value) {
+    const base64 = value
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+
+    const binary = atob(base64);
+    return Uint8Array.from(binary, char => char.charCodeAt(0));
+      }
 
     let businessId = null;
 
