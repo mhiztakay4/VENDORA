@@ -335,6 +335,72 @@ async function deleteOfflineRecord(storeName, key) {
         transaction.onabort = () => reject(transaction.error);
     });
 }
+// ==========================================
+// REQUEST AND SAVE VERIFIED OFFLINE AUTHORIZATION
+// ==========================================
+
+async function refreshOfflineAuthorization() {
+    if (
+        !currentUser ||
+        !currentBusiness ||
+        !currentRole ||
+        !currentSubscription ||
+        currentSubscription.premium_access !== true
+    ) {
+        return false;
+    }
+
+    try {
+        const { data, error } = await db.functions.invoke(
+            "vendora-offline-authorize",
+            {
+                body: {
+                    business_id: currentBusiness.id
+                }
+            }
+        );
+
+        if (error) throw error;
+
+        if (!data || !data.token || !data.role) {
+            throw new Error("Incomplete offline authorization response.");
+        }
+
+        const verification = await verifyOfflineAuthorizationToken(
+            data.token,
+            currentUser.id,
+            currentBusiness.id,
+            currentRole
+        );
+
+        if (!verification.valid) {
+            throw new Error(
+                verification.error || "Authorization verification failed."
+            );
+        }
+
+        const authorization = {
+            key: `offlineAuthorization:${currentBusiness.id}:${currentUser.id}`,
+            token: data.token,
+            user_id: currentUser.id,
+            business_id: currentBusiness.id,
+            role: currentRole,
+            issued_at: verification.payload.iat,
+            expires_at: verification.payload.exp,
+            verified_at: new Date().toISOString()
+        };
+
+        await saveOfflineRecord("metadata", authorization);
+
+        console.log("Offline authorization verified and saved.");
+
+        return true;
+
+    } catch (error) {
+        console.error("Offline authorization failed:", error);
+        return false;
+    }
+}
 
 async function loadCurrentBusinessRole() {
     if (!currentUser || !currentBusiness) {
@@ -3487,9 +3553,15 @@ if (!roleLoaded) {
 }
     await loadCurrentBusinessSubscription();
 
-    applyRoleBasedUI();
+// Refresh offline authorization for Premium businesses.
+// Failure must not prevent normal online access.
+if (currentSubscription?.premium_access === true) {
+    await refreshOfflineAuthorization();
+}
 
-    await loadAllCloudData();
+applyRoleBasedUI();
+
+await loadAllCloudData();
 
     if (!cloudReady) {
         showUnauthenticatedApp();
