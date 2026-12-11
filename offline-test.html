@@ -12,6 +12,7 @@
   <pre id="result"></pre>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
     const SUPABASE_URL =
       "https://pfhvakrxiwqzutnrhhug.supabase.co";
@@ -19,24 +20,155 @@
     const SUPABASE_ANON_KEY =
       "sb_publishable_RKACRnEeV8ym6T8BOuxuUA_Ox3dtilG";
 
+    const VENDORA_OFFLINE_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoUwtApbJqewnRfIkG7bjDiCPZmqE
+A0cGdPPp/auNrJcP0eQWqZgHLvWoeTrLfAYjsvI5N3KErSRXsxRBpYivhw==
+-----END PUBLIC KEY-----`;
+
     const db = window.supabase.createClient(
       SUPABASE_URL,
       SUPABASE_ANON_KEY
     );
-    // VENDORA OFFLINE AUTHORIZATION PUBLIC KEY
-const VENDORA_OFFLINE_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoUwtApbJqewnRfIkG7bjDiCPZmqE
-A0cGdPPp/auNrJcP0eQWqZgHLvWoeTrLfAYjsvI5N3KErSRXsxRBpYivhw==
------END PUBLIC KEY-----`;
-// VENDORA OFFLINE JWT VERIFICATION
-function base64UrlToBytes(value) {
-    const base64 = value
+
+    function base64UrlToBytes(value) {
+      const base64 = value
         .replace(/-/g, "+")
         .replace(/_/g, "/");
 
-    const binary = atob(base64);
-    return Uint8Array.from(binary, char => char.charCodeAt(0));
+      const padded = base64.padEnd(
+        base64.length + (4 - base64.length % 4) % 4,
+        "="
+      );
+
+      const binary = atob(padded);
+
+      return Uint8Array.from(
+        binary,
+        char => char.charCodeAt(0)
+      );
+    }
+
+    function decodeJwtPart(value) {
+      return JSON.parse(
+        new TextDecoder().decode(
+          base64UrlToBytes(value)
+        )
+      );
+    }
+
+    async function verifyOfflineAuthorizationToken(
+      token,
+      expectedUserId,
+      expectedBusinessId,
+      expectedRole
+    ) {
+      try {
+        if (!window.crypto?.subtle) {
+          throw new Error("Secure cryptography is unavailable.");
+        }
+
+        const parts = token.split(".");
+
+        if (parts.length !== 3) {
+          throw new Error("Invalid token format.");
+        }
+
+        const [
+          encodedHeader,
+          encodedPayload,
+          encodedSignature
+        ] = parts;
+
+        const header = decodeJwtPart(encodedHeader);
+        const payload = decodeJwtPart(encodedPayload);
+
+        if (
+          header.alg !== "ES256" ||
+          header.typ !== "JWT"
+        ) {
+          throw new Error("Unsupported token algorithm.");
+        }
+
+        const pem = VENDORA_OFFLINE_PUBLIC_KEY
+          .replace(/-----BEGIN PUBLIC KEY-----/g, "")
+          .replace(/-----END PUBLIC KEY-----/g, "")
+          .replace(/\s/g, "");
+
+        const publicKeyBytes = Uint8Array.from(
+          atob(pem),
+          char => char.charCodeAt(0)
+        );
+
+        const publicKey = await crypto.subtle.importKey(
+          "spki",
+          publicKeyBytes,
+          {
+            name: "ECDSA",
+            namedCurve: "P-256"
+          },
+          false,
+          ["verify"]
+        );
+
+        const signature = base64UrlToBytes(
+          encodedSignature
+        );
+
+        if (signature.length !== 64) {
+          throw new Error("Invalid ES256 signature length.");
+        }
+
+        const signingInput = new TextEncoder().encode(
+          `${encodedHeader}.${encodedPayload}`
+        );
+
+        const signatureIsValid = await crypto.subtle.verify(
+          {
+            name: "ECDSA",
+            hash: "SHA-256"
+          },
+          publicKey,
+          signature,
+          signingInput
+        );
+
+        if (!signatureIsValid) {
+          throw new Error("Token signature is invalid.");
+        }
+
+        const now = Math.floor(Date.now() / 1000);
+
+        if (
+          payload.sub !== expectedUserId ||
+          payload.business_id !== expectedBusinessId ||
+          payload.role !== expectedRole
+        ) {
+          throw new Error("Token does not match this account.");
+        }
+
+        if (
+          !Number.isFinite(payload.iat) ||
+          !Number.isFinite(payload.exp) ||
+          payload.exp <= now ||
+          payload.iat > now + 60
+        ) {
+          throw new Error("Token has expired or has an invalid time.");
+        }
+
+        return {
+          valid: true,
+          payload
+        };
+
+      } catch (error) {
+        console.error("Token verification failed:", error);
+
+        return {
+          valid: false,
+          error: error.message
+        };
       }
+    }
 
     let businessId = null;
 
@@ -66,103 +198,68 @@ function base64UrlToBytes(value) {
     }
 
     document.getElementById("testButton").addEventListener(
-  "click",
-  async () => {
-    const result = document.getElementById("result");
-    const button = document.getElementById("testButton");
-
-    button.disabled = true;
-    result.textContent = "Testing authorization and signature...";
-
-    try {
-      const { data: userData, error: userError } =
-        await db.auth.getUser();
-
-      if (userError || !userData.user) {
-        throw new Error("Unable to verify the signed-in user.");
-      }
-
-      const { data, error } = await db.functions.invoke(
-        "vendora-offline-authorize",
-        {
-          body: { business_id: businessId }
-        }
-      );
-
-      if (error) throw error;
-
-      if (!data || !data.token || !data.role) {
-        throw new Error("Authorization response is incomplete.");
-      }
-
-      const verification = await verifyOfflineAuthorizationToken(
-        data.token,
-        userData.user.id,
-        businessId,
-        data.role
-      );
-
-      if (!verification.valid) {
-        throw new Error(
-          verification.error || "Token signature verification failed."
-        );
-      }
-
-      result.textContent =
-        "SUCCESS: Token received and signature verified.\n" +
-        "User ID: Verified\n" +
-        "Business ID: Verified\n" +
-        "Business role: Verified\n" +
-        "Token expiry: " + new Date(
-          verification.payload.exp * 1000
-        ).toLocaleString();
-
-    } catch (error) {
-      console.error("Authorization test error:", error);
-
-      result.textContent =
-        "TEST FAILED\n" +
-        "Error: " + (error.message || "Unknown error") +
-        "\nCheck the Supabase Edge Function logs if necessary.";
-    } finally {
-      button.disabled = false;
-    }
-  }
-);
       "click",
       async () => {
         const result = document.getElementById("result");
         const button = document.getElementById("testButton");
 
         button.disabled = true;
-        result.textContent = "Testing authorization...";
+        result.textContent = "Testing authorization and signature...";
 
         try {
+          const { data: userData, error: userError } =
+            await db.auth.getUser();
+
+          if (userError || !userData.user) {
+            throw new Error("Unable to verify the signed-in user.");
+          }
+
           const { data, error } = await db.functions.invoke(
             "vendora-offline-authorize",
             {
-              body: { business_id: businessId }
+              body: {
+                business_id: businessId
+              }
             }
           );
 
           if (error) throw error;
 
-          if (!data || !data.token) {
-            throw new Error("The function did not return an authorization token.");
+          if (!data || !data.token || !data.role) {
+            throw new Error("Authorization response is incomplete.");
+          }
+
+          const verification =
+            await verifyOfflineAuthorizationToken(
+              data.token,
+              userData.user.id,
+              businessId,
+              data.role
+            );
+
+          if (!verification.valid) {
+            throw new Error(verification.error);
           }
 
           result.textContent =
-            "SUCCESS: Offline authorization token received.\n" +
-            "Token has been kept private.\n" +
-            "Expires at: " + (data.expires_at || "Not supplied");
+            "SUCCESS: Token received and signature verified.\n" +
+            "User ID: Verified\n" +
+            "Business ID: Verified\n" +
+            "Business role: Verified\n" +
+            "Token expiry: " +
+            new Date(
+              verification.payload.exp * 1000
+            ).toLocaleString();
 
         } catch (error) {
           console.error("Authorization test error:", error);
 
           result.textContent =
             "TEST FAILED\n" +
-            "Error: " + (error.message || "Unknown error") +
-            "\nCheck the Supabase Edge Function logs for details.";
+            "Error: " +
+            (error.message || "Unknown error") +
+            "\nCheck the Supabase Edge Function logs if necessary.";
+
         } finally {
           button.disabled = false;
         }
