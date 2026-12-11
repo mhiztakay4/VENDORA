@@ -4117,7 +4117,17 @@ async function verifyVendoraPin(pin) {
         difference |= enteredHash[i] ^ savedHash[i];
     }
 
-    return difference === 0;
+    if (difference === 0) {
+    const backgroundKey = getVendoraBackgroundKey();
+
+    if (backgroundKey) {
+        localStorage.removeItem(backgroundKey);
+    }
+
+    return true;
+}
+
+return false;
         }
 // ==========================================
 // VENDORA PIN FORM HANDLERS
