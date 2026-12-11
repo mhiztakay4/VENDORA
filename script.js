@@ -4237,47 +4237,45 @@ function getVendoraBackgroundKey() {
 }
 
 function checkVendoraBackgroundLock() {
-    if (!currentUser?.id) return;
+if (!currentUser?.id) return;
 
-    const key = getVendoraBackgroundKey();
-    if (!key) return;
+const key = getVendoraBackgroundKey();
+if (!key) return;
 
-    const backgroundTime = Number(localStorage.getItem(key));
+// A page refresh must not trigger the device PIN lock.
+const navigationEntry =
+    performance.getEntriesByType("navigation")[0];
 
-    if (!backgroundTime) return;
-
-    const elapsed = Date.now() - backgroundTime;
-
-    if (elapsed >= VENDORA_LOCK_TIMEOUT) {
-        localStorage.removeItem(key);
-
-        const pinKey = getVendoraPinKey();
-        const savedPin = pinKey
-            ? localStorage.getItem(pinKey)
-            : null;
-
-        if (savedPin) {
-            showPinLockScreen("unlock");
-        }
-    } else {
-        localStorage.removeItem(key);
-    }
+if (navigationEntry?.type === "reload") {
+    localStorage.removeItem(key);
+    return;
 }
 
-document.addEventListener("visibilitychange", () => {
-    const key = getVendoraBackgroundKey();
+const backgroundTime = Number(localStorage.getItem(key));
 
-    if (!key || !currentUser) return;
+if (!backgroundTime) return;
 
-    if (document.visibilityState === "hidden") {
-        localStorage.setItem(key, Date.now().toString());
-        return;
+const elapsed = Date.now() - backgroundTime;
+
+// Require the app to have been in the background
+// for at least 30 minutes before requesting the PIN.
+if (elapsed >= VENDORA_LOCK_TIMEOUT) {
+    localStorage.removeItem(key);
+
+    const pinKey = getVendoraPinKey();
+    const savedPin = pinKey
+        ? localStorage.getItem(pinKey)
+        : null;
+
+    if (savedPin) {
+        showPinLockScreen("unlock");
     }
+} else {
+    localStorage.removeItem(key);
+}
 
-    if (document.visibilityState === "visible") {
-        checkVendoraBackgroundLock();
-    }
-});
+        }
+
 // UPDATE USER PASSWORD
 async function updateUserPassword(event) {
     event.preventDefault();
